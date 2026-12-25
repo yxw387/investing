@@ -112,6 +112,17 @@ def validate(rows, history):
             errors.append(f"{sym}: score out of range")
         if r["group"] == "优质复利" and (values["score"] or 0) < 70:
             errors.append(f"{sym}: compounder below score threshold")
+        if "alpha_score" in r:
+            alpha_score = numeric(r.get("alpha_score"))
+            if r.get("alpha_score") not in ("", None) and (alpha_score is None or not 0 <= alpha_score <= 100):
+                errors.append(f"{sym}: 捡垃圾分超出范围")
+            if r.get("alpha") == "True" and (alpha_score or 0) < 50:
+                errors.append(f"{sym}: 捡垃圾分数低于门槛")
+            if r.get("alpha") == "True" and r.get("cycle_trap") == "True":
+                errors.append(f"{sym}: 周期陷阱被标为捡垃圾")
+            implied = numeric(r.get("implied_g"))
+            if r.get("implied_g") not in ("", None) and implied is None:
+                errors.append(f"{sym}: invalid implied growth")
         if r["group"] == "周期股" and r["cycle"] != "high":
             errors.append(f"{sym}: cyclical with no high cycle exposure")
         if r.get("sector") in {"Financials", "Financial Services", "Real Estate"} and (

@@ -1,6 +1,6 @@
 """python3 outputs/run.py [--cached]"""
 from classify import analyse
-import asia,dcf,blue
+import asia,dcf,blue,alpha
 import sys,json,csv,subprocess,collections,datetime
 from pathlib import Path
 O=Path(__file__).resolve().parent
@@ -55,9 +55,10 @@ def build():
         if sum(x['score'] is not None for x in marketrows)<len(marketrows)*.25:raise ValueError('Low financial coverage '+market)
     data.sort(key=lambda x:(not x['selected'], -(x['score'] if x['score'] is not None else -1),x['symbol']))
     dcf.enrich(data,'--cached' in sys.argv)
+    alpha.enrich(data)
     js=json.dumps(dict(data=data,date=date,note=note),ensure_ascii=False,allow_nan=False).replace('</','<\\/')
-    html=(O/'template.html').read_text().replace('DATA_HERE',js).replace('/*BLUE_SCRIPT*/',(O/'blue.js').read_text()).replace('/*DCF_SCRIPT*/',(O/'valuation.js').read_text())
-    cols='date market currency symbol name sector industry group selected dcf dcf_bear dcf_bull upside mos terminal_weight dcf_error quality_pool tier cycle score years reason cycle_reason median_margin median_roic margin_ratio roic_years fcf_years positive_fcf price r30 r90 dd52 pe forward_pe roic fcf_yield debt_equity op_margin sales_growth_5y focus cheap drop deep watch eligible source financial_url issuer fetched_at independent'.split()+blue.FIELDS
+    html=(O/'template.html').read_text().replace('DATA_HERE',js).replace('/*BLUE_SCRIPT*/',(O/'blue.js').read_text()).replace('/*DCF_SCRIPT*/',(O/'valuation.js').read_text()).replace('/*ALPHA_SCRIPT*/',(O/'alpha.js').read_text())
+    cols='date market currency symbol name sector industry group selected compound cyclical recovery pending dcf dcf_bear dcf_bull upside mos terminal_weight dcf_error quality_pool tier cycle score years reason cycle_reason median_margin median_roic margin_ratio roic_years fcf_years positive_fcf price r30 r90 dd52 pe forward_pe roic fcf_yield debt_equity op_margin sales_growth_5y focus cheap drop deep watch eligible source financial_url issuer fetched_at independent'.split()+alpha.FIELDS+blue.FIELDS
     with (W/'screen.csv').open('w',encoding='utf-8-sig',newline='') as out:
         writer=csv.DictWriter(out,cols,extrasaction='ignore')
         writer.writeheader()
@@ -81,19 +82,20 @@ def build():
     archive.mkdir(exist_ok=True)
     (archive/(date+'_'+str(max(r['date'] for r in ap))+'.csv')).write_bytes((W/'screen.csv').read_bytes())
     (W/'index.html').write_text(html)
-    for f in ['screen.csv','candidates.csv','compounders.csv','dcf.csv','bluechips.csv','capital.csv','index.html']:(W/f).replace(O/f)
+    for f in ['screen.csv','candidates.csv','compounders.csv','dcf.csv','捡垃圾.csv','bluechips.csv','capital.csv','index.html']:(W/f).replace(O/f)
     print(date,note)
-    for k in ['all','quality_pool','compound','cyclical','recovery','pending','eligible','watch','drop','deep','focus','cheap']:
+    for k in ['all','alpha','quality_pool','compound','cyclical','recovery','pending','eligible','watch','drop','deep','focus','cheap']:
         a=[x['symbol'] for x in data if x[k]]
-        print(k,len(a),a[:20])
+        print('捡垃圾' if k=='alpha' else k,len(a),a[:20])
 def refresh_events():
     hist=read('history')
     q={r['symbol']:r for r in read('quality')}
     extras=[r['symbol'] for r in read('prices') if (r.get('r30') or 0)<=-.2 or (r.get('dd52') or 0)<=-.3]
     for row in read('prices'):
-        if -.30 < (row.get('dd52') or 0) <= -.10:
-            r={**q.get(row['symbol'],{}),**row,'deep':False,'drop':False}
-            if analyse(r,hist.get(row['symbol'],[]))['quality_pool']:extras.append(row['symbol'])
+        r={**q.get(row['symbol'],{}),**row,'deep':False,'drop':False}
+        classified=analyse(r,hist.get(row['symbol'],[]))
+        if classified['quality_pool'] or classified['group']=='困境反转':
+            extras.append(row['symbol'])
     path=W/'flagged.json'
     path.write_text(json.dumps(extras))
     subprocess.run([sys.executable,str(O/'events.py'),'--extra',str(path)],check=True)

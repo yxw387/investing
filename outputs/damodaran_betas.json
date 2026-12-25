@@ -1,0 +1,970 @@
+{
+  "source": "Damodaran industry betas, January 2026",
+  "us_url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html",
+  "cn_url": "https://www.stern.nyu.edu/~adamodar/pc/datasets/betaChina.xls",
+  "note": "Unlevered beta is cash-corrected. China sample includes Hong Kong listings.",
+  "US": {
+    "Advertising": {
+      "levered": 1.21,
+      "unlevered": 1.01,
+      "firms": null
+    },
+    "Aerospace/Defense": {
+      "levered": 0.95,
+      "unlevered": 0.87,
+      "firms": null
+    },
+    "Air Transport": {
+      "levered": 1.19,
+      "unlevered": 0.76,
+      "firms": null
+    },
+    "Apparel": {
+      "levered": 0.94,
+      "unlevered": 0.79,
+      "firms": null
+    },
+    "Auto & Truck": {
+      "levered": 1.46,
+      "unlevered": 1.31,
+      "firms": null
+    },
+    "Auto Parts": {
+      "levered": 1.34,
+      "unlevered": 1.13,
+      "firms": null
+    },
+    "Bank (Money Center)": {
+      "levered": 0.76,
+      "unlevered": 0.44,
+      "firms": null
+    },
+    "Banks (Regional)": {
+      "levered": 0.4,
+      "unlevered": 0.37,
+      "firms": null
+    },
+    "Beverage (Alcoholic)": {
+      "levered": 0.81,
+      "unlevered": 0.63,
+      "firms": null
+    },
+    "Beverage (Soft)": {
+      "levered": 0.64,
+      "unlevered": 0.58,
+      "firms": null
+    },
+    "Broadcasting": {
+      "levered": 0.47,
+      "unlevered": 0.32,
+      "firms": null
+    },
+    "Brokerage & Investment Banking": {
+      "levered": 1.17,
+      "unlevered": 0.68,
+      "firms": null
+    },
+    "Building Materials": {
+      "levered": 1.11,
+      "unlevered": 0.96,
+      "firms": null
+    },
+    "Business & Consumer Services": {
+      "levered": 0.89,
+      "unlevered": 0.81,
+      "firms": null
+    },
+    "Cable TV": {
+      "levered": 0.74,
+      "unlevered": 0.36,
+      "firms": null
+    },
+    "Chemical (Basic)": {
+      "levered": 1.01,
+      "unlevered": 0.64,
+      "firms": null
+    },
+    "Chemical (Diversified)": {
+      "levered": 0.85,
+      "unlevered": 0.41,
+      "firms": null
+    },
+    "Chemical (Specialty)": {
+      "levered": 0.97,
+      "unlevered": 0.82,
+      "firms": null
+    },
+    "Coal & Related Energy": {
+      "levered": 1.07,
+      "unlevered": 1.18,
+      "firms": null
+    },
+    "Computer Services": {
+      "levered": 1.09,
+      "unlevered": 0.96,
+      "firms": null
+    },
+    "Computers/Peripherals": {
+      "levered": 1.35,
+      "unlevered": 1.32,
+      "firms": null
+    },
+    "Construction Supplies": {
+      "levered": 1.15,
+      "unlevered": 1.05,
+      "firms": null
+    },
+    "Diversified": {
+      "levered": 0.88,
+      "unlevered": 0.84,
+      "firms": null
+    },
+    "Drugs (Biotechnology)": {
+      "levered": 1.14,
+      "unlevered": 1.08,
+      "firms": null
+    },
+    "Drugs (Pharmaceutical)": {
+      "levered": 0.98,
+      "unlevered": 0.92,
+      "firms": null
+    },
+    "Education": {
+      "levered": 0.78,
+      "unlevered": 0.72,
+      "firms": null
+    },
+    "Electrical Equipment": {
+      "levered": 1.25,
+      "unlevered": 1.19,
+      "firms": null
+    },
+    "Electronics (Consumer & Office)": {
+      "levered": 0.87,
+      "unlevered": 0.93,
+      "firms": null
+    },
+    "Electronics (General)": {
+      "levered": 0.97,
+      "unlevered": 0.94,
+      "firms": null
+    },
+    "Engineering/Construction": {
+      "levered": 1.21,
+      "unlevered": 1.14,
+      "firms": null
+    },
+    "Entertainment": {
+      "levered": 0.83,
+      "unlevered": 0.76,
+      "firms": null
+    },
+    "Environmental & Waste Services": {
+      "levered": 0.95,
+      "unlevered": 0.82,
+      "firms": null
+    },
+    "Farming/Agriculture": {
+      "levered": 1.13,
+      "unlevered": 0.85,
+      "firms": null
+    },
+    "Financial Svcs. (Non-bank & Insurance)": {
+      "levered": 0.97,
+      "unlevered": 0.33,
+      "firms": null
+    },
+    "Food Processing": {
+      "levered": 0.61,
+      "unlevered": 0.47,
+      "firms": null
+    },
+    "Food Wholesalers": {
+      "levered": 0.87,
+      "unlevered": 0.65,
+      "firms": null
+    },
+    "Furn/Home Furnishings": {
+      "levered": 0.82,
+      "unlevered": 0.65,
+      "firms": null
+    },
+    "Green & Renewable Energy": {
+      "levered": 0.86,
+      "unlevered": 0.47,
+      "firms": null
+    },
+    "Healthcare Products": {
+      "levered": 0.91,
+      "unlevered": 0.86,
+      "firms": null
+    },
+    "Healthcare Support Services": {
+      "levered": 0.87,
+      "unlevered": 0.74,
+      "firms": null
+    },
+    "Heathcare Information and Technology": {
+      "levered": 1.11,
+      "unlevered": 1.02,
+      "firms": null
+    },
+    "Homebuilding": {
+      "levered": 0.91,
+      "unlevered": 0.85,
+      "firms": null
+    },
+    "Hospitals/Healthcare Facilities": {
+      "levered": 0.8,
+      "unlevered": 0.56,
+      "firms": null
+    },
+    "Hotel/Gaming": {
+      "levered": 1.08,
+      "unlevered": 0.88,
+      "firms": null
+    },
+    "Household Products": {
+      "levered": 0.82,
+      "unlevered": 0.74,
+      "firms": null
+    },
+    "Information Services": {
+      "levered": 0.92,
+      "unlevered": 0.76,
+      "firms": null
+    },
+    "Insurance (General)": {
+      "levered": 0.67,
+      "unlevered": 0.58,
+      "firms": null
+    },
+    "Insurance (Life)": {
+      "levered": 0.64,
+      "unlevered": 0.53,
+      "firms": null
+    },
+    "Insurance (Prop/Cas.)": {
+      "levered": 0.48,
+      "unlevered": 0.46,
+      "firms": null
+    },
+    "Investments & Asset Management": {
+      "levered": 0.66,
+      "unlevered": 0.59,
+      "firms": null
+    },
+    "Machinery": {
+      "levered": 0.96,
+      "unlevered": 0.89,
+      "firms": null
+    },
+    "Metals & Mining": {
+      "levered": 1.04,
+      "unlevered": 1.01,
+      "firms": null
+    },
+    "Office Equipment & Services": {
+      "levered": 1.33,
+      "unlevered": 1.04,
+      "firms": null
+    },
+    "Oil/Gas (Integrated)": {
+      "levered": 0.3,
+      "unlevered": 0.28,
+      "firms": null
+    },
+    "Oil/Gas (Production and Exploration)": {
+      "levered": 0.72,
+      "unlevered": 0.58,
+      "firms": null
+    },
+    "Oil/Gas Distribution": {
+      "levered": 0.67,
+      "unlevered": 0.47,
+      "firms": null
+    },
+    "Oilfield Svcs/Equip.": {
+      "levered": 0.95,
+      "unlevered": 0.79,
+      "firms": null
+    },
+    "Packaging & Container": {
+      "levered": 1.02,
+      "unlevered": 0.75,
+      "firms": null
+    },
+    "Paper/Forest Products": {
+      "levered": 0.96,
+      "unlevered": 0.77,
+      "firms": null
+    },
+    "Power": {
+      "levered": 0.48,
+      "unlevered": 0.31,
+      "firms": null
+    },
+    "Precious Metals": {
+      "levered": 0.84,
+      "unlevered": 0.83,
+      "firms": null
+    },
+    "Publishing & Newspapers": {
+      "levered": 0.56,
+      "unlevered": 0.51,
+      "firms": null
+    },
+    "R.E.I.T.": {
+      "levered": 0.64,
+      "unlevered": 0.4,
+      "firms": null
+    },
+    "Real Estate (Development)": {
+      "levered": 0.84,
+      "unlevered": 0.56,
+      "firms": null
+    },
+    "Real Estate (General/Diversified)": {
+      "levered": 0.81,
+      "unlevered": 0.63,
+      "firms": null
+    },
+    "Real Estate (Operations & Services)": {
+      "levered": 0.97,
+      "unlevered": 0.86,
+      "firms": null
+    },
+    "Recreation": {
+      "levered": 1.02,
+      "unlevered": 0.74,
+      "firms": null
+    },
+    "Reinsurance": {
+      "levered": 0.58,
+      "unlevered": 0.58,
+      "firms": null
+    },
+    "Restaurant/Dining": {
+      "levered": 0.92,
+      "unlevered": 0.78,
+      "firms": null
+    },
+    "Retail (Automotive)": {
+      "levered": 0.94,
+      "unlevered": 0.71,
+      "firms": null
+    },
+    "Retail (Building Supply)": {
+      "levered": 1.54,
+      "unlevered": 1.32,
+      "firms": null
+    },
+    "Retail (Distributors)": {
+      "levered": 0.95,
+      "unlevered": 0.8,
+      "firms": null
+    },
+    "Retail (General)": {
+      "levered": 0.81,
+      "unlevered": 0.78,
+      "firms": null
+    },
+    "Retail (Grocery and Food)": {
+      "levered": 1.12,
+      "unlevered": 0.85,
+      "firms": null
+    },
+    "Retail (REITs)": {
+      "levered": 0.62,
+      "unlevered": 0.44,
+      "firms": null
+    },
+    "Retail (Special Lines)": {
+      "levered": 1.09,
+      "unlevered": 1.0,
+      "firms": null
+    },
+    "Rubber& Tires": {
+      "levered": 0.53,
+      "unlevered": 0.15,
+      "firms": null
+    },
+    "Semiconductor": {
+      "levered": 1.52,
+      "unlevered": 1.5,
+      "firms": null
+    },
+    "Semiconductor Equip": {
+      "levered": 1.4,
+      "unlevered": 1.39,
+      "firms": null
+    },
+    "Shipbuilding & Marine": {
+      "levered": 0.75,
+      "unlevered": 0.66,
+      "firms": null
+    },
+    "Shoe": {
+      "levered": 1.02,
+      "unlevered": 1.0,
+      "firms": null
+    },
+    "Software (Entertainment)": {
+      "levered": 1.03,
+      "unlevered": 1.02,
+      "firms": null
+    },
+    "Software (Internet)": {
+      "levered": 1.69,
+      "unlevered": 1.59,
+      "firms": null
+    },
+    "Software (System & Application)": {
+      "levered": 1.28,
+      "unlevered": 1.25,
+      "firms": null
+    },
+    "Steel": {
+      "levered": 1.06,
+      "unlevered": 0.94,
+      "firms": null
+    },
+    "Telecom (Wireless)": {
+      "levered": 0.54,
+      "unlevered": 0.39,
+      "firms": null
+    },
+    "Telecom. Equipment": {
+      "levered": 0.92,
+      "unlevered": 0.89,
+      "firms": null
+    },
+    "Telecom. Services": {
+      "levered": 0.63,
+      "unlevered": 0.38,
+      "firms": null
+    },
+    "Tobacco": {
+      "levered": 0.79,
+      "unlevered": 0.69,
+      "firms": null
+    },
+    "Transportation": {
+      "levered": 0.86,
+      "unlevered": 0.71,
+      "firms": null
+    },
+    "Transportation (Railroads)": {
+      "levered": 0.98,
+      "unlevered": 0.81,
+      "firms": null
+    },
+    "Trucking": {
+      "levered": 1.01,
+      "unlevered": 0.87,
+      "firms": null
+    },
+    "Utility (General)": {
+      "levered": 0.24,
+      "unlevered": 0.15,
+      "firms": null
+    },
+    "Utility (Water)": {
+      "levered": 0.41,
+      "unlevered": 0.28,
+      "firms": null
+    },
+    "Total Market": {
+      "levered": 0.91,
+      "unlevered": 0.76,
+      "firms": null
+    },
+    "Total Market (without financials)": {
+      "levered": 0.99,
+      "unlevered": 0.9,
+      "firms": null
+    }
+  },
+  "CN": {
+    "Advertising": {
+      "levered": 1.6505012089940423,
+      "unlevered": 1.4000661175235607,
+      "firms": 60.0
+    },
+    "Aerospace/Defense": {
+      "levered": 1.5577917647184363,
+      "unlevered": 1.5698718397569889,
+      "firms": 68.0
+    },
+    "Air Transport": {
+      "levered": 1.2970201673186343,
+      "unlevered": 0.752649114900625,
+      "firms": 15.0
+    },
+    "Apparel": {
+      "levered": 1.4143941560652957,
+      "unlevered": 1.3569666144776278,
+      "firms": 128.0
+    },
+    "Auto & Truck": {
+      "levered": 1.6967015292576837,
+      "unlevered": 2.0305856749092435,
+      "firms": 34.0
+    },
+    "Auto Parts": {
+      "levered": 2.187906530408211,
+      "unlevered": 2.1525149336867315,
+      "firms": 220.0
+    },
+    "Bank (Money Center)": {
+      "levered": 0.9590157510604161,
+      "unlevered": 0.3357112551482426,
+      "firms": 21.0
+    },
+    "Banks (Regional)": {
+      "levered": 0.640605920955876,
+      "unlevered": 0.121573155840596,
+      "firms": 37.0
+    },
+    "Beverage (Alcoholic)": {
+      "levered": 1.5290335953244214,
+      "unlevered": 1.6924833590447343,
+      "firms": 39.0
+    },
+    "Beverage (Soft)": {
+      "levered": 1.3697852508067474,
+      "unlevered": 1.4113117571774196,
+      "firms": 3.0
+    },
+    "Broadcasting": {
+      "levered": 1.5534742649652755,
+      "unlevered": 1.642283063562469,
+      "firms": 4.0
+    },
+    "Brokerage & Investment Banking": {
+      "levered": 2.0308501688324756,
+      "unlevered": 0.9361327195078682,
+      "firms": 59.0
+    },
+    "Building Materials": {
+      "levered": 1.8167481067051794,
+      "unlevered": 1.6826833327285406,
+      "firms": 62.0
+    },
+    "Business & Consumer Services": {
+      "levered": 1.7784149811788448,
+      "unlevered": 1.8944224495539,
+      "firms": 91.0
+    },
+    "Cable TV": {
+      "levered": 2.1141112971700413,
+      "unlevered": 2.1608721974389162,
+      "firms": 11.0
+    },
+    "Chemical (Basic)": {
+      "levered": 1.876833224140821,
+      "unlevered": 1.5297022229560384,
+      "firms": 290.0
+    },
+    "Chemical (Diversified)": {
+      "levered": 1.4491797599483114,
+      "unlevered": 1.3018585926127664,
+      "firms": 5.0
+    },
+    "Chemical (Specialty)": {
+      "levered": 1.7683588865842077,
+      "unlevered": 1.655187766408501,
+      "firms": 244.0
+    },
+    "Coal & Related Energy": {
+      "levered": 1.283224541446574,
+      "unlevered": 1.2421053566567142,
+      "firms": 29.0
+    },
+    "Computer Services": {
+      "levered": 1.9545705911915878,
+      "unlevered": 1.9612518126103575,
+      "firms": 116.0
+    },
+    "Computers/Peripherals": {
+      "levered": 2.0911627446153265,
+      "unlevered": 2.0483927589357744,
+      "firms": 55.0
+    },
+    "Construction Supplies": {
+      "levered": 1.624333251017924,
+      "unlevered": 1.54238914743245,
+      "firms": 152.0
+    },
+    "Diversified": {
+      "levered": 1.3906160571833108,
+      "unlevered": 1.150706501649751,
+      "firms": 7.0
+    },
+    "Drugs (Biotechnology)": {
+      "levered": 1.7037572951214488,
+      "unlevered": 1.7406389377598261,
+      "firms": 140.0
+    },
+    "Drugs (Pharmaceutical)": {
+      "levered": 1.4536078356479367,
+      "unlevered": 1.5012915899222663,
+      "firms": 246.0
+    },
+    "Education": {
+      "levered": 1.2810154309609096,
+      "unlevered": 1.2402912457774085,
+      "firms": 44.0
+    },
+    "Electrical Equipment": {
+      "levered": 1.8709570206868544,
+      "unlevered": 1.898316879261006,
+      "firms": 344.0
+    },
+    "Electronics (Consumer & Office)": {
+      "levered": 1.9320516271869819,
+      "unlevered": 1.9456351169313135,
+      "firms": 24.0
+    },
+    "Electronics (General)": {
+      "levered": 2.1985115189168583,
+      "unlevered": 2.1463669093133277,
+      "firms": 404.0
+    },
+    "Engineering/Construction": {
+      "levered": 1.488406403377058,
+      "unlevered": 0.7115956370373508,
+      "firms": 135.0
+    },
+    "Entertainment": {
+      "levered": 1.8190767731325337,
+      "unlevered": 1.902882579455232,
+      "firms": 88.0
+    },
+    "Environmental & Waste Services": {
+      "levered": 1.529512850036376,
+      "unlevered": 1.1374259850194464,
+      "firms": 105.0
+    },
+    "Farming/Agriculture": {
+      "levered": 1.3973644582069433,
+      "unlevered": 1.108697277886931,
+      "firms": 43.0
+    },
+    "Financial Svcs. (Non-bank & Insurance)": {
+      "levered": 1.481004751781416,
+      "unlevered": 1.3317799640433707,
+      "firms": 33.0
+    },
+    "Food Processing": {
+      "levered": 1.1790723206142553,
+      "unlevered": 1.1246643794604212,
+      "firms": 167.0
+    },
+    "Food Wholesalers": {
+      "levered": null,
+      "unlevered": null,
+      "firms": 1.0
+    },
+    "Furn/Home Furnishings": {
+      "levered": 1.7489668440475643,
+      "unlevered": 1.885067238858892,
+      "firms": 85.0
+    },
+    "Green & Renewable Energy": {
+      "levered": 1.0782959329516544,
+      "unlevered": 0.6731445336484392,
+      "firms": 32.0
+    },
+    "Healthcare Products": {
+      "levered": 1.7340015259320385,
+      "unlevered": 1.8161288656585155,
+      "firms": 138.0
+    },
+    "Healthcare Support Services": {
+      "levered": 1.3097647698223644,
+      "unlevered": 1.1276024115836363,
+      "firms": 57.0
+    },
+    "Heathcare Information and Technology": {
+      "levered": 2.209126145179783,
+      "unlevered": 2.206184047489409,
+      "firms": 54.0
+    },
+    "Homebuilding": {
+      "levered": 1.8286152544209555,
+      "unlevered": 1.6510170651721026,
+      "firms": 2.0
+    },
+    "Hospitals/Healthcare Facilities": {
+      "levered": 1.4675018747477102,
+      "unlevered": 1.4054399371620574,
+      "firms": 21.0
+    },
+    "Hotel/Gaming": {
+      "levered": 1.2441515739378293,
+      "unlevered": 1.1631988095230148,
+      "firms": 28.0
+    },
+    "Household Products": {
+      "levered": 1.4660110469691832,
+      "unlevered": 1.5006696592436355,
+      "firms": 72.0
+    },
+    "Information Services": {
+      "levered": 2.3696311042939695,
+      "unlevered": 2.4048662349625323,
+      "firms": 2.0
+    },
+    "Insurance (General)": {
+      "levered": 1.8973225901735773,
+      "unlevered": 1.4628785900437173,
+      "firms": 9.0
+    },
+    "Insurance (Life)": {
+      "levered": 2.075137108489909,
+      "unlevered": 1.563732049493789,
+      "firms": 4.0
+    },
+    "Insurance (Prop/Cas.)": {
+      "levered": 0.9730624980511821,
+      "unlevered": 0.8280856082443533,
+      "firms": 2.0
+    },
+    "Investments & Asset Management": {
+      "levered": 0.9887453863045519,
+      "unlevered": 0.2081043666490333,
+      "firms": 13.0
+    },
+    "Machinery": {
+      "levered": 2.029680250193042,
+      "unlevered": 2.022843073735425,
+      "firms": 422.0
+    },
+    "Metals & Mining": {
+      "levered": 2.144570429791064,
+      "unlevered": 1.9364320711727887,
+      "firms": 125.0
+    },
+    "Office Equipment & Services": {
+      "levered": 1.2507291718018665,
+      "unlevered": 1.3258198696440546,
+      "firms": 12.0
+    },
+    "Oil/Gas (Integrated)": {
+      "levered": 1.2926131059467383,
+      "unlevered": 1.1226455494956387,
+      "firms": 4.0
+    },
+    "Oil/Gas (Production and Exploration)": {
+      "levered": 0.8949058517618953,
+      "unlevered": 0.7919382592459625,
+      "firms": 5.0
+    },
+    "Oil/Gas Distribution": {
+      "levered": 0.9447390359548778,
+      "unlevered": 0.6758952130460208,
+      "firms": 14.0
+    },
+    "Oilfield Svcs/Equip.": {
+      "levered": 1.244381417439338,
+      "unlevered": 1.288773283002912,
+      "firms": 51.0
+    },
+    "Packaging & Container": {
+      "levered": 1.646510136641635,
+      "unlevered": 1.5162207205602045,
+      "firms": 57.0
+    },
+    "Paper/Forest Products": {
+      "levered": 1.7276728615187207,
+      "unlevered": 1.207405846621647,
+      "firms": 37.0
+    },
+    "Power": {
+      "levered": 1.1483916200105302,
+      "unlevered": 0.5778559729560471,
+      "firms": 82.0
+    },
+    "Precious Metals": {
+      "levered": 1.675449353040773,
+      "unlevered": 1.525538519801077,
+      "firms": 15.0
+    },
+    "Publishing & Newspapers": {
+      "levered": 1.657794389772214,
+      "unlevered": 1.909588444117326,
+      "firms": 39.0
+    },
+    "R.E.I.T.": {
+      "levered": null,
+      "unlevered": null,
+      "firms": 2.0
+    },
+    "Real Estate (Development)": {
+      "levered": 2.181214697760516,
+      "unlevered": 0.5724750049031126,
+      "firms": 126.0
+    },
+    "Real Estate (General/Diversified)": {
+      "levered": 1.8804671168509792,
+      "unlevered": 1.1293548987270041,
+      "firms": 24.0
+    },
+    "Real Estate (Operations & Services)": {
+      "levered": 1.5120029387407536,
+      "unlevered": 1.7027542924049217,
+      "firms": 71.0
+    },
+    "Recreation": {
+      "levered": 1.5866572581657883,
+      "unlevered": 1.6719183325105644,
+      "firms": 46.0
+    },
+    "Reinsurance": {
+      "levered": 1.9978202423162925,
+      "unlevered": 1.206680647285657,
+      "firms": 1.0
+    },
+    "Restaurant/Dining": {
+      "levered": 1.5154120638656912,
+      "unlevered": 1.6139374769542716,
+      "firms": 21.0
+    },
+    "Retail (Automotive)": {
+      "levered": 1.7122084946066387,
+      "unlevered": 1.2585448125004217,
+      "firms": 23.0
+    },
+    "Retail (Building Supply)": {
+      "levered": 0.4597697009107795,
+      "unlevered": 0.4142024099304305,
+      "firms": 3.0
+    },
+    "Retail (Distributors)": {
+      "levered": 1.8228807962745113,
+      "unlevered": 1.2534888520914769,
+      "firms": 72.0
+    },
+    "Retail (General)": {
+      "levered": 1.2410032752559959,
+      "unlevered": 1.0489658935952493,
+      "firms": 48.0
+    },
+    "Retail (Grocery and Food)": {
+      "levered": 1.7488066893880156,
+      "unlevered": 1.7161544998700602,
+      "firms": 22.0
+    },
+    "Retail (REITs)": {
+      "levered": 0.0,
+      "unlevered": null,
+      "firms": 0.0
+    },
+    "Retail (Special Lines)": {
+      "levered": 1.4810447531164652,
+      "unlevered": 1.5794737129131535,
+      "firms": 45.0
+    },
+    "Rubber& Tires": {
+      "levered": 1.3982315136106445,
+      "unlevered": 1.2521624792984578,
+      "firms": 16.0
+    },
+    "Semiconductor": {
+      "levered": 1.876689412437403,
+      "unlevered": 1.8588667115553779,
+      "firms": 178.0
+    },
+    "Semiconductor Equip": {
+      "levered": 1.848586795698725,
+      "unlevered": 1.7948202659896397,
+      "firms": 65.0
+    },
+    "Shipbuilding & Marine": {
+      "levered": 0.9783124200134955,
+      "unlevered": 1.0255958503875637,
+      "firms": 39.0
+    },
+    "Shoe": {
+      "levered": 1.2641593097045987,
+      "unlevered": 1.3834849459390823,
+      "firms": 10.0
+    },
+    "Software (Entertainment)": {
+      "levered": 1.7105618716406399,
+      "unlevered": 1.6662336348831999,
+      "firms": 27.0
+    },
+    "Software (Internet)": {
+      "levered": 2.10673710644019,
+      "unlevered": 1.9538234767891685,
+      "firms": 20.0
+    },
+    "Software (System & Application)": {
+      "levered": 2.231674581721928,
+      "unlevered": 2.3204073498469575,
+      "firms": 181.0
+    },
+    "Steel": {
+      "levered": 1.68875981958791,
+      "unlevered": 1.3677889862815615,
+      "firms": 101.0
+    },
+    "Telecom (Wireless)": {
+      "levered": 1.738287743905693,
+      "unlevered": 1.7836534491874396,
+      "firms": 6.0
+    },
+    "Telecom. Equipment": {
+      "levered": 1.9446219519374974,
+      "unlevered": 1.9278897010592793,
+      "firms": 111.0
+    },
+    "Telecom. Services": {
+      "levered": 1.7381994572961132,
+      "unlevered": 1.666093709693449,
+      "firms": 9.0
+    },
+    "Tobacco": {
+      "levered": 1.3687702191277502,
+      "unlevered": 1.3699523078684184,
+      "firms": 2.0
+    },
+    "Transportation": {
+      "levered": 1.3928424121789038,
+      "unlevered": 1.1647643099763558,
+      "firms": 79.0
+    },
+    "Transportation (Railroads)": {
+      "levered": 0.8511965787474103,
+      "unlevered": 0.9122098494505128,
+      "firms": 9.0
+    },
+    "Trucking": {
+      "levered": 1.559146434180386,
+      "unlevered": 1.2994544921632607,
+      "firms": 9.0
+    },
+    "Utility (General)": {
+      "levered": 1.3613081503001225,
+      "unlevered": 0.9156224706868527,
+      "firms": 3.0
+    },
+    "Utility (Water)": {
+      "levered": 1.1377206594703864,
+      "unlevered": 0.6588372196236818,
+      "firms": 32.0
+    },
+    "Total Market": {
+      "levered": 1.7486694035758874,
+      "unlevered": 1.2833333276326973,
+      "firms": 6307.0
+    },
+    "Total Market (without financials)": {
+      "levered": 1.758222645614619,
+      "unlevered": 1.5919827133124613,
+      "firms": 6129.0
+    }
+  }
+}

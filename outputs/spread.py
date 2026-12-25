@@ -134,8 +134,9 @@ def build(rows,offline=False):
             if beta<0:notes.append('β 为负，股权成本可能低于国债收益率')
             if m=='CN':notes.append('沪深300用 510300 ETF 代理')
             ke=rf+beta*erp
+            beta_reg=beta
             financial=r.get('sector') in ('Financials','Financial Services','Finance')
-            z=dict(ke=ke,beta=beta,beta_raw=b,benchmark=index,n=n,rf=rf,erp=erp,wd=None,we=None,kd=None,tax=None,
+            z=dict(ke=ke,beta=beta,beta_raw=b,beta_reg=beta_reg,benchmark=index,n=n,rf=rf,erp=erp,wd=None,we=None,kd=None,tax=None,
                    wacc=None,spread=None,roic_used=None,source=url,erp_url=ERP_URL,erp_period='2026-07',
                    rf_url='https://www.tradingview.com/symbols/TVC-'+m+'10Y/',
                    rf_date=str(dt.datetime.fromtimestamp(risk[7],dt.timezone.utc).date()),
@@ -176,12 +177,29 @@ def build(rows,offline=False):
                 z['roic_used']=roic
                 if roic is not None and z['wacc'] is not None:z['spread']=roic-z['wacc']
             z['basis']='，'.join(notes)
+            import betas
+            betas.apply(r,z)
             out[s]=z
     tmp=W/'spread.tmp'
     tmp.write_text(json.dumps(out,ensure_ascii=False,allow_nan=False,indent=2));tmp.replace(W/'spread.json')
     print('CAPM/WACC',len(out),{k:sum(x[k] is not None for x in out.values()) for k in ('beta_raw','ke','wacc','spread')})
     return out
 
+def refresh(rows):
+    import betas
+    path=W/'spread.json'
+    out=json.loads(path.read_text())
+    by={r['symbol']:r for r in rows}
+    for symbol,capital in out.items():
+        row=by.get(symbol)
+        if row: betas.apply(row,capital)
+    tmp=W/'spread.tmp'
+    tmp.write_text(json.dumps(out,ensure_ascii=False,allow_nan=False,indent=2));tmp.replace(path)
+    print('Bottom-up beta',len(out))
+    return out
+
 if __name__=='__main__':
-    path=Path(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1]!='--offline' else O/'screen.csv'
-    with path.open(encoding='utf-8-sig') as f:build(list(csv.DictReader(f)),'--offline' in sys.argv)
+    path=Path(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1] not in ('--offline','--refresh') else O/'screen.csv'
+    with path.open(encoding='utf-8-sig') as f:rows=list(csv.DictReader(f))
+    if '--refresh' in sys.argv: refresh(rows)
+    else: build(rows,'--offline' in sys.argv)
