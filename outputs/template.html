@@ -1,0 +1,97 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>逆向投资研究台</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f4;color:#193832;margin:auto;max-width:1510px;font:15px/1.6 system-ui;padding:24px}header{background:#103e38;color:white;border-radius:18px;padding:26px 32px}small,footer{color:#627571;font-size:13px}header small{color:#a5d9bf}h1{font-size:32px;margin:5px 0}h2{font-size:19px}button,select,input{border:1px solid #c4d4ce;background:white;color:inherit;padding:9px 12px;font:inherit;border-radius:8px;max-width:100%}button,tr,select{cursor:pointer}button:hover,.on{background:#176858;color:white}nav{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0}main{display:grid;grid-template-columns:minmax(0,1fr) 385px;gap:16px}section,aside,details{background:white;border-radius:14px;padding:16px;min-width:0}aside{align-self:start}article{overflow:auto;max-height:680px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font:14px/1.5 system-ui;font-variant-numeric:tabular-nums}td,th{padding:12px 9px;border-bottom:1px solid #edf1ef}th{position:sticky;top:0;background:#e1ede7}td:first-child,th:first-child{text-align:left}td small{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis}tr:hover,.sel{background:#e8f5ef}.loss{color:#ae472e}b,a{color:#106454}aside input{width:48%}#result{background:#f1f6f2;padding:10px;margin:10px 0}details,footer{margin-top:14px}summary{cursor:pointer}#links{font-size:14px} @media(max-width:900px){main{display:block}aside{margin-top:14px}body{padding:10px}}
+aside details{padding:0} aside td,aside th{padding:4px 3px;font-size:12px}aside p{margin:9px 0}aside table{margin:10px 0}#nav button{font-weight:600} #nav button:nth-child(4){border-style:dashed}summary{color:#106454;font-weight:600} #caption{font-size:14px} .hint{border-left:3px solid #b8a16e;padding:4px 10px;background:#f8f6ee}tr.sel td:first-child{box-shadow:inset 3px 0 #367b69}td:first-child{position:sticky;left:0;background:inherit}tbody tr{background:white}th{z-index:2}#valuation{border-top:1px solid #dfebe7;border-bottom:1px solid #dfebe7;margin:14px 0;padding:12px 0}
+.dcftitle,.scenarios{display:flex;justify-content:space-between;gap:6px;align-items:center}.dcftitle button{padding:4px 10px;font-size:13px}.scenarios button{flex:1;font-size:13px;padding:7px 2px}.scenarios strong{display:block;font-size:16px}
+#fair{background:#ecf6f0;padding:12px 16px;margin:12px 0;border-radius:10px}
+#fair strong{font-size:29px;color:#125442}#fair span{font-size:18px;font-weight:600}
+.assumptions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.assumptions label{font-size:12px;color:#47685d}.assumptions input{display:block;padding:6px;width:100%;font-size:15px}
+#bridge{overflow:auto}.positive{color:#007357;font-weight:600}#valuation details{font-size:14px}#nav button:nth-child(4){border-style:solid}#rows td{font-variant-numeric:tabular-nums}#sensitivity td,#sensitivity th{text-align:center}#sensitivity td.base{font-weight:700;background:#d8ece1}#nav button:first-child{font-weight:750}
+.band,.cap{padding:12px;background:#eaf5ef;margin:12px 0;border-radius:10px}.cap{background:#f4f6f5;font-size:14px}.cap details{background:transparent}.band .scenarios{margin:10px 0}.band strong{font-size:20px}.band .scenarios div:nth-child(2){color:#076943}aside{overflow-wrap:anywhere}th:first-child{left:0;z-index:3}#rows td:first-child small{max-width:165px;overflow:hidden;text-overflow:ellipsis}</style>
+<header><small>美股 · 港股 · A 股　 /　 收盘快照　 ·　 <span id="stamp"></span></small><h1>逆向投资研究台</h1><div id="intro"></div></header>
+<nav id="markets"></nav><nav id="nav"></nav>
+<main><section><nav style="margin-top:0"><input id="query" placeholder="搜索代码或公司名" size=18><select id="sector"><option value="">所有行业</option></select><select id="status" aria-label="蓝筹筛选" onchange="render()"><option value="all">全部覆盖</option><option value="passed">初筛通过</option><option value="discount">通过且低于基准</option><option value="stress">通过、正超额回报且低于保守值</option><option value="other">未入选</option></select><button id="save">导出筛选结果</button></nav>
+<p id="caption"></p><article><table><thead id="head"></thead><tbody id="rows"></tbody></table></article></section>
+<aside id="panel"></aside></main>
+<details><summary>蓝筹筛选与资本成本</summary><p>蓝筹两组独立于跌幅筛选。稳定组考察五年经营现金流和股息、杠杆与派息覆盖。按五年股息和永续股息折现，基准折现率取 CAPM、5%、无风险利率加 3 个百分点的最高值。经营现金流未扣资本开支。</p><p>银行初筛要求五年 ROE 每年不低于 6%，滚动 ROE 覆盖股权成本，常态 ROE 高于股权成本至少 1.5 个百分点，每股净资产增长，核心一级资本充足率至少 10%。有可比数据时还要求不良率不超过 2%、拨备覆盖率至少 150%。银行按每股净资产加未来十年剩余收益现值估算。前五年维持常态 ROE，后五年超额收益率逐渐归零。股权成本以 8% 为下限。初筛还需要核验监管数据，未核验不代表经营不合格。详见个股参数。</p><p>股权成本 = 上市地十年期国债利率 + 调整 β × 市场风险溢价。WACC 按股权市值和账面债务加权，债务成本扣除税盾。β 用近两年周收益估算，样本不足取 1。债务信用利差按杠杆分档估算。ROIC 优先用近期数据，历史估算见年度表。超额回报使用未设下限的 WACC，银行使用模型股权成本。各项下限为研究假设，非市场报价。</p></details>
+<details><summary>每股 DCF 估值方法及限制</summary>
+<p>覆盖完整复利池，另复核腾讯和阿里。使用企业自由现金流（FCFF），按年末折现 10 年，另加永续价值。股权价值取企业价值加现金与短期投资减总债务，扣除已披露的少数股权、优先股，按滚动加权稀释股数折算（缺失时使用基本股数）。负值按零显示。港股按收盘日或之前最近可得的 Yahoo Finance 汇率换算。模型未单独重估长期投资、期权或剔除运营所需现金。</p>
+<p>起点采用 Stock Analysis 滚动十二个月营收，乘以当前营业利润率和最近三个完整财年利润率中位数的均值，再扣税。有效税率取滚动期及近三年内 0–50% 有效值的中位数，限制在 12–30%，缺失用 21%。前五年税后营业利润增速为三年营收年化增速与 3% 的均值，限制在 −3% 到 12%。</p>
+<p>每年 FCFF = 税后营业利润 × (1 − 再投资率)。前五年再投资率取历史基准和正增长率 ÷ 增量 ROIC 中较高者。增量 ROIC 按历史中位数限制在 10–40%。历史基准按（资本开支 − 折旧摊销 − 营运资本现金流贡献）÷ 税后营业利润估算，取滚动值与此前至多三个财年中位数的均值，限制在 0–85%。滚动项缺失时用年度中位数。第 6 至 10 年增速和再投资率线性过渡至永续水平。稳定期再投资率为永续增速 ÷ 12%。</p>
+<p>各公司按估算 WACC 折现，基准下限 5%，缺失时美股用 9%，A 股及港股用 10%，永续增速 2.5%。保守情景将前五年增速下调 3 个百分点、WACC 上调 1 个百分点、永续增速下调 0.5 个百分点，乐观情景反向调整。外币现金流按即期汇率不变处理。终值 = 第 11 年 FCFF ÷ (WACC − 永续增速)。空间 = 估值 ÷ 收盘价 − 1；安全边际 = 1 − 收盘价 ÷ 估值。两者都不是预期年化收益率。<a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/littlebook/cashflows.htm">FCFF 方法参考</a></p></details>
+<details><summary>筛选口径与限制</summary>
+<p>价格截至表头各市场所示交易日，分别为美元、港币和人民币。30 日和 90 日按自然日计算，使用截止日或之前的复权收盘价。回撤相对过去 364 天最高复权收盘价。历史不足时留空。自选中不属于标普 500 的证券缺少 Finviz 快照。复权依赖行情源，遇到异常应复核拆股、分配或分拆。</p>
+<p><b>入围条件</b>　优质复利候选要求距 52 周高点回撤至少 10%，或 30 天复权跌幅至少 20%。完整复利池不设跌幅门槛，包含已入选的复利候选。周期股、困境反转与待核验沿用 30 天跌幅至少 20% 或 52 周回撤至少 30% 的原深跌信号。“全部”可查看未触发价格条件的公司。待核验收录已触发但未能归类的股票，包括金融和房地产。旧版质量及低估值观察标签仍保留在 CSV 的 focus 和 cheap 列。</p>
+<p><b>分组顺序</b>　首先单列行业周期暴露高的公司，包括芯片、油服和住宅建筑等，按行业与个别公司业务判断。其余公司要求历史估算 ROIC 中位数 ≥15%、营业利润率中位数 ≥8%、至少 80% 的有效年份自由现金流为正。三项分别至少需要 5 年数据。当前利润率较历史中位数相对下降至少 30%，或相对下降至少 15% 且绝对下降至少 3 个百分点，列入困境反转，复苏尚待验证。其他公司的当前利润率须处在历史中位数的 70% 以上至 150% 之间且不低于 8%，各年经营利润均为正，债务权益比 0 至 1.5，可预测性 ≥70 分才列入优质复利。</p>
+<p><b>可预测性</b>　美股取 SEC 最近至多 10 个财年，港股和 A 股取最近至多 5 个财年，最低 5 年。估算资本回报 25 分、营业利润率 20 分、自由现金流率 20 分、营收增速 15 分、逆境韧性 10 分、资本开支率 10 分。除韧性和增速外，单项得分为权重 × max(0, 1 − 总体标准差 ÷ max(|中位数|, 尺度下限))。下限分别为 10%、5%、5%、2%。增速用至少 4 对相邻年，分母固定为 30%。韧性按最低营业利润率相对正中位数的比例计分，亏损计零。样本长度不同，分数只供比较经营波动，不能预测收益。</p>
+<p><b>估算口径</b>　美股年度 ROIC 以营业利润 × 79% 除以平均投入资本（股东权益加债务减现金），与 Finviz 当期 ROIC 口径有别。NKE 用毛利减销售及管理费用补算营业利润，LULU 部分年度用含受限现金的余额。自由现金流按经营现金流减资本开支计算。年度历史采用 SEC CompanyFacts 的可用修订数据，历史中位数只用于对照，不保证盈利回归。分类、权重和门槛是研究假设，未经收益回测。</p>
+<p>美股财务快照取自 Finviz，FCF 收益率按 P/FCF 倒数计算。缺失显示为 —，不推断为零。当前盈利和 ROIC 可能处于周期高点。自选来自 watchlist.txt，可自行调整。SEC 近期公告覆盖部分急跌、深回撤、自选与筛选入围公司，列示申报日期，需阅读原文核实原因。未接入历史盈利预期与 13F 成本。</p>
+<p><b>港股及 A 股</b>　按 TradingView 的恒生指数与沪深 300 成分扫描，采用 Yahoo Finance 复权行情和 TradingView 行业、滚动营业利润率。PE 用抓取时的倍数和报价按已收盘价格折算。其余比率与年度报表取自 Stock Analysis，报表缓存最长 7 天，ROIC 按该来源口径，和美股不宜直接比较。双重上市按证券分别计数；缺少本地年报时引用同一发行人另一上市地的年度数据，不移用股价和估值。原三类对金融和地产另列待核验，独立金融筛选另见金融蓝筹。港股及 A 股提供披露入口，尚未逐份抓取公告。</p><div id="coverage"></div></details>
+<footer><a href="https://aswathdamodaran.blogspot.com/2025/04/buy-dip-draw-and-dangers-of-contrarian.html">Damodaran 原文</a>　·　<a href="https://finviz.com/screener.ashx?v=161&f=idx_sp500">Finviz</a>　·　Yahoo Finance　·　SEC EDGAR　 /　仅供研究</footer>
+<script>
+const D=DATA_HERE, $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), fmt=(x,p=false)=>x==null?'—':p?(x*100).toFixed(1)+'%':x.toFixed(2)
+/*DCF_SCRIPT*/
+/*BLUE_SCRIPT*/
+const cols=['symbol','price','dcf','upside','mos','dcf_bear','dcf_bull','dd52','group','score','r30','op_margin','median_margin','median_roic','fcf_yield','pe','r90','years','roic','debt_equity'], labels=['公司','收盘','基准 DCF','相对空间','安全边际','保守','乐观','回撤','研究组','可预测性','30 日','营业利润率','历史营业利润率','历史 ROIC','FCF 率','PE','90 日','年数','当期 ROIC','债务/权益'], tabs={stable:'稳定现金流蓝筹',bank:'金融蓝筹',has_spread:'超额回报',valued:'FCFF 估值',compound:'复利候选',quality_pool:'完整复利池',cyclical:'周期股',recovery:'困境反转',pending:'待核验',watch:'自选',drop:'30 日急跌',deep:'深回撤',all:'全部'}
+const hints={stable:'公用事业、电信与基建。通过后用两阶段股息折现。',bank:'银行用剩余收益法，未核验监管指标的银行仅供观察。保险、证券与资管暂不估值。',has_spread:'非金融看 ROIC−WACC，金融看滚动 ROE−股权成本。pp 表示百分点。',valued:'逐股点击可试算。相对空间 = 估值 ÷ 收盘 − 1。',quality_pool:'只看经营质量，不限跌幅。已包含复利候选。',compound:'52 周回撤 ≥10% 或 30 天跌幅 ≥20%。经营质量标准未变。',cyclical:'高周期暴露优先分流。比较当前与中周期利润率，警惕盈利高点。',recovery:'盈利能力明显低于历史水平。需核查品牌、竞争和偿债压力。',pending:'已触发价格条件，但未通过分组条件。点选查看原因。'}
+let tab='compound',key='score',sign=-1,list=[],active=''
+D.data.forEach(x=>x.valued=x.dcf!=null)
+let market='',universe=D.data
+const aliases={'600900.SS':'长江电力','600036.SS':'招商银行 招行','3968.HK':'招商银行 招行','1398.HK':'工商银行 工行','601398.SS':'工商银行 工行','600519.SS':'贵州茅台','0700.HK':'腾讯控股','9988.HK':'阿里巴巴'}
+const marketNames={US:'美股',HK:'港股',CN:'A 股'}
+function choose(m){
+market=m;universe=D.data.filter(x=>!m||x.market===m)
+$('query').value='';$('sector').innerHTML='<option value="">所有行业</option>'
+for(let v of [...new Set(universe.map(x=>x.sector))].sort())$('sector').add(new Option(v,v))
+$('markets').replaceChildren()
+for(let v of ['','US','HK','CN']){let b=document.createElement('button');b.textContent=(marketNames[v]||'三地合计')+' '+D.data.filter(x=>!v||v===x.market).length;b.className=v===m?'on':'';b.onclick=()=>choose(v);$('markets').append(b)}
+$('stamp').textContent=[...new Set(universe.map(x=>marketNames[x.market]+' '+x.date+' '+x.currency))].join('　')
+$('intro').textContent=universe.length+' 只证券　 /　 稳定现金流通过 '+universe.filter(x=>x.stable&&x.blue_qualified).length+'　 /　 金融通过 '+universe.filter(x=>x.bank&&x.blue_qualified).length+'　 /　 蓝筹通过且低于基准 '+universe.filter(x=>x.blue_discount).length
+$('coverage').textContent=D.note
+switchTab('stable')
+}
+function show(i){
+const x=list[i];active=x?.symbol
+document.querySelectorAll('#rows tr').forEach((r,j)=>r.classList.toggle('sel',i===j))
+if(!x){
+ $('panel').textContent='当前条件下没有标的。'
+ let q=$('query').value.trim()
+ if(q&&tab!=='all'){
+  let btn=document.createElement('button');btn.textContent='在三地全部证券中搜索'
+  btn.onclick=()=>{choose('');switchTab('all');$('query').value=q;render()}
+  $('panel').append(btn)
+ }
+ return
+}
+$('panel').innerHTML='<small>'+marketNames[x.market]+' · '+x.currency+' · '+x.date+' · '+esc(x.sector)+'</small><h2>'+esc(x.symbol)+' · '+esc(x.name)+'</h2><a target="_blank" href="https://finance.yahoo.com/quote/'+x.symbol+'/history/">历史价格</a>　<a target="_blank" href="'+esc(x.financial_url||('https://finviz.com/quote.ashx?t='+x.symbol))+'">财务指标</a>　<a target="_blank" href="'+(x.market==='HK'?'https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=zh':x.market==='CN'?'https://www.cninfo.com.cn/':'https://www.sec.gov/edgar/search/#/q='+x.symbol)+'">公告查询</a><p>远期 PE　'+fmt(x.forward_pe)+'<br>营业利润率　'+fmt(x.op_margin,true)+'<br>五年营收增速　'+fmt(x.sales_growth_5y,true)+'</p><div id="links">'+(x.events.length?x.events.map(e=>'<a target="_blank" href="'+esc(e.url)+'">'+esc(e.date+' · '+e.form+' '+e.items)+'</a>').join('<br>'):'请从对应交易所或披露平台核查公告。')+'</div><hr><h2>补充试算 · 市盈率法</h2><p>假设未来一年每股盈利和合理 PE 各是多少？先按坏消息下调盈利，再考虑风险上升对倍数的影响。</p><input id="eps" type="number" placeholder="同币种 EPS"> <input id="mult" type="number" placeholder="合理 PE"><div id="result"></div><small>简化倍数法，仅用于正盈利企业。安全边际 = 1 − 收盘价 ÷ 估值。输入只在当前选中时显示。</small>'
+if(x.bank){$('panel').innerHTML=$('panel').innerHTML.split('<p>远期')[0];capitalInfo(x);return}
+const profiles={low:'低',medium:'中',high:'高',unknown:'未知'}
+const hist=x.annual.map(a=>'<tr><td>'+esc(a.year)+'</td><td>'+fmt(a.op/a.revenue,true)+'</td><td>'+fmt(a.fcf==null?null:a.fcf/a.revenue,true)+'</td><td>'+fmt(a.roic,true)+'</td></tr>').reverse().join('')
+$('panel').querySelector('h2').insertAdjacentHTML('afterend','<b>'+(x.blue_group?'跌幅与分类 · ':'')+x.group+(x.tier?' · '+x.tier:'')+' · 周期暴露'+profiles[x.cycle]+'</b><br><small>'+(x.selected?'价格触发 · 已入组':x.pending?'价格触发 · 未入组':'未触发价格条件')+'</small><p>'+esc(x.cycle_reason)+'</p><p class="hint">'+esc(x.reason)+'</p><p>营业利润率　'+fmt(x.op_margin,true)+'　历史中位 '+fmt(x.median_margin,true)+'<br>历史估算 ROIC　'+fmt(x.median_roic,true)+'（'+x.roic_years+' 年）<br>正自由现金流　'+x.positive_fcf+' / '+x.fcf_years+' 年</p><details><summary>可预测性 '+(x.score??'—')+' / 100 · 展开年度数据</summary><small>'+Object.entries(x.parts).map(([k,v])=>k+' '+v).join('　')+'</small><table><tr><th>财年</th><th>营业率</th><th>FCF率</th><th>ROIC</th></tr>'+hist+'</table></details><br>')
+if(x.issuer&&x.issuer!==x.symbol)$('links').insertAdjacentHTML('beforebegin','<small>年度财报引用同一发行人的 '+esc(x.issuer)+'</small>')
+if(x.note)$('links').insertAdjacentHTML('beforebegin','<p><b>复核笔记 · '+esc(x.note[0])+'</b><br>'+esc(x.note[1])+' <a target="_blank" href="'+esc(x.note[2])+'">公司财报</a></p>')
+valuation(x)
+capitalInfo(x)
+function calc(){let a=+$('eps').value,b=+$('mult').value;$('result').textContent=a>0&&b>0?'估值 '+x.currency+' '+fmt(a*b)+'　安全边际 '+fmt(1-x.price/(a*b),true):'若按 15 倍 PE，现价隐含 EPS 为 '+x.currency+' '+fmt(x.price/15)}
+$('eps').oninput=$('mult').oninput=calc;calc()
+}
+const dcfCols=cols.slice(),dcfLabels=labels.slice()
+function render(){
+const mode=['valued','compound','quality_pool'].includes(tab)
+const blueTab=['stable','bank'].includes(tab)
+$('status').hidden=!blueTab
+const order=blueTab?['symbol','blue_qualified','price','blue_base','blue_upside',...(tab==='bank'?['equity_spread','roe','ke','pb','bvps']:['spread','roic_used','wacc']),'blue_bear','blue_bull','blue_mos','dd52']:tab==='has_spread'?['symbol','spread','roic_used','wacc','equity_spread','roe','ke','beta','rf','erp']:mode?[...dcfCols.slice(0,5),'spread','wacc',...dcfCols.slice(5)]:['symbol','group','score','price','r30','dd52','op_margin','median_margin','median_roic','fcf_yield','pe','r90','years','roic','debt_equity','dcf','upside']
+cols.splice(0,cols.length,...order)
+labels.splice(0,labels.length,...order.map(k=>extra[k]||dcfLabels[dcfCols.indexOf(k)]))
+$('nav').replaceChildren()
+for(let [k,v] of Object.entries(tabs)){let btn=document.createElement('button');btn.className=tab===k?'on':'';btn.textContent=v+' '+universe.filter(x=>x[k]).length;btn.onclick=()=>switchTab(k);$('nav').append(btn)}
+list=universe.filter(x=>x[tab]&&filterBlue(x)&&(!$('sector').value||x.sector===$('sector').value)&&(x.symbol+' '+x.name+' '+(aliases[x.symbol]||'')).toLowerCase().includes($('query').value.toLowerCase())).sort((a,b)=>key==='blue_upside'&&a.blue_qualified!==b.blue_qualified?b.blue_qualified-a.blue_qualified:a[key]==null?b[key]==null?0:1:b[key]==null?-1:sign*(['symbol','group'].includes(key)?a[key].localeCompare(b[key]):a[key]-b[key]))
+$('caption').textContent=list.length+' 只 · '+(blueTab?'通过 '+list.filter(x=>x.blue_qualified).length+' · 通过且低于基准 '+list.filter(x=>x.blue_discount).length+' · 通过且超额回报为正、低于保守值 '+list.filter(robustBlue).length+' · ':'')+(tab==='valued'?'基准高于收盘 '+list.filter(x=>x.dcf>x.price).length+' 只，保守仍高于收盘 '+list.filter(x=>x.dcf_bear>x.price).length+' 只。':'')+(hints[tab]||'★ 为自选。')+' 点击列名排序。'
+$('head').innerHTML='<tr>'+labels.map((h,i)=>'<th onclick="sortBy('+i+')">'+h+(cols[i]===key?(sign>0?' ↑':' ↓'):'')+'</th>').join('')+'</tr>'
+$('rows').innerHTML=list.map((x,i)=>'<tr onclick="show('+i+');if(innerWidth<900)document.getElementById(\'panel\').scrollIntoView()"><td><b>'+esc(x.symbol)+' '+x.currency+(x.watch?' ★':'')+'</b><small>'+esc(x.name)+'</small></td>'+cols.slice(1).map(k=>'<td class="'+(x[k]<0?'loss':k==='upside'&&x[k]>0?'positive':'')+'">'+(extra[k]?cell(x,k):k==='group'?(x.tier?x.group+'<small>'+x.tier+'</small>':x.group):k==='years'?x.years:k==='score'?(x.score??'—'):fmt(x[k],['upside','mos','r30','r90','dd52','roic','fcf_yield','median_margin','median_roic','op_margin'].includes(k)))+'</td>').join('')+'</tr>').join('')
+show(0)}
+function sortBy(i){sign=key===cols[i]?-sign:['mos','upside','score'].includes(cols[i])?-1:1;key=cols[i];render()}
+$('query').oninput=$('sector').onchange=render
+$('save').onclick=()=>{let out=['market','currency','date','selected','tier','name','blue_reason',...cols];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[out,...list.map(x=>out.map(k=>x[k]))].map(x=>x.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')]));a.download=(market||'all')+'-'+tab+'-'+(list[0]?.date||D.date)+'.csv';a.click()}
+choose('')
+</script></html>

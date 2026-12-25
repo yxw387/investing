@@ -1,0 +1,12 @@
+{
+  "company": "Demo",
+  "currency": "USD",
+  "units": "millions",
+  "valuation_date": "2026-01-01",
+  "shares": 10,
+  "cashflow_basis": "fcfe",
+  "scenarios": [{"name":"Base","branches":[
+    {"name":"Finite","probability":1,"cost_of_equity":0.1,
+     "cashflows":[{"time":1,"amount":110}]}
+  ]}]
+}

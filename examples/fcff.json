@@ -1,0 +1,72 @@
+{
+  "company": "Demo",
+  "valuation_date": "2026-01-01",
+  "currency": "USD",
+  "units": "millions",
+  "base": {
+    "revenue": 10000,
+    "cash": 1000,
+    "cross_holdings": 0,
+    "debt": 2000,
+    "minority_interest": 0,
+    "other_claims": 0,
+    "option_value": 0,
+    "shares": 500,
+    "nol_carryforward": 0
+  },
+  "riskfree_rate": 0.04,
+  "scenarios": [
+    {
+      "name": "Base",
+      "forecast": {
+        "revenue_growth": [
+          0.08,
+          0.07,
+          0.06,
+          0.05,
+          0.04
+        ],
+        "ebit_margin": [
+          0.18,
+          0.19,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "tax_rate": 0.25,
+        "sales_to_capital": 1.5,
+        "minimum_reinvestment": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost_of_capital": [
+          0.1,
+          0.095,
+          0.09,
+          0.0875,
+          0.085
+        ],
+        "reinvestment_lag_years": 1
+      },
+      "terminal": {
+        "growth": 0.03,
+        "cost_of_capital": 0.085,
+        "return_on_invested_capital": 0.085
+      },
+      "failure": {
+        "probability": 0,
+        "proceeds": 0
+      }
+    }
+  ],
+  "sources": [
+    {
+      "input": "LTM revenue",
+      "url": "https://example.com/filing",
+      "note": "Derived from FY plus current YTD less prior YTD"
+    }
+  ]
+}
