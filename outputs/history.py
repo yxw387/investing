@@ -10,7 +10,9 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 WORK=Path(__file__).resolve().parents[1]/'work'
 CACHE=WORK/'histsec'
-EXTRA={}
+DATA=Path(__file__).resolve().parents[1]/'outputs'/'data'
+OVERRIDES=json.loads((DATA/'sec_overrides.json').read_text())
+EXTRA={k:int(v) for k,v in (OVERRIDES.get('extra_cik') or {}).items()}
 UA=os.getenv('SEC_USER_AGENT','Contrarian screening research (investor research tool)')
 lock=threading.Lock()
 next_time=0
@@ -76,15 +78,11 @@ def series(facts,symbol=''):
     # NKE reports gross profit and total SG&A without tagging operating income.
     flow=FLOW.copy()
     stock=STOCK.copy()
-    if symbol=='NKE':
-        flow.update(gross='GrossProfit',sga='SellingGeneralAndAdministrativeExpense')
-    # Agilent FY24 10-K p62: parent equity 5898/5845 million. Later
-    # comparative inclusive tags contain negative components, not total equity.
-    if symbol=='A':
-        stock['equity']='StockholdersEquity'
-    if symbol=='LULU':
-        stock['cash']+=' CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents'
-        stock['short']+=' OtherBorrowings'
+    override=(OVERRIDES.get('symbols') or {}).get(symbol) or {}
+    flow.update(override.get('flow') or {})
+    stock.update(override.get('stock') or {})
+    for key, extra in (override.get('stock_append') or {}).items():
+        stock[key]=stock.get(key,'')+' '+extra
     tags={**facts.get('ifrs-full',{}),**facts.get('us-gaap',{})}
     groups={}
     for key,options in {**flow,**stock}.items():
@@ -108,7 +106,7 @@ def series(facts,symbol=''):
         if result and (dt.date.fromisoformat(result[-1]['end'])-dt.date.fromisoformat(end)).days<335:continue
         d=annual[end]
         op=d.get('op')
-        if symbol=='NKE' and op is None and 'gross' in d and 'sga' in d:
+        if override.get('derive_op_from_gross_sga') and op is None and 'gross' in d and 'sga' in d:
             op=d['gross']-d['sga']
         cfo=d.get('cfo')
         capex=abs(d['capex']) if 'capex' in d else None

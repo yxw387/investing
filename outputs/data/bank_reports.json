@@ -1,0 +1,41 @@
+{
+  "period": "2026-09-30",
+  "max_age_days": 180,
+  "reports": {
+    "600036.SS": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649239.PDF",
+      "cet1": 0.1439,
+      "npl": 0.0094,
+      "coverage": 3.8939,
+      "roe": 0.1349
+    },
+    "3968.HK": {
+      "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225649239.PDF",
+      "cet1": 0.1439,
+      "npl": 0.0094,
+      "coverage": 3.8939,
+      "roe": 0.1349
+    },
+    "601398.SS": {
+      "url": "https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/Announce20261030_4.pdf",
+      "cet1": 0.1307,
+      "npl": 0.0129,
+      "coverage": 2.1164,
+      "roe": 0.0933
+    },
+    "1398.HK": {
+      "url": "https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/Announce20261030_4.pdf",
+      "cet1": 0.1307,
+      "npl": 0.0129,
+      "coverage": 2.1164,
+      "roe": 0.0933
+    },
+    "JPM": {
+      "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/corp-q3-2026.pdf",
+      "cet1": 0.14,
+      "npl": null,
+      "coverage": null,
+      "roe": null
+    }
+  }
+}

@@ -1,7 +1,8 @@
 """Enterprise FCFF scenarios, expressed per share in listing currency."""
-import csv,datetime as dt,math,statistics as st,json,re,subprocess,time
+import csv,datetime as dt,math,statistics as st,json,re,subprocess,time,sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from fetch import FetchError, fetch_text
 O=Path(__file__).resolve().parent
 W=O.parent/'work'/'dcf'
 W.mkdir(parents=True,exist_ok=True)
@@ -10,19 +11,14 @@ def root(row):
     if row['market']=='US':
         return 'https://stockanalysis.com/stocks/'+row['symbol'].lower().replace('-','.')+'/financials/'
     return row['financial_url']
-def fetch(url,p,kind,offline):
-    if p.exists() and (offline or time.time()-p.stat().st_mtime<18*3600):
-        return p.read_text()
-    if offline:raise ValueError('缺少报表缓存')
-    args=['curl','-fsSL','--max-time','18','--retry','1']
-    if kind=='fx':args+=['-A','Mozilla/5.0']
-    b=subprocess.run(args+[url],capture_output=True)
-    if b.returncode:raise ValueError(url+' 读取失败')
-    text=b.stdout.decode()
-    if kind=='fx':json.loads(text)
-    elif 'financialData:{datekey:' not in text: raise ValueError('报表格式变化')
-    t=p.with_suffix(p.suffix+'.tmp');t.write_text(text);t.replace(p)
-    return text
+def fetch(url,p,kind,offline,retry_missing=False):
+    def validator(text):
+        if kind=='fx':json.loads(text)
+        elif 'financialData:{datekey:' not in text: raise ValueError('报表格式变化')
+    try:
+        return fetch_text(url,p,max_age=18*3600,offline=offline,retry_missing=retry_missing or '--retry-missing' in sys.argv,timeout=18,user_agent='Mozilla/5.0' if kind=='fx' else None,validator=validator)
+    except (FetchError,ValueError) as exc:
+        raise ValueError('缺少报表缓存' if offline else url+' 读取失败: '+str(exc)[:80]) from exc
 def report(row,kind,offline):
     url=root(row)+kind+'/'
     text=fetch(url,W/((row.get('issuer') or row['symbol'])+'-'+kind),kind,offline)
@@ -37,7 +33,7 @@ def prepare(data,offline=False):
         try:
             for k in pages:report(row,k,offline)
         except Exception as exc: print(row['symbol'],str(exc),flush=True)
-    with ThreadPoolExecutor(4) as pool:list(pool.map(get,items.values()))
+    with ThreadPoolExecutor(2) as pool:list(pool.map(get,items.values()))
     for cc in ['CNYHKD','USDHKD']:
         try:fetch('https://query1.finance.yahoo.com/v8/finance/chart/'+cc+'=X?range=1mo&interval=1d',W/cc,'fx',offline)
         except Exception as exc:print(exc)
@@ -72,9 +68,16 @@ def inputs(row):
     def first(d,key,default=None):
         val=d.get(key,[None])[0]
         return val if val is not None else default
-    rev=i['revenue'];op=i['opinc']
+    def series(*keys):
+        for key in keys:
+            values=i.get(key)
+            if values and any(v is not None for v in values):
+                return values
+        raise ValueError('缺少 '+keys[0])
+    rev=series('revenue','revenueAsReported','revenueIns')
+    op=series('opinc','opincIns','ebit')
     shares=first(i,'sharesDiluted') or first(i,'sharesBasic')
-    if shares<=0 or min(rev[:4])<=0:raise ValueError('股本或营收无效')
+    if shares<=0 or min(v for v in rev[:4] if v is not None)<=0:raise ValueError('股本或营收无效')
     net=first(b,'netcash')
     if net is None:net=b['totalcash'][0]-b['debt'][0]
     minority=first(b,'minorityInterestBS',0)

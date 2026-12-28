@@ -36,7 +36,6 @@ _group('high','旅客预算变化与固定成本放大盈利波动。','Airlines
 _group('high','货量与运价同时影响运输利润。','Integrated Freight & Logistics|Trucking|Railroads')
 _group('medium','可选消费和库存折扣影响利润，须区分行业波动和品牌受损。','Apparel Manufacturing|Apparel Retail|Footwear & Accessories|Luxury Goods|Specialty Retail')
 _group('high','休闲大件采购和渠道库存放大波动。','Leisure')
-_names('high','商用卡车更新和发动机需求随经济周期变化。','CMI')
 _group('high','信贷供需、息差与坏账周期影响盈利。','Banks - Diversified|Banks - Regional|Credit Services')
 _group('high','发行、交易和融资活动受市场周期影响。','Capital Markets')
 _group('high','企业可迅速削减广告投放。','Advertising Agencies|Internet Content & Information')
@@ -65,23 +64,10 @@ _group('low','基础服务持续需求和费率监管缓冲经济波动。','Uti
 _group('low','持续性服务和经常性付费缓冲需求变化。','Telecom Services|Waste Management|Personal Services|Insurance Brokers')
 
 # Issuer exceptions take precedence over broad vendor labels.
-_names('high','锂价、库存和矿山供给影响盈利。','ALB')
-# https://www.sec.gov/Archives/edgar/data/1489393/000148939326000012/lyb-20251231.htm
-_names('high','聚烯烃价差和行业开工率影响利润。','LYB')
-_names('high','家具家居消费与房屋成交和装修需求相关。','WSM')
-_names('high','木材价格及新屋开工量影响利润。','WY')
-_names('high','加密资产价格与交易活跃度影响手续费。','COIN')
-_names('high','数据中心建设与光通信设备投资影响订单。','COHR CIEN LITE')
-_names('high','商用飞机交付和航空公司资本开支影响业绩。','BA')
-_names('medium','维修替换需求通常比新车购买更难推迟。','AZO ORLY GPC')
-# https://www.sec.gov/Archives/edgar/data/1403161/000140316126000079/v-20260331.htm
-_names('medium','支付量和跨境消费影响收费，区别于直接放贷。','V MA PYPL FISV GPN')
-_names('medium','折扣定位可部分缓冲服饰消费收缩。','TJX ROST')
-_names('medium','高端美妆需求随消费预算和渠道库存变化。','EL')
-_names('low','基础食品和日用品需求相对稳定。','WMT COST')
-_names('low','政府长期采购缓冲商业需求波动，留意预算变化。','LMT NOC GD HII LHX AXON')
-_names('low','医疗检测或长期用药需求相对稳定。','DGX LH DVA AZN')
-_names('low','必要服务及长期合同降低短期需求敏感度。','VRSN JKHY TYL VRSK')
+from pathlib import Path as _Path
+import json as _json
+for _symbol, (_level, _reason) in _json.loads((_Path(__file__).with_name('data')/'cycle_overrides.json').read_text())['issuers'].items():
+    _names(_level, _reason, _symbol)
 
 def exposure(symbol, industry):
     """Return a (level, Chinese reason) tuple. Never impute low from missing data."""

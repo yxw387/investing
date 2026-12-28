@@ -31,10 +31,12 @@ Agent 验证请用 [verify-investing](.cursor/skills/verify-investing/SKILL.md)�
 ```sh
 export SEC_USER_AGENT='Research project contact@example.com'
 python3 outputs/run.py
+python3 outputs/run.py --retry-missing
+python3 outputs/run.py --markets US
 python3 outputs/validate.py
 ```
 
-用浏览器打开生成的 outputs/index.html。默认页是捡垃圾。首次运行需下载历史数据。已有完整缓存时可用 python3 outputs/run.py --cached 重算，报价日期不会自动前移。自选美股代码可逐行写入本地 outputs/watchlist.txt，非指数证券可能缺财报和评分。
+用浏览器打开生成的 outputs/index.html。默认页是捡垃圾。首次运行需下载历史数据。已有完整缓存时可用 python3 outputs/run.py --cached 重算，报价日期不会自动前移。缺报表缓存时用 `--retry-missing` 只补抓缺失项。自选可逐行写入本地 outputs/watchlist.txt，支持美股代码以及 `9988.HK`、`000858.SZ`、`600436.SS` 这类后缀。
 
 | 文件 | 用途 |
 | --- | --- |

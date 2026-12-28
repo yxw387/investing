@@ -1,0 +1,5 @@
+{
+  "US": {"index": "^GSPC", "group": "SP:SPX", "erp": 0.0442, "tax": 0.21, "iso": "united-states", "rf_default": 0.0442, "currency": "USD"},
+  "HK": {"index": "^HSI", "group": "HSI:HSI", "erp": 0.0494, "tax": 0.165, "iso": "hong-kong-sar", "rf_default": 0.036, "currency": "HKD"},
+  "CN": {"index": "510300.SS", "group": "SSE:000300", "erp": 0.0507, "tax": 0.25, "iso": "peoples-republic-of-china", "rf_default": 0.018, "currency": "CNY"}
+}

@@ -23,7 +23,7 @@ For a real company, read [references/research-and-normalization.md](references/r
 6. Run the deterministic calculator for ordinary non-financial companies:
 
 ```bash
-python3 scripts/value_fcff.py examples/fcff-example.json
+python3 value-cashflow-assets/scripts/value_fcff.py examples/fcff.json
 ```
 
 7. Investigate every diagnostic warning. Do not publish a valuation that merely produces a number.
@@ -34,7 +34,7 @@ For a portable handoff or a new receiving AI, read
 research evidence, model routing and the output contract. For finite assets,
 biotech decision trees, explicit FCFE or dividends, use
 [references/cashflows-schema.md](references/cashflows-schema.md) and
-`python3 scripts/value_cashflows.py examples/cashflows-example.json`.
+`python3 value-cashflow-assets/scripts/value_cashflows.py examples/fcfe.json`.
 That calculator discounts already-built cashflows; it does not invent sales,
 clinical probabilities, taxes, product margins or funding assumptions.
 

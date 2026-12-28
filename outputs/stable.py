@@ -12,18 +12,31 @@ def coverage(row):
     if row['sector']=='Utilities' or i in ('Electric Utilities','Alternative Power Generation','Gas Distributors'):return '公用事业'
     if i in ('Telecom Services','Wireless Telecommunications','Major Telecommunications','Specialty Telecommunications'):return '电信运营'
     if i in ('Waste Management','Oil & Gas Midstream','Railroads','Other Transportation') and s!='WAB' or s=='601018.SS':return '基础设施'
+def requested_markets():
+    if '--markets' in sys.argv:
+        raw=sys.argv[sys.argv.index('--markets')+1]
+        return [item.strip().upper() for item in raw.split(',') if item.strip()]
+    return ['US','CN','HK']
 def universe():
-    a,h,_=asia.load(True)
-    h.update(load('history'))
-    q={r['symbol']:r for r in load('quality')}
-    us=[{**q.get(r['symbol'],{}),**r,'market':'US','currency':'USD'} for r in load('prices')]
+    markets=requested_markets()
+    a,h=([],{})
+    if {'CN','HK'} & set(markets):
+        a,asia_hist,_=asia.load(True)
+        a=[x for x in a if x['market'] in markets]
+        h.update(asia_hist)
+    if 'US' in markets:
+        h.update(load('history'))
+        q={r['symbol']:r for r in load('quality')}
+        us=[{**q.get(r['symbol'],{}),**r,'market':'US','currency':'USD'} for r in load('prices')]
+    else:
+        us=[]
     return [r for r in us+a if coverage(r)],h
 def prepare(rows):
     def get(r):
         for k in dcf.pages:
             try:dcf.report(r,k,False)
             except ValueError as exc:print(r['symbol'],exc,flush=True)
-    with ThreadPoolExecutor(4) as pool:list(pool.map(get,{dcf.root(r):r for r in rows}.values()))
+    with ThreadPoolExecutor(2) as pool:list(pool.map(get,{dcf.root(r):r for r in rows}.values()))
     for cc in ['CNYHKD','USDHKD']:
         try:dcf.fetch('https://query1.finance.yahoo.com/v8/finance/chart/'+cc+'=X?range=1mo&interval=1d',dcf.W/cc,'fx',False)
         except Exception as exc:print(exc)

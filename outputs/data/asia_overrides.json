@@ -1,0 +1,9 @@
+{
+  "quote_repairs": {
+    "302132.SZ": {
+      "source": "tencent",
+      "yahoo_frozen": true,
+      "note": "中航成飞采用腾讯行情及前复权数据，原行情源存在长期零成交量填充值。"
+    }
+  }
+}

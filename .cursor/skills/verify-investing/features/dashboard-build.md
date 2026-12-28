@@ -13,7 +13,8 @@ Dashboard build lets a user generate the local 捡垃圾研究台 files from cac
 
 - Read the README section `生成本地 Dashboard`.
 - Set `SEC_USER_AGENT`.
-- Run `python3 outputs/run.py` or `python3 outputs/run.py --cached`.
+- Run `python3 outputs/run.py`, `python3 outputs/run.py --cached`, or `python3 outputs/run.py --retry-missing`.
+- Limit markets with `--markets US` or `--markets CN,HK`.
 - Run `python3 outputs/validate.py`.
 - Open `outputs/index.html`.
 
