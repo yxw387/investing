@@ -40,3 +40,4 @@ Each feature file starts with an H1 title and one paragraph. It then uses exactl
 - [Unit tests](./unit-tests.md) covers reverse DCF, alpha ranking, and beta helpers.
 - [Dashboard build](./dashboard-build.md) covers generating and validating the local research dashboard.
 - [Dashboard browse](./dashboard-browse.md) covers opening the generated 捡垃圾研究台 page.
+- [Personal valuation checks](./personal-valuation.md) covers the default nine-step valuation record and mandatory checks.

@@ -1,0 +1,15 @@
+---
+description: Default valuation process, mandatory checks, and company-module routing for this repo.
+alwaysApply: true
+---
+
+# Personal valuation defaults
+
+Any company valuation in this repository follows `.cursor/skills/personal-valuation/SKILL.md`.
+
+- Confirm ticker, market, currency, and valuation date before collecting numbers.
+- Load a named calculator and check its version. Current tools are `value_fcff.py` 2.0.0 and `value_cashflows.py` 2.0.0.
+- Keep facts, management guidance, and forecast assumptions in separate lists.
+- Run the mandatory checks in `check_valuation.py`. A printed value is not a completed valuation.
+- Choose research modules from company type. Biotech needs a clinical pipeline tree. Cyclicals need normalized earnings.
+- Leave key-assumption credibility to the user. Compute sensitivities; do not decide that growth is believable.
