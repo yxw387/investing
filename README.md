@@ -10,7 +10,10 @@
 python3 value-cashflow-assets/scripts/value_fcff.py examples/fcff.json
 python3 value-cashflow-assets/scripts/value_cashflows.py examples/fcfe.json
 python3 -m unittest discover -s tests -v
+python3 .cursor/skills/verify-investing/control-investing doctor
 ```
+
+Agent 验证请用 [verify-investing](.cursor/skills/verify-investing/SKILL.md)。它会跑上述离线命令、在有缓存或网络时重建 Dashboard，并把证据留在 `work/verify-evidence/`。
 
 第一个示例从营收、利润率和再投资估算企业自由现金流。第二个示例假设一年后收到 110 百万美元，股权成本 10%，股本 10 百万股，无终值，折现结果为每股 10 美元。所有示例均为虚构数据。
 

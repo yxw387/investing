@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""Drive the investing research repo the way a user does, and keep proof."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+SKILL_DIR = Path(__file__).resolve().parent
+ROOT = SKILL_DIR.parents[2]
+OUTPUTS = ROOT / "outputs"
+WORK = ROOT / "work"
+EVIDENCE = WORK / "verify-evidence"
+STATE = WORK / "verify-state.json"
+DEFAULT_PORT = 8765
+FCFE_EXAMPLE = ROOT / "examples" / "fcfe.json"
+FCFF_EXAMPLE = ROOT / "examples" / "fcff.json"
+CACHE_FILES = ("prices.json", "quality.json", "history.json", "events.json")
+
+
+def repo_python() -> str:
+    return sys.executable
+
+
+def load_state() -> dict:
+    if STATE.exists():
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    return {}
+
+
+def save_state(state: dict) -> None:
+    WORK.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+
+def evidence_dir(run_id: str | None) -> Path:
+    path = EVIDENCE / (run_id or time.strftime("%Y%m%d-%H%M%S"))
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def run_cmd(args: list[str], cwd: Path | None = None, env: dict | None = None) -> subprocess.CompletedProcess:
+    merged = os.environ.copy()
+    if env:
+        merged.update(env)
+    return subprocess.run(
+        args,
+        cwd=cwd or ROOT,
+        env=merged,
+        text=True,
+        capture_output=True,
+    )
+
+
+def write_proof(folder: Path, name: str, completed: subprocess.CompletedProcess) -> Path:
+    path = folder / name
+    path.write_text(
+        json.dumps(
+            {
+                "command": completed.args,
+                "returncode": completed.returncode,
+                "stdout": completed.stdout,
+                "stderr": completed.stderr,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def cache_status() -> dict:
+    present = {name: (WORK / name).exists() for name in CACHE_FILES}
+    return {
+        "files": present,
+        "complete": all(present.values()),
+        "dashboard": (OUTPUTS / "index.html").exists(),
+        "screen_csv": (OUTPUTS / "screen.csv").exists(),
+    }
+
+
+def cmd_doctor(_: argparse.Namespace) -> int:
+    chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
+    report = {
+        "root": str(ROOT),
+        "python": sys.version.split()[0],
+        "python_ok": sys.version_info >= (3, 10),
+        "curl": bool(shutil.which("curl")),
+        "chrome": chrome,
+        "sec_user_agent_set": bool(os.environ.get("SEC_USER_AGENT")),
+        "valuation_scripts": {
+            "fcfe": (ROOT / "value-cashflow-assets/scripts/value_cashflows.py").exists(),
+            "fcff": (ROOT / "value-cashflow-assets/scripts/value_fcff.py").exists(),
+        },
+        "examples": {"fcfe": FCFE_EXAMPLE.exists(), "fcff": FCFF_EXAMPLE.exists()},
+        "cache": cache_status(),
+        "server": load_state().get("server"),
+    }
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    ok = (
+        report["python_ok"]
+        and report["curl"]
+        and all(report["valuation_scripts"].values())
+        and all(report["examples"].values())
+    )
+    return 0 if ok else 1
+
+
+def cmd_test(args: argparse.Namespace) -> int:
+    folder = evidence_dir(args.run_id)
+    completed = run_cmd([repo_python(), "-m", "unittest", "discover", "-s", "tests", "-v"])
+    proof = write_proof(folder, "unit-tests.json", completed)
+    sys.stdout.write(completed.stdout)
+    sys.stderr.write(completed.stderr)
+    print(f"evidence: {proof}")
+    return completed.returncode
+
+
+def _value(script: Path, source: Path, folder: Path, label: str, extra: list[str] | None = None) -> int:
+    command = [repo_python(), str(script), str(source)]
+    if extra:
+        command.extend(extra)
+    completed = run_cmd(command)
+    proof_name = f"{label}.json" if completed.returncode == 0 else f"{label}-error.json"
+    proof = write_proof(folder, proof_name, completed)
+    sys.stdout.write(completed.stdout)
+    sys.stderr.write(completed.stderr)
+    print(f"evidence: {proof}")
+    if completed.returncode != 0:
+        return completed.returncode
+    payload = json.loads(completed.stdout)
+    scenario = payload["scenario_results"][0]
+    per_share = scenario.get("value_per_share")
+    if per_share is None:
+        per_share = (scenario.get("equity_bridge") or {}).get("value_per_share")
+    if per_share is None:
+        print("valuation JSON has no value_per_share", file=sys.stderr)
+        return 1
+    summary = folder / f"{label}-summary.json"
+    summary.write_text(
+        json.dumps(
+            {
+                "company": payload.get("company"),
+                "model": payload.get("model"),
+                "value_per_share": per_share,
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(f"value_per_share: {per_share}")
+    print(f"evidence: {summary}")
+    return 0
+
+
+def cmd_value_fcfe(args: argparse.Namespace) -> int:
+    source = Path(args.input) if args.input else FCFE_EXAMPLE
+    return _value(
+        ROOT / "value-cashflow-assets/scripts/value_cashflows.py",
+        source,
+        evidence_dir(args.run_id),
+        "fcfe",
+    )
+
+
+def cmd_value_fcff(args: argparse.Namespace) -> int:
+    source = Path(args.input) if args.input else FCFF_EXAMPLE
+    return _value(
+        ROOT / "value-cashflow-assets/scripts/value_fcff.py",
+        source,
+        evidence_dir(args.run_id),
+        "fcff",
+        extra=["--compact"],
+    )
+
+
+def cmd_dashboard_status(_: argparse.Namespace) -> int:
+    print(json.dumps(cache_status(), indent=2))
+    return 0 if cache_status()["dashboard"] else 1
+
+
+def cmd_dashboard_build(args: argparse.Namespace) -> int:
+    folder = evidence_dir(args.run_id)
+    status = cache_status()
+    command = [repo_python(), str(OUTPUTS / "run.py")]
+    if args.cached:
+        if not status["complete"]:
+            print("cached rebuild needs work/prices.json, quality.json, history.json, and events.json", file=sys.stderr)
+            print(json.dumps(status, indent=2), file=sys.stderr)
+            return 2
+        command.append("--cached")
+    elif not os.environ.get("SEC_USER_AGENT"):
+        print("SEC_USER_AGENT is required for a live dashboard build", file=sys.stderr)
+        return 2
+    completed = run_cmd(command)
+    proof = write_proof(folder, "dashboard-build.json", completed)
+    sys.stdout.write(completed.stdout)
+    sys.stderr.write(completed.stderr)
+    print(f"evidence: {proof}")
+    if completed.returncode != 0:
+        return completed.returncode
+    built = cache_status()
+    (folder / "dashboard-status.json").write_text(json.dumps(built, indent=2) + "\n", encoding="utf-8")
+    return 0 if built["dashboard"] else 1
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    folder = evidence_dir(args.run_id)
+    csv_path = OUTPUTS / "screen.csv"
+    history = WORK / "combined.json"
+    if not csv_path.exists() or not history.exists():
+        print("validate needs outputs/screen.csv and work/combined.json from a dashboard build", file=sys.stderr)
+        return 2
+    completed = run_cmd(
+        [repo_python(), str(OUTPUTS / "validate.py"), "--csv", str(csv_path), "--history", str(history)]
+    )
+    proof = write_proof(folder, "validate.json", completed)
+    sys.stdout.write(completed.stdout)
+    sys.stderr.write(completed.stderr)
+    print(f"evidence: {proof}")
+    return completed.returncode
+
+
+def _http_ok(url: str) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=3) as response:
+            return 200 <= response.status < 300
+    except (urllib.error.URLError, TimeoutError):
+        return False
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    dashboard = OUTPUTS / "index.html"
+    if not dashboard.exists():
+        print("outputs/index.html is missing; build the dashboard first", file=sys.stderr)
+        return 2
+    state = load_state()
+    server = state.get("server") or {}
+    if server.get("pid") and Path(f"/proc/{server['pid']}").exists():
+        print(json.dumps(server, indent=2))
+        return 0
+    port = args.port
+    log_path = WORK / "verify-server.log"
+    log_file = log_path.open("w", encoding="utf-8")
+    proc = subprocess.Popen(
+        [repo_python(), "-m", "http.server", str(port), "--bind", "127.0.0.1"],
+        cwd=OUTPUTS,
+        stdout=log_file,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+    )
+    url = f"http://127.0.0.1:{port}/index.html"
+    for _ in range(20):
+        if _http_ok(url):
+            break
+        time.sleep(0.1)
+    else:
+        proc.send_signal(signal.SIGTERM)
+        print(f"server did not become ready; see {log_path}", file=sys.stderr)
+        return 1
+    state["server"] = {"pid": proc.pid, "port": port, "url": url, "log": str(log_path)}
+    save_state(state)
+    print(json.dumps(state["server"], indent=2))
+    return 0
+
+
+def cmd_stop(_: argparse.Namespace) -> int:
+    state = load_state()
+    server = state.get("server") or {}
+    pid = server.get("pid")
+    if pid and Path(f"/proc/{pid}").exists():
+        os.kill(pid, signal.SIGTERM)
+        for _ in range(20):
+            if not Path(f"/proc/{pid}").exists():
+                break
+            time.sleep(0.1)
+    state.pop("server", None)
+    save_state(state)
+    print("server stopped")
+    return 0
+
+
+def _chrome() -> str:
+    chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
+    if not chrome:
+        raise SystemExit("google-chrome is required for dashboard screenshots")
+    return chrome
+
+
+def _dashboard_url() -> str:
+    server = load_state().get("server") or {}
+    url = server.get("url")
+    if not url or not _http_ok(url):
+        raise SystemExit("dashboard server is not running; run serve first")
+    return url
+
+
+def cmd_screenshot(args: argparse.Namespace) -> int:
+    folder = evidence_dir(args.run_id)
+    dest = Path(args.path) if args.path else folder / "dashboard.png"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    url = args.url or _dashboard_url()
+    completed = run_cmd(
+        [
+            _chrome(),
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--window-size=1440,1100",
+            f"--screenshot={dest}",
+            url,
+        ]
+    )
+    proof = write_proof(folder, "screenshot.json", completed)
+    if completed.returncode != 0 or not dest.exists():
+        sys.stderr.write(completed.stderr)
+        print(f"screenshot failed; see {proof}", file=sys.stderr)
+        return 1
+    print(f"evidence: {dest}")
+    return 0
+
+
+def cmd_dump_dom(args: argparse.Namespace) -> int:
+    folder = evidence_dir(args.run_id)
+    dest = Path(args.path) if args.path else folder / "dashboard.dom.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    url = args.url or _dashboard_url()
+    completed = run_cmd(
+        [
+            _chrome(),
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--virtual-time-budget=4000",
+            "--dump-dom",
+            url,
+        ]
+    )
+    dest.write_text(completed.stdout, encoding="utf-8")
+    proof = write_proof(folder, "dump-dom.json", completed)
+    if completed.returncode != 0 or "捡垃圾研究台" not in completed.stdout:
+        sys.stderr.write(completed.stderr)
+        print(f"dom dump failed; see {proof}", file=sys.stderr)
+        return 1
+    print(f"evidence: {dest}")
+    return 0
+
+
+def cmd_cleanup(args: argparse.Namespace) -> int:
+    cmd_stop(args)
+    print(f"evidence retained under {EVIDENCE}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-id", default=os.environ.get("VERIFY_RUN_ID"))
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("doctor", help="Read-only health check")
+    sub.add_parser("test", help="Run unit tests and keep the transcript")
+    value_fcfe = sub.add_parser("value-fcfe", help="Run the explicit cashflow example")
+    value_fcfe.add_argument("input", nargs="?")
+    value_fcff = sub.add_parser("value-fcff", help="Run the FCFF example")
+    value_fcff.add_argument("input", nargs="?")
+    sub.add_parser("dashboard-status", help="Report cache and dashboard files")
+    build = sub.add_parser("dashboard-build", help="Build outputs/index.html")
+    build.add_argument("--cached", action="store_true")
+    sub.add_parser("validate", help="Run outputs/validate.py against the latest export")
+    serve = sub.add_parser("serve", help="Serve the generated dashboard")
+    serve.add_argument("--port", type=int, default=DEFAULT_PORT)
+    sub.add_parser("stop", help="Stop the verification dashboard server")
+    shot = sub.add_parser("screenshot", help="Capture a dashboard screenshot")
+    shot.add_argument("--path")
+    shot.add_argument("--url")
+    dump = sub.add_parser("dump-dom", help="Dump the rendered dashboard DOM")
+    dump.add_argument("--path")
+    dump.add_argument("--url")
+    sub.add_parser("cleanup", help="Stop the server started by this skill; keep evidence")
+    return parser
+
+
+def main() -> int:
+    parser = build_parser()
+    args = parser.parse_args()
+    commands = {
+        "doctor": cmd_doctor,
+        "test": cmd_test,
+        "value-fcfe": cmd_value_fcfe,
+        "value-fcff": cmd_value_fcff,
+        "dashboard-status": cmd_dashboard_status,
+        "dashboard-build": cmd_dashboard_build,
+        "validate": cmd_validate,
+        "serve": cmd_serve,
+        "stop": cmd_stop,
+        "screenshot": cmd_screenshot,
+        "dump-dom": cmd_dump_dom,
+        "cleanup": cmd_cleanup,
+    }
+    return commands[args.command](args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
