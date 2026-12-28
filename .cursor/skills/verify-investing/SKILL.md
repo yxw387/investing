@@ -61,6 +61,7 @@ Use the control CLI. Do not invent one-off scrape scripts.
 python3 .cursor/skills/verify-investing/control-investing test
 python3 .cursor/skills/verify-investing/control-investing value-fcfe
 python3 .cursor/skills/verify-investing/control-investing value-fcff
+python3 .cursor/skills/verify-investing/control-investing personal-valuation
 python3 .cursor/skills/verify-investing/control-investing dashboard-build --cached
 python3 .cursor/skills/verify-investing/control-investing validate
 python3 .cursor/skills/verify-investing/control-investing serve
@@ -78,6 +79,7 @@ Proof goes in `work/verify-evidence/<run-id>/`. Cleanup must not delete that dir
 - FCFE example proof includes `value_per_share` equal to `10.0`.
 - FCFF example proof includes a JSON payload with `scenario_results[0].equity_bridge.value_per_share`.
 - Unit-test proof is the verbose unittest transcript ending in `OK`.
+- Personal-valuation proof is checker JSON with `"passed": true` for `examples/personal-valuation/demo-fcff.json`.
 - Dashboard proof is `outputs/index.html`, `validate` output with `errors 0`, a DOM dump containing `捡垃圾研究台`, and a screenshot of the served page.
 - Exercise the user path. Do not treat imported helper calls as a substitute for the documented commands.
 

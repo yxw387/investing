@@ -11,7 +11,10 @@ python3 value-cashflow-assets/scripts/value_fcff.py examples/fcff.json
 python3 value-cashflow-assets/scripts/value_cashflows.py examples/fcfe.json
 python3 -m unittest discover -s tests -v
 python3 .cursor/skills/verify-investing/control-investing doctor
+python3 .cursor/skills/personal-valuation/scripts/check_valuation.py examples/personal-valuation/demo-fcff.json
 ```
+
+公司估值默认走 [personal-valuation](.cursor/skills/personal-valuation/SKILL.md)：九步流程、强制检查、按公司类型选择研究模块。关键假设是否可信，仍由你判断。
 
 Agent 验证请用 [verify-investing](.cursor/skills/verify-investing/SKILL.md)。它会跑上述离线命令、在有缓存或网络时重建 Dashboard，并把证据留在 `work/verify-evidence/`。
 

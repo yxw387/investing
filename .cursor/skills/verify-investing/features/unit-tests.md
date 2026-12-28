@@ -20,7 +20,7 @@ Preconditions:
 
 - `doctor` exits 0.
 
-- **Run tests.** Run `python3 .cursor/skills/verify-investing/control-investing test`. Exit code `0`. Stdout contains `Ran 9 tests` and `OK`.
+- **Run tests.** Run `python3 .cursor/skills/verify-investing/control-investing test`. Exit code `0`. Stdout contains `OK`. The suite includes reverse DCF, alpha, beta, and personal-valuation checks.
 - **Confirm proof.** Read `work/verify-evidence/<run-id>/unit-tests.json`. `returncode` is `0` and stdout contains `OK`.
 
 ## Gotchas

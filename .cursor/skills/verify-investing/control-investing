@@ -24,6 +24,8 @@ STATE = WORK / "verify-state.json"
 DEFAULT_PORT = 8765
 FCFE_EXAMPLE = ROOT / "examples" / "fcfe.json"
 FCFF_EXAMPLE = ROOT / "examples" / "fcff.json"
+PERSONAL_VALUATION_DEMO = ROOT / "examples" / "personal-valuation" / "demo-fcff.json"
+PERSONAL_VALUATION_CHECKER = ROOT / ".cursor" / "skills" / "personal-valuation" / "scripts" / "check_valuation.py"
 CACHE_FILES = ("prices.json", "quality.json", "history.json", "events.json")
 
 
@@ -103,7 +105,12 @@ def cmd_doctor(_: argparse.Namespace) -> int:
             "fcfe": (ROOT / "value-cashflow-assets/scripts/value_cashflows.py").exists(),
             "fcff": (ROOT / "value-cashflow-assets/scripts/value_fcff.py").exists(),
         },
-        "examples": {"fcfe": FCFE_EXAMPLE.exists(), "fcff": FCFF_EXAMPLE.exists()},
+        "examples": {
+            "fcfe": FCFE_EXAMPLE.exists(),
+            "fcff": FCFF_EXAMPLE.exists(),
+            "personal_valuation": PERSONAL_VALUATION_DEMO.exists(),
+        },
+        "personal_valuation_checker": PERSONAL_VALUATION_CHECKER.exists(),
         "cache": cache_status(),
         "server": load_state().get("server"),
     }
@@ -113,6 +120,7 @@ def cmd_doctor(_: argparse.Namespace) -> int:
         and report["curl"]
         and all(report["valuation_scripts"].values())
         and all(report["examples"].values())
+        and report["personal_valuation_checker"]
     )
     return 0 if ok else 1
 
@@ -184,6 +192,17 @@ def cmd_value_fcff(args: argparse.Namespace) -> int:
         "fcff",
         extra=["--compact"],
     )
+
+
+def cmd_personal_valuation(args: argparse.Namespace) -> int:
+    folder = evidence_dir(args.run_id)
+    source = Path(args.input) if args.input else PERSONAL_VALUATION_DEMO
+    completed = run_cmd([repo_python(), str(PERSONAL_VALUATION_CHECKER), str(source)])
+    proof = write_proof(folder, "personal-valuation.json", completed)
+    sys.stdout.write(completed.stdout)
+    sys.stderr.write(completed.stderr)
+    print(f"evidence: {proof}")
+    return completed.returncode
 
 
 def cmd_dashboard_status(_: argparse.Namespace) -> int:
@@ -375,6 +394,8 @@ def build_parser() -> argparse.ArgumentParser:
     value_fcfe.add_argument("input", nargs="?")
     value_fcff = sub.add_parser("value-fcff", help="Run the FCFF example")
     value_fcff.add_argument("input", nargs="?")
+    personal = sub.add_parser("personal-valuation", help="Run the personal-valuation checker")
+    personal.add_argument("input", nargs="?")
     sub.add_parser("dashboard-status", help="Report cache and dashboard files")
     build = sub.add_parser("dashboard-build", help="Build outputs/index.html")
     build.add_argument("--cached", action="store_true")
@@ -400,6 +421,7 @@ def main() -> int:
         "test": cmd_test,
         "value-fcfe": cmd_value_fcfe,
         "value-fcff": cmd_value_fcff,
+        "personal-valuation": cmd_personal_valuation,
         "dashboard-status": cmd_dashboard_status,
         "dashboard-build": cmd_dashboard_build,
         "validate": cmd_validate,
