@@ -3,32 +3,41 @@ import datetime as dt,sys,subprocess,json,math,re,time,collections,threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from fetch import FetchError, fetch_text
+import watchlist
 W=Path(__file__).resolve().parents[1]/'work'/'asia'
 W.mkdir(exist_ok=True,parents=True)
+DATA=Path(__file__).with_name('data')
+OVERRIDES=json.loads((DATA/'asia_overrides.json').read_text())
 now=dt.datetime.now(ZoneInfo('Asia/Shanghai'))
+REPAIRS=OVERRIDES.get('quote_repairs') or {}
+def retry_missing():
+    return '--retry-missing' in sys.argv
+def requested_markets():
+    if '--markets' in sys.argv:
+        raw=sys.argv[sys.argv.index('--markets')+1]
+        markets=[item.strip().upper() for item in raw.split(',') if item.strip()]
+        return [m for m in markets if m in ('CN','HK')]
+    return ['CN','HK']
 def session(m):
     d=now.date()-dt.timedelta(days=int(now.hour < (17 if m=='HK' else 16)))
     while d.weekday()>4:d-=dt.timedelta(days=1)
     return d
 def fetch(url,path,payload=None):
-    if path.exists():return path.read_text()
-    args=['curl','-fsSL','--compressed','-A','Mozilla/5.0','--max-time','19']
-    if "stockanalysis" in url:args=["curl","-fsSL","--max-time","15"]
-    if payload:args+=['-H','Content-Type: application/json','-d',json.dumps(payload)]
-    for i in range(2):
-        p=subprocess.run([*args,url],capture_output=True)
-        if p.returncode==0 and len(p.stdout)>150:
-            s=p.stdout.decode()
-            if url.startswith('https://stockanalysis') and ('datekey:[' not in s or 'Financial' not in s):raise ValueError('no financials')
-            if 'yahoo' in url:json.loads(s)
-            tmp=path.with_suffix(path.suffix+'.tmp')
-            tmp.write_text(s);tmp.replace(path);return s
-        if b'403' in p.stderr or b'404' in p.stderr or b'429' in p.stderr:break
-        time.sleep(1)
-    raise ValueError(p.stderr.decode()[:90])
+    def validator(text):
+        if url.startswith('https://stockanalysis') and ('datekey:[' not in text or 'Financial' not in text):
+            raise ValueError('no financials')
+        if 'yahoo' in url:json.loads(text)
+        if len(text)<=150:raise ValueError('short response')
+    try:
+        return fetch_text(url,path,offline=False,retry_missing=retry_missing(),timeout=19 if 'stockanalysis' not in url else 15,user_agent=None if 'stockanalysis' in url else 'Mozilla/5.0',payload=json.dumps(payload) if payload else None,validator=validator)
+    except (FetchError,ValueError) as exc:
+        raise ValueError(str(exc)[:90]) from exc
 def universe():
     rows=[]
+    wanted=set(requested_markets())
     for m,index in [('CN','SSE:000300'),('HK','HSI:HSI')]:
+        if m not in wanted:continue
         fields='name description industry sector close operating_margin_ttm debt_to_equity price_earnings_ttm free_cash_flow_yield currency update_mode time'.split()
         p={'symbols':{'groups':[{'type':'index','values':[index]}]},'columns':fields,'options':{'lang':'zh'}}
         a=json.loads(fetch('https://scanner.tradingview.com/global/scan',W/f'{m}-{session(m)}.json',p))['data']
@@ -40,6 +49,14 @@ def universe():
             suffix,sa={'SSE':('SS','sha'),'SZSE':('SZ','she'),'HKEX':('HK','hkg')}[ex]
             s=code+'.'+suffix
             rows.append((s,m,'https://stockanalysis.com/quote/'+sa+'/'+code+'/financials/',item['d']))
+    known={s for s,_,_,_ in rows}
+    for item in watchlist.load():
+        if item['market'] not in wanted or item['symbol'] in known:continue
+        code,suffix=item['symbol'].split('.')
+        sa={'SS':'sha','SZ':'she','HK':'hkg'}[suffix]
+        rows.append((item['symbol'],item['market'],'https://stockanalysis.com/quote/'+sa+'/'+code+'/financials/',
+                     [item['symbol'],item['symbol'],'','','',None,None,None,None,item['currency'],None,None]))
+        known.add(item['symbol'])
     return rows
 def cn302132_url(day):
     return 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz302132,day,'+str((day-dt.timedelta(days=730)).replace(day=1))+','+str(day)+',600,'
@@ -73,13 +90,13 @@ def grab(row):
         if path.exists() and folder=='funds' and time.time()-path.stat().st_mtime>86400*7:
             path.replace(path.with_suffix(path.suffix+'.old'))
         try:
-            if s=='302132.SZ' and key=='chart':repair302132()
+            if s in REPAIRS and key=='chart':repair302132()
             else:fetch(base,path)
         except Exception as e:errors.append((key,str(e)))
     return (s,errors)
 def download():
     rows=universe()
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(2) as pool:
         failures={s:e for s,e in pool.map(grab,rows) if e}
     (W/'failed.json').write_text(json.dumps(failures))
     counterparts()
@@ -117,7 +134,7 @@ def table(s,key):
     body=path.read_text()
     if not re.search(r'\(' + {'HK':'HKG','SZ':'SHE','SS':'SHA','L':'LON'}[s.split('.')[1]]+':'+s.split('.')[0]+r'\)',body[:12000]):return {}
     arr={}
-    for k,v in re.findall(r'\b(datekey|fiscalYear|opinc|revenue|capex|fcf|roic|fcfyield|debtequity|pe|peForward):\[([^\]]{1,300})\]',body):
+    for k,v in re.findall(r'\b(datekey|fiscalYear|opinc|opincIns|ebit|revenue|revenueIns|revenueAsReported|capex|fcf|roic|fcfyield|debtequity|pe|peForward):\[([^\]]{1,300})\]',body):
         vals=v.split(',')
         if len(vals)>len(arr.get(k,[])):arr[k]=vals
     out={}
@@ -149,17 +166,19 @@ def load(offline=False):
         for t,v in sorted(inc.items()):
             if t=='TTM' or t>c['date']:continue
             cap=v.get('capex')
-            h.append(dict(year=int(v.get("fiscalYear",t[:4])),end=t,revenue=v.get('revenue'),op=v.get('opinc'),fcf=v.get('fcf'),capex=abs(cap) if cap!=None else None,roic=rat.get(t,{}).get('roic')))
+            revenue=v.get('revenue') or v.get('revenueAsReported') or v.get('revenueIns')
+            op=v.get('opinc') if v.get('opinc') is not None else v.get('opincIns') if v.get('opincIns') is not None else v.get('ebit')
+            h.append(dict(year=int(v.get("fiscalYear",t[:4])),end=t,revenue=revenue,op=op,fcf=v.get('fcf'),capex=abs(cap) if cap!=None else None,roic=rat.get(t,{}).get('roic')))
         hist[s]=h
         tt=rat.get('TTM',{})
         sector='Real Estate' if 'Real Estate' in d[2] else ('Financials' if d[3]=='Finance' else d[3])
         prices.append(dict(**c,symbol=s,name=zh.get(s,d[1]),industry=d[2],sector=sector,market=m,currency=d[9],
           op_margin=d[5]/100 if d[5]!=None else None,debt_equity=tt.get('debtequity',d[6]),roic=tt.get('roic'),
           fcf_yield=tt.get('fcfyield') if issuer==s else None,pe=round(d[7]*c['price']/d[4],4) if d[7] and d[4] else None,forward_pe=None,
-          source=cn302132_url(session(m)) if s=='302132.SZ' else 'https://finance.yahoo.com/quote/'+s+'/history/',financial_url=baseurl(issuer),issuer=issuer,
+          source=cn302132_url(session(m)) if s in REPAIRS else 'https://finance.yahoo.com/quote/'+s+'/history/',financial_url=baseurl(issuer),issuer=issuer,
           fetched_at=dt.datetime.fromtimestamp((W/f'{m}-{session(m)}.json').stat().st_mtime,dt.timezone.utc).isoformat()))
     keep=[]
-    for m in ('CN','HK'):
+    for m in requested_markets():
         a=[x for x in prices if x['market']==m]
         expected=sum(r[1]==m for r in rows)
         date=collections.Counter(x['date'] for x in a).most_common(1)[0][0] if a else None
@@ -186,7 +205,7 @@ def counterparts():
             if path.exists() and time.time()-path.stat().st_mtime>86400*7:path.replace(path.with_suffix(path.suffix+'.old'))
             try:fetch(u,path)
             except ValueError:pass
-    with ThreadPoolExecutor(3) as pool:list(pool.map(fill,[s for s,*_ in universe() if s in OTHER]))
+    with ThreadPoolExecutor(2) as pool:list(pool.map(fill,[s for s,*_ in universe() if s in OTHER]))
 def baseurl(s):
     code,suffix=s.split('.')
     return 'https://stockanalysis.com/quote/'+{'SS':'sha','SZ':'she','HK':'hkg','L':'lon'}[suffix]+'/'+code+'/financials/'

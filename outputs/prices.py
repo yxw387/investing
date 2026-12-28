@@ -4,8 +4,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from collections import Counter
 import subprocess, threading
+import watchlist
 blocked=threading.Event()
 from zoneinfo import ZoneInfo
+DATA=Path(__file__).with_name('data')
 
 WORK=Path(__file__).resolve().parents[1]/'work'
 CACHE=WORK/'prices'
@@ -94,19 +96,18 @@ def main():
     # S&P DJI 20261204-1485929, effective Dec 21. Apply only if the two
     # lists differ by exactly this rebalance and the quote universe confirms it.
     quality_path=WORK/'quality.json'
-    if LAST>=dt.date(2026,12,21) and quality_path.exists():
+    rebalance=json.loads((DATA/'sp500_rebalance.json').read_text())
+    effective=dt.date.fromisoformat(rebalance['effective'])
+    added={row['symbol'] for row in rebalance['added']}
+    removed=set(rebalance['removed'])
+    if LAST>=effective and quality_path.exists():
         quoted={r['symbol'] for r in json.loads(quality_path.read_text())}
         members={r['symbol'] for r in stocks}
-        if members-quoted=={'ARE','MOS'} and quoted-members=={'LNG','ROIV'}:
-            stocks=[r for r in stocks if r['symbol'] in quoted]+[
-                dict(symbol='LNG',name='Cheniere Energy',sector='Energy',cik='0000003570'),
-                dict(symbol='ROIV',name='Roivant Sciences',sector='Health Care',cik='0001635088')]
-    watch=Path(__file__).with_name('watchlist.txt')
-    if watch.exists():
-        for line in watch.read_text(encoding='utf-8').splitlines():
-            s=line.split('#')[0].strip().upper().replace('.','-')
-            if s and re.fullmatch('[A-Z0-9-]+',s) and not any(x['symbol']==s for x in stocks):
-                stocks.append(dict(symbol=s,name=s,sector='自选',cik=None))
+        if members-quoted==removed and quoted-members==added:
+            stocks=[r for r in stocks if r['symbol'] in quoted]+rebalance['added']
+    for item in watchlist.load():
+        if item['market']=='US' and not any(x['symbol']==item['symbol'] for x in stocks):
+            stocks.append(dict(symbol=item['symbol'],name=item['symbol'],sector='自选',cik=None))
     save(WORK/'universe.json',json.dumps(stocks,ensure_ascii=False,indent=2))
     print('Universe:',len(stocks),flush=True)
     def fetch(stock):

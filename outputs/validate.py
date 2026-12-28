@@ -1,6 +1,6 @@
 """Offline integrity checks for the screener export and annual SEC observations.
 
-Usage: python3 outputs/validate.py [--csv FILE] [--history FILE]
+Usage: python3 outputs/validate.py [--csv FILE] [--history FILE] [--min-rows N]
 Exit status 1 means an integrity error. Warnings call for review, not rejection.
 """
 import argparse
@@ -35,14 +35,14 @@ def day(x):
         return None
 
 
-def validate(rows, history):
+def validate(rows, history, min_rows=470):
     errors, warnings = [], []
     if not rows or not isinstance(history, dict):
         return ["Empty CSV or invalid history mapping"], []
     missing = FIELDS - set(rows[0])
     if missing:
         return [f"Missing CSV fields {sorted(missing)}"], []
-    if len(rows) < 470:
+    if len(rows) < min_rows:
         errors.append(f"Unexpectedly small universe ({len(rows)})")
     for market in {r.get('market','US') for r in rows}:
         marketrows=[r for r in rows if r.get('market','US')==market]
@@ -189,13 +189,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, default=HERE / "screen.csv")
     parser.add_argument("--history", type=Path, default=HERE.parent / "work" / "combined.json")
+    parser.add_argument("--min-rows", type=int, default=470)
     args = parser.parse_args()
     try:
         with args.csv.open(encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f, strict=True)
             rows = list(reader)
         history = json.loads(args.history.read_text(encoding="utf-8-sig"))
-        errors, warnings = validate(rows, history)
+        errors, warnings = validate(rows, history, min_rows=args.min_rows)
     except (OSError, ValueError, csv.Error) as e:
         print(str(e), file=sys.stderr)
         return 1

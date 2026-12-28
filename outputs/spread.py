@@ -15,9 +15,8 @@ TV='https://scanner.tradingview.com/global/scan'
 CHART='https://query1.finance.yahoo.com/v8/finance/chart/{}?range=2y&interval=1d'
 ERP_URL='https://pages.stern.nyu.edu/~adamodar/pdfiles/blog/countryrisk2026.pdf#page=18'
 # Damodaran July 2026 total country ERP, not the incremental country premium.
-PARAMS={'US':('^GSPC','SP:SPX',.0442,.21,'united-states'),
-        'HK':('^HSI','HSI:HSI',.0494,.165,'hong-kong-sar'),
-        'CN':('510300.SS','SSE:000300',.0507,.25,'peoples-republic-of-china')}
+_RAW=json.loads((O/'data'/'market_params.json').read_text())
+PARAMS={m:(v['index'],v['group'],v['erp'],v['tax'],v['iso']) for m,v in _RAW.items()}
 FIELDS=['name','total_debt','market_cap_basic','close','currency','return_on_invested_capital','ebitda','time']
 EXTRA=[]
 

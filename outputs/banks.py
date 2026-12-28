@@ -3,6 +3,10 @@ import csv, json, sys, statistics, math, datetime as dt, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from dcf import root, fetch, parse, fxrate
+DATA=Path(__file__).with_name('data')
+MARKET_PARAMS=json.loads((DATA/'market_params.json').read_text())
+BANK_REPORTS=json.loads((DATA/'bank_reports.json').read_text())
+CCY_MARKET={'USD':'US','HKD':'HK','CNY':'CN'}
 
 W=Path(__file__).resolve().parents[1]/'work'
 C=W/'bank'
@@ -30,16 +34,44 @@ def prepare(rows):
                     return
             fetch(tasks[p],p,'financial',False)
         except Exception as e:print(p.name,e,flush=True)
-    with ThreadPoolExecutor(4) as pool:list(pool.map(save,tasks))
+    with ThreadPoolExecutor(2) as pool:list(pool.map(save,tasks))
 
 def getrows():
     return [r for r in csv.DictReader((W/'current.csv').open(encoding='utf-8-sig')) if kind(r)]
 
-# Third-quarter filings. Use reported capital observations only for this period.
-CMB=('https://static.cninfo.com.cn/finalpage/2026-10-31/1225649239.PDF',.1439,.0094,3.8939,.1349)
-ICBC=('https://v.icbc.com.cn/userfiles/resources/icbcltd/download/2026/Announce20261030_4.pdf',.1307,.0129,2.1164,.0933)
-JPM=('https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/corp-q3-2026.pdf',.14,None,None,None)
-REPORT={'600036.SS':CMB,'3968.HK':CMB,'601398.SS':ICBC,'1398.HK':ICBC,'JPM':JPM}
+def official_report(symbol, period):
+    item=(BANK_REPORTS.get('reports') or {}).get(symbol)
+    if not item or not period:return None
+    snap=BANK_REPORTS.get('period')
+    if period==snap:return item, False
+    try:
+        age=(dt.date.fromisoformat(period)-dt.date.fromisoformat(snap)).days
+    except (TypeError, ValueError):
+        return None
+    if 0<=age<=int(BANK_REPORTS.get('max_age_days') or 180):
+        return item, True
+    return None
+
+def reporting_ke(row, listing_ke, report_ccy, spread):
+    listing_ccy=row.get('currency')
+    if not report_ccy or report_ccy==listing_ccy:
+        return listing_ke, '上市币种股权成本'
+    market=CCY_MARKET.get(report_ccy)
+    params=MARKET_PARAMS.get(market) if market else None
+    if not params:
+        return listing_ke, '报表币种参数缺失，暂用上市币种股权成本'
+    spread_row=spread.get(row['symbol'],{}) if isinstance(spread, dict) else {}
+    beta=spread_row.get('beta')
+    if not isinstance(beta,(int,float)):
+        beta=1.0
+    rf=params.get('rf_default')
+    needle='TVC-'+market+'10Y'
+    for item in (spread or {}).values():
+        if needle in str(item.get('rf_url','')) and isinstance(item.get('rf'),(int,float)):
+            rf=item['rf']
+            break
+    ke=rf+beta*params['erp']
+    return ke, f'报表币种股权成本，{report_ccy} 无风险利率与 ERP'
 
 def pct(x):return f'{x:.2%}' if x is not None else '缺失'
 def val(a,k,i=0):
@@ -76,6 +108,11 @@ def evaluate(r,sp):
         fx,day=fxrate(b['ccy'],r['currency'],r['date'])
         if b['ccy']!=r['currency']:
             sources.append('https://finance.yahoo.com/quote/'+b['ccy']+r['currency']+'=X/history/')
+            aligned, note=reporting_ke(r,k,b['ccy'],sp)
+            k=aligned
+            if typ=='银行': k=max(.08,k)
+            a['ke']=k
+            d['股权成本']=pct(k)+'（'+note+'）'
         bv=val(b,'bvps')
         if not bv or bv<=0:raise ValueError('普通股每股净资产非正或缺失')
         bv*=fx
@@ -109,12 +146,15 @@ def evaluate(r,sp):
         if proxy is not None:
             obs=b['periods'][proxy] if proxy else b['period']
             d['损失准备 / 贷款总额']=obs+'  '+pct(abs(b['allowanceForLoanLosses'][proxy])/b['grossLoans'][proxy])+'（非不良率）'
-        official=REPORT.get(s) if b['period']=='2026-09-30' else None
+        packed=official_report(s,b['period'])
+        official=packed[0] if packed else None
+        stale=packed[1] if packed else False
         if official:
-            u,cet,npl,coverage,reported=official
+            u,cet,npl,coverage,reported=official['url'],official.get('cet1'),official.get('npl'),official.get('coverage'),official.get('roe')
             sources.append(u)
             a.update(cet1=cet,npl=npl,coverage=coverage)
             d['核心一级资本充足率']=pct(cet)+('（标准法）' if s=='JPM' else '（集团）')
+            if stale:d['监管快照']='报表期末晚于快照日期，沿用最近已核验监管数据'
             if npl is not None:
                 d['不良贷款率']=pct(npl)
                 d['拨备覆盖率']=pct(coverage)

@@ -32,8 +32,10 @@ aside details{padding:0} aside td,aside th{padding:4px 3px;font-size:12px}aside 
 <p>美股财务快照取自 Finviz，FCF 收益率按 P/FCF 倒数计算。缺失显示为 —，不推断为零。当前盈利和 ROIC 可能处于周期高点。自选来自 watchlist.txt，可自行调整。SEC 近期公告覆盖部分急跌、深回撤、自选与筛选入围公司，列示申报日期，需阅读原文核实原因。未接入历史盈利预期与 13F 成本。</p>
 <p><b>港股及 A 股</b>　按 TradingView 的恒生指数与沪深 300 成分扫描，采用 Yahoo Finance 复权行情和 TradingView 行业、滚动营业利润率。PE 用抓取时的倍数和报价按已收盘价格折算。其余比率与年度报表取自 Stock Analysis，报表缓存最长 7 天，ROIC 按该来源口径，和美股不宜直接比较。双重上市按证券分别计数；缺少本地年报时引用同一发行人另一上市地的年度数据，不移用股价和估值。原三类对金融和地产另列待核验，独立金融筛选另见金融蓝筹。港股及 A 股提供披露入口，尚未逐份抓取公告。</p><div id="coverage"></div></details>
 <footer><a href="https://aswathdamodaran.blogspot.com/2025/04/buy-dip-draw-and-dangers-of-contrarian.html">Damodaran 原文</a>　·　<a href="https://finviz.com/screener.ashx?v=161&f=idx_sp500">Finviz</a>　·　Yahoo Finance　·　SEC EDGAR　 /　仅供研究</footer>
+<script src="annual.js"></script>
 <script>
 const D=DATA_HERE, $=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), fmt=(x,p=false)=>x==null?'—':p?(x*100).toFixed(1)+'%':x.toFixed(2)
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
 /*DCF_SCRIPT*/
 /*BLUE_SCRIPT*/
 /*ALPHA_SCRIPT*/
@@ -71,7 +73,8 @@ if(!x){
 $('panel').innerHTML='<small>'+marketNames[x.market]+' · '+x.currency+' · '+x.date+' · '+esc(x.sector)+'</small><h2>'+esc(x.symbol)+' · '+esc(x.name)+'</h2><a target="_blank" href="https://finance.yahoo.com/quote/'+x.symbol+'/history/">历史价格</a>　<a target="_blank" href="'+esc(x.financial_url||('https://finviz.com/quote.ashx?t='+x.symbol))+'">财务指标</a>　<a target="_blank" href="'+(x.market==='HK'?'https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=zh':x.market==='CN'?'https://www.cninfo.com.cn/':'https://www.sec.gov/edgar/search/#/q='+x.symbol)+'">公告查询</a><p>远期 PE　'+fmt(x.forward_pe)+'<br>营业利润率　'+fmt(x.op_margin,true)+'<br>五年营收增速　'+fmt(x.sales_growth_5y,true)+'</p><div id="links">'+(x.events.length?x.events.map(e=>'<a target="_blank" href="'+esc(e.url)+'">'+esc(e.date+' · '+e.form+' '+e.items)+'</a>').join('<br>'):'请从对应交易所或披露平台核查公告。')+'</div><hr><h2>补充试算 · 市盈率法</h2><p>假设未来一年每股盈利和合理 PE 各是多少？先按坏消息下调盈利，再考虑风险上升对倍数的影响。</p><input id="eps" type="number" placeholder="同币种 EPS"> <input id="mult" type="number" placeholder="合理 PE"><div id="result"></div><small>简化倍数法，仅用于正盈利企业。安全边际 = 1 − 收盘价 ÷ 估值。输入只在当前选中时显示。</small>'
 if(x.bank){$('panel').innerHTML=$('panel').innerHTML.split('<p>远期')[0];capitalInfo(x);alphaInfo(x);return}
 const profiles={low:'低',medium:'中',high:'高',unknown:'未知'}
-const hist=x.annual.map(a=>'<tr><td>'+esc(a.year)+'</td><td>'+fmt(a.op/a.revenue,true)+'</td><td>'+fmt(a.fcf==null?null:a.fcf/a.revenue,true)+'</td><td>'+fmt(a.roic,true)+'</td></tr>').reverse().join('')
+const annual=(window.ANNUAL&&window.ANNUAL[x.symbol])||x.annual||[]
+const hist=annual.map(a=>'<tr><td>'+esc(a.year)+'</td><td>'+fmt(a.op/a.revenue,true)+'</td><td>'+fmt(a.fcf==null?null:a.fcf/a.revenue,true)+'</td><td>'+fmt(a.roic,true)+'</td></tr>').reverse().join('')
 $('panel').querySelector('h2').insertAdjacentHTML('afterend','<b>'+(x.blue_group?'跌幅与分类 · ':'')+x.group+(x.tier?' · '+x.tier:'')+' · 周期暴露'+profiles[x.cycle]+'</b><br><small>'+(x.selected?'价格触发 · 已入组':x.pending?'价格触发 · 未入组':'未触发价格条件')+'</small><p>'+esc(x.cycle_reason)+'</p><p class="hint">'+esc(x.reason)+'</p><p>营业利润率　'+fmt(x.op_margin,true)+'　历史中位 '+fmt(x.median_margin,true)+'<br>历史估算 ROIC　'+fmt(x.median_roic,true)+'（'+x.roic_years+' 年）<br>正自由现金流　'+x.positive_fcf+' / '+x.fcf_years+' 年</p><details><summary>可预测性 '+(x.score??'—')+' / 100 · 展开年度数据</summary><small>'+Object.entries(x.parts).map(([k,v])=>k+' '+v).join('　')+'</small><table><tr><th>财年</th><th>营业率</th><th>FCF率</th><th>ROIC</th></tr>'+hist+'</table></details><br>')
 if(x.issuer&&x.issuer!==x.symbol)$('links').insertAdjacentHTML('beforebegin','<small>年度财报引用同一发行人的 '+esc(x.issuer)+'</small>')
 if(x.note)$('links').insertAdjacentHTML('beforebegin','<p><b>复核笔记 · '+esc(x.note[0])+'</b><br>'+esc(x.note[1])+' <a target="_blank" href="'+esc(x.note[2])+'">公司财报</a></p>')
@@ -98,6 +101,6 @@ $('rows').innerHTML=list.map((x,i)=>'<tr onclick="show('+i+');if(innerWidth<900)
 show(0)}
 function sortBy(i){sign=key===cols[i]?-sign:['mos','upside','score','alpha_score','fcf_spread','growth_gap','rel_value','value_gap'].includes(cols[i])?-1:1;key=cols[i];render()}
 $('query').oninput=$('sector').onchange=render
-$('save').onclick=()=>{let out=['market','currency','date','selected','tier','name','blue_reason',...cols];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[out,...list.map(x=>out.map(k=>x[k]))].map(x=>x.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')]));a.download=(market||'all')+'-'+tab+'-'+(list[0]?.date||D.date)+'.csv';a.click()}
+$('save').onclick=()=>{let out=['market','currency','date','selected','tier','name','blue_reason',...cols];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[out,...list.map(x=>out.map(k=>x[k]))].map(x=>x.map(csvCell).join(',')).join('\n')]));a.download=(market||'all')+'-'+tab+'-'+(list[0]?.date||D.date)+'.csv';a.click()}
 choose('')
 </script></html>

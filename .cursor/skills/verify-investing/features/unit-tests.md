@@ -1,13 +1,15 @@
 # Unit tests
 
-Unit tests let a user confirm reverse DCF, alpha ranking, and beta helpers without downloading market data.
+Unit tests let a user confirm reverse DCF, alpha ranking, beta helpers, screener hardening, and valuation CLI commands without downloading market data.
 
 ## Sub-features
 
-- `tests-run` executes `tests/test_alpha.py`.
+- `tests-run` executes `tests/test_alpha.py`, `tests/test_personal_valuation.py`, `tests/test_screener.py`, and `tests/test_valuation_cli.py`.
 - `tests-reverse-dcf` checks implied growth recovery and stable-growth caps.
 - `tests-alpha` checks that a cheap quality fixture ranks first and a cycle trap stays out of 捡垃圾.
 - `tests-beta` checks industry beta mapping and relevering.
+- `tests-screener` checks StockAnalysis retry, watchlist routing, insurance field fallbacks, bank reporting-currency `ke`, classify, and validate.
+- `tests-cli` checks `value_fcff.py --reverse` and the FCFE example.
 
 ## How to get to it (user POV)
 
@@ -20,7 +22,7 @@ Preconditions:
 
 - `doctor` exits 0.
 
-- **Run tests.** Run `python3 .cursor/skills/verify-investing/control-investing test`. Exit code `0`. Stdout contains `OK`. The suite includes reverse DCF, alpha, beta, and personal-valuation checks.
+- **Run tests.** Run `python3 .cursor/skills/verify-investing/control-investing test`. Exit code `0`. Stdout contains `OK`. The suite includes reverse DCF, alpha, beta, personal-valuation, screener hardening, and valuation CLI checks.
 - **Confirm proof.** Read `work/verify-evidence/<run-id>/unit-tests.json`. `returncode` is `0` and stdout contains `OK`.
 
 ## Gotchas

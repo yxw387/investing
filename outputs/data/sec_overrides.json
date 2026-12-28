@@ -1,0 +1,18 @@
+{
+  "extra_cik": {},
+  "symbols": {
+    "NKE": {
+      "flow": {"gross": "GrossProfit", "sga": "SellingGeneralAndAdministrativeExpense"},
+      "derive_op_from_gross_sga": true
+    },
+    "A": {
+      "stock": {"equity": "StockholdersEquity"}
+    },
+    "LULU": {
+      "stock_append": {
+        "cash": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+        "short": "OtherBorrowings"
+      }
+    }
+  }
+}

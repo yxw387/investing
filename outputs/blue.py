@@ -10,17 +10,21 @@ def write_rows(path,data,fields):
     with path.open('w',encoding='utf-8-sig',newline='') as out:
         w=csv.DictWriter(out,fields,extrasaction='ignore');w.writeheader();w.writerows(data)
 
-def integrate(data,hist,cached):
+def integrate(data,hist,cached,extra=()):
     current=W/'current.csv'
     write_rows(current,data,sorted(set().union(*(r.keys() for r in data))-{'events','note','annual','parts'}))
     if not cached:
         import spread
         spread.build(data,offline=False)
         for name in ('stable','banks'):
-            subprocess.run([sys.executable,str(O/(name+'.py'))],check=True)
+            subprocess.run([sys.executable,str(O/(name+'.py')),*extra],check=True)
     costs,stable,banks=[json.loads((W/(k+'.json')).read_text()) for k in ['spread','stable','banks']]
+    symbols={x['symbol'] for x in data}
+    stable={s:v for s,v in stable.items() if s in symbols}
+    banks={s:v for s,v in banks.items() if s in symbols}
+    costs={s:v for s,v in costs.items() if s in symbols}
     if not stable or not banks or set(stable)&set(banks):raise ValueError('Check industry universe')
-    if not set(stable).union(banks)<=set(x['symbol'] for x in data):raise ValueError('Stale blue-chip universe')
+    if not set(stable).union(banks)<=symbols:raise ValueError('Stale blue-chip universe')
     for x in data:
         s=x['symbol'];k=costs.get(s,{})
         bank=s in banks;utility=s in stable

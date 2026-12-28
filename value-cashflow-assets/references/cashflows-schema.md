@@ -1,6 +1,6 @@
 # Explicit Cashflows, Finite Assets and Decision Trees
 
-Use `python3 scripts/value_cashflows.py input.json`. Python 3.10+ standard library
+Use `python3 value-cashflow-assets/scripts/value_cashflows.py input.json`. Python 3.10+ standard library
 only; keep `value_fcff.py` in the same scripts directory for shared validation.
 Use this for finite-life projects, drug pipelines, explicit FCFE and dividends.
 The user/AI must build the cashflows before discounting. For banks, forecast

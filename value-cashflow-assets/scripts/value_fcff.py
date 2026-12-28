@@ -443,16 +443,97 @@ def run(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def scenario_by_name(data: dict[str, Any], name: str) -> dict[str, Any]:
+    for scenario in data["scenarios"]:
+        if str(scenario.get("name", "")).lower() == name.lower():
+            return scenario
+    raise ModelError(f"scenario not found: {name}")
+
+
+def driver_value(scenario: dict[str, Any], driver: str) -> float:
+    if driver == "terminal.growth":
+        return required_number(scenario["terminal"], "growth")
+    if driver == "ebit_margin":
+        margin = scenario["forecast"]["ebit_margin"]
+        return as_number(margin[-1] if isinstance(margin, list) else margin, "ebit_margin")
+    if driver == "revenue_growth":
+        return as_number(scenario["forecast"]["revenue_growth"][0], "revenue_growth")
+    raise ModelError("driver must be terminal.growth, ebit_margin, or revenue_growth")
+
+
+def set_driver(scenario: dict[str, Any], driver: str, value: float) -> None:
+    if driver == "terminal.growth":
+        scenario["terminal"]["growth"] = value
+        return
+    if driver == "ebit_margin":
+        margin = scenario["forecast"]["ebit_margin"]
+        scenario["forecast"]["ebit_margin"] = [value] * len(margin) if isinstance(margin, list) else value
+        return
+    if driver == "revenue_growth":
+        growth = list(scenario["forecast"]["revenue_growth"])
+        shift = value - growth[0]
+        scenario["forecast"]["revenue_growth"] = [rate + shift for rate in growth]
+        return
+    raise ModelError("driver must be terminal.growth, ebit_margin, or revenue_growth")
+
+
+def reverse(data: dict[str, Any], price: float, driver: str, scenario_name: str, low: float, high: float) -> dict[str, Any]:
+    if price <= 0:
+        raise ModelError("reverse price must be positive")
+    trial = copy.deepcopy(data)
+
+    def value_at(candidate: float) -> float:
+        current = copy.deepcopy(trial)
+        set_driver(scenario_by_name(current, scenario_name), driver, candidate)
+        result = run(current)
+        for scenario in result["scenario_results"]:
+            if str(scenario.get("name", "")).lower() == scenario_name.lower():
+                return float(scenario["equity_bridge"]["value_per_share"])
+        raise ModelError(f"scenario not found: {scenario_name}")
+
+    solved = solve_bisection(value_at, price, low, high, tolerance=1e-4)
+    recovered = value_at(solved["driver"])
+    return {
+        "price": price,
+        "scenario": scenario_name,
+        "driver": driver,
+        "implied": solved["driver"],
+        "recovered_price": recovered,
+        "residual": recovered - price,
+        "base_driver": driver_value(scenario_by_name(data, scenario_name), driver),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="Path to the valuation JSON file")
     parser.add_argument("--compact", action="store_true", help="Print compact JSON")
+    parser.add_argument("--reverse", type=float, help="Solve a driver that reprices the model to this share price")
+    parser.add_argument("--driver", default="revenue_growth", help="terminal.growth, ebit_margin, or revenue_growth")
+    parser.add_argument("--scenario", default="Base", help="Scenario name used by --reverse")
+    parser.add_argument("--low", type=float, default=None, help="Lower bound for the reverse driver")
+    parser.add_argument("--high", type=float, default=None, help="Upper bound for the reverse driver")
     args = parser.parse_args()
     try:
         data = json.loads(args.input.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ModelError("input root must be a JSON object")
         output = clean(run(data))
+        if args.reverse is not None:
+            defaults = {
+                "terminal.growth": (-0.01, 0.04),
+                "ebit_margin": (0.05, 0.40),
+                "revenue_growth": (-0.05, 0.20),
+            }
+            low, high = defaults.get(args.driver, (-0.2, 0.2))
+            output["reverse"] = clean(reverse(
+                data,
+                args.reverse,
+                args.driver,
+                args.scenario,
+                args.low if args.low is not None else low,
+                args.high if args.high is not None else high,
+            ))
         json.dump(output, sys.stdout, indent=None if args.compact else 2, ensure_ascii=True)
         sys.stdout.write("\n")
         return 0

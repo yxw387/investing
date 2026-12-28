@@ -3,7 +3,8 @@
 Run:
 
 ```bash
-python3 scripts/value_fcff.py path/to/input.json
+python3 value-cashflow-assets/scripts/value_fcff.py path/to/input.json
+python3 value-cashflow-assets/scripts/value_fcff.py examples/fcff.json --reverse 35 --driver revenue_growth
 ```
 
 The script uses only the Python standard library and prints JSON to standard output. Redirect it to a file when useful. Input percentages are decimals: use `0.10` for 10%, not `10`.

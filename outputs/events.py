@@ -14,6 +14,7 @@ from threading import Lock
 import time
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+import watchlist
 
 WORK = Path(__file__).resolve().parent.parent / "work"
 USER_AGENT = os.environ.get("SEC_USER_AGENT", "Contrarian screening research (investor research tool)")
@@ -36,12 +37,10 @@ def candidates(rows, quality=(), extra=()):
         if ((row.get("r30") or 0) <= -0.20 or (row.get("dd52") or 0) <= -0.30):
             if (f.get("fcf_yield") or 0) >= 0.05 and (f.get("roic") or 0) >= 0.10:
                 selected[row["symbol"]] = row.get("cik")
-    watch = Path(__file__).with_name("watchlist.txt")
-    if watch.exists():
-        symbols = {s.split("#")[0].strip().upper().replace(".", "-") for s in watch.read_text(encoding="utf-8").splitlines()}
-        for r in rows:
-            if r["symbol"] in symbols:
-                selected[r["symbol"]] = r.get("cik")
+    symbols = watchlist.symbols("US")
+    for r in rows:
+        if r["symbol"] in symbols:
+            selected[r["symbol"]] = r.get("cik")
     if extra:
         by_symbol = {r["symbol"]: r.get("cik") for r in rows}
         for raw in extra:
