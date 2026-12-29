@@ -1,0 +1,10 @@
+ticker,company,market,research_status,priority,confidence,market_expectation,driver,key_risks,counterargument,next_checkpoint,price,currency,price_date,price_source,model,return_3y,return_5y,bear_loss,overlap,switch_cost,allocation_rank
+ADBE,Adobe,US,DEEP_RESEARCH,82,中,35.87%利润率下前五年增长约2.94%,可持续GAAP营业利润率,AI替代席位且推理成本抬升,FY27末ARR预计仅增3%，Q4创意固定汇率仅增5%,FY27 Q1核对创意收入、cRPO与营业利润率,207.25,USD,2026-12-28,https://query1.finance.yahoo.com/v8/finance/chart/ADBE?range=2y&interval=1d,,,,,,,
+YMM,Full Truck Alliance,US,WATCH,79,中,基准增长下首年营业利润率约24.1%,每履约单净贡献,收费引发绕行或信用损失侵蚀现金,修订口径不良率从年末2.9%升至4.7%,Q4核对交易收入除以履约单量、营销补贴和表内外不良,8.88,USD,2026-12-28,research/universe/universe.csv,AI FCFF 2026-12-29 Bear/Base/Bull 9.60 / 11.35 / 13.33; checks passed,,,,,,
+TCOM,Trip.com Group,US,WATCH,76,中,基准增长下首年营业利润率约13.0%,扣除营销后的住宿变现率,监管压低变现率并抬高获客成本,营销费用同比+11%超过收入+5%，旺季不能年化,Q4及年报核对住宿增长、营销占比、受限现金及整改,42.71,USD,2026-12-28,research/universe/universe.csv,AI FCFF 47.40 / 59.67 / 75.19; reverse implied growth about -9.3%,,,,,,
+605499.SS,东鹏饮料,CN,WATCH,71,中低,替换期末股本后前五年增长约5.44%,常态营业利润率与终端动销,渠道压货、扩产无回报及原料反弹,Q3收入仅+0.75%、归母利润下降7.80%，PET锁价助益可能消退,年报对照上年末合同负债、销量、PET成本、回购股与总股本,115.56,CNY,2026-12-28,https://finance.yahoo.com/quote/605499.SS/history/,,,,,,,
+NVR,NVR,US,WATCH,67,低,假说为行业利润下行将长期持续，未反解,每个社区订单和每套土地成本,保证金减值及地价刚性侵蚀回报,新单量下降7%、新单均价下降5%，毛利率21%降至18.3%,Q4核对取消率、每社区净订单、合同保证金减值及交付周期,4845.3398,USD,2026-12-28,https://query1.finance.yahoo.com/v8/finance/chart/NVR?range=2y&interval=1d,,,,,,,
+2020.HK,安踏体育,HK,SCREENED,53,低,筛选隐含前五年约负0.15%,正价售罄率,渠道折扣和库存减值,零售流水无法替代收入，筛选财务期仅至六月,Q4运营公告核对主品牌与FILA流水，年报核对存货,78.7,HKD,2026-12-28,https://finance.yahoo.com/quote/2020.HK/history/,,,,,,,
+CASH,,,,,,,,,,,,,,,,,,,,,
+RISK_FREE,,,,,,,,,,,,,,,,,,,,,
+PASSIVE_TOTAL_RETURN,,,,,,,,,,,,,,,,,,,,,
