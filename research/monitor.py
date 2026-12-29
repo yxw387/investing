@@ -5,9 +5,11 @@ import os
 import re
 import sqlite3
 import sys
+import time
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "outputs"))
@@ -16,6 +18,8 @@ import watchlist
 
 FORMS = {"8-K", "10-Q", "10-K", "6-K", "20-F", "40-F", "13F-HR"}
 ROOT = BASE / "work" / "research"
+TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+OVERRIDES = BASE / "outputs" / "data" / "sec_overrides.json"
 
 
 def extract(data, cik):
@@ -32,7 +36,9 @@ def extract(data, cik):
         date.fromisoformat(filed)
         if not re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession) or accession in seen:
             raise ValueError("bad or repeated accession")
-        if not doc or '..' in doc or doc.startswith('/'):
+        if not doc:
+            continue
+        if ".." in str(doc) or str(doc).startswith("/"):
             raise ValueError("bad document")
         seen.add(accession)
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{quote(doc)}"
@@ -73,6 +79,85 @@ def connect(path):
     return db
 
 
+def ticker_key(symbol):
+    return str(symbol or "").upper().replace(".", "-")
+
+
+def ticker_map(payload):
+    rows = payload.values() if isinstance(payload, dict) else payload
+    mapping = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        ticker = ticker_key(row.get("ticker"))
+        cik = row.get("cik_str", row.get("cik"))
+        if ticker and cik:
+            mapping[ticker] = int(cik)
+    return mapping
+
+
+def load_overrides(path=OVERRIDES):
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {ticker_key(symbol): int(cik) for symbol, cik in (data.get("extra_cik") or {}).items()}
+
+
+def fetch_company_tickers():
+    for attempt in range(3):
+        with events.LOCK:
+            time.sleep(max(0, events.NEXT - time.monotonic()))
+            events.NEXT = time.monotonic() + 0.25
+        try:
+            request = Request(TICKERS_URL, headers={"User-Agent": events.USER_AGENT})
+            with urlopen(request, timeout=12) as response:
+                return json.load(response)
+        except (OSError, ValueError, KeyError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def load_company_tickers(cache, fetch=fetch_company_tickers):
+    if cache.exists():
+        payload = json.loads(cache.read_text(encoding="utf-8"))
+    else:
+        payload = fetch()
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(payload), encoding="utf-8")
+    return ticker_map(payload)
+
+
+def resolve_cik(symbol, prices=None, overrides=None, tickers=None):
+    key = ticker_key(symbol)
+    for source in (prices or {}, overrides or {}, tickers or {}):
+        raw = source.get(symbol, source.get(key))
+        try:
+            cik = int(raw or 0)
+        except (TypeError, ValueError):
+            continue
+        if 0 < cik < 10**10:
+            return cik
+    return None
+
+
+def acknowledge(db, accession):
+    with db:
+        cur = db.execute(
+            "UPDATE filings SET state='reviewed' WHERE accession=? AND state='pending'",
+            (accession,),
+        )
+        if cur.rowcount:
+            return cur.rowcount
+        reviewed = db.execute(
+            "SELECT 1 FROM filings WHERE accession=? AND state='reviewed'",
+            (accession,),
+        ).fetchone()
+        if reviewed:
+            return 0
+    raise SystemExit("no matching filing")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -85,11 +170,7 @@ def main():
     db = connect(root / "inbox.sqlite")
     errors = {}
     if args.ack:
-        with db:
-            cur = db.execute("UPDATE filings SET state='reviewed' WHERE accession=? AND state='pending'",
-                             (args.ack,))
-            if cur.rowcount != 1:
-                raise SystemExit("expected a single pending filing")
+        acknowledge(db, args.ack)
     elif not args.list:
         if args.fixtures:
             companies = {p.stem[3:]: p.stem[3:] for p in args.fixtures.glob("CIK*.json")}
@@ -98,9 +179,14 @@ def main():
         else:
             if not os.environ.get("SEC_USER_AGENT", "").strip():
                 raise SystemExit("Set SEC_USER_AGENT with a project name and contact email")
-            prices = BASE / "work" / "prices.json"
-            mapping = {r["symbol"]: r.get("cik") for r in json.loads(prices.read_text())} if prices.exists() else {}
-            companies = {s: mapping.get(s) for s in sorted(watchlist.symbols("US"))}
+            prices_path = BASE / "work" / "prices.json"
+            prices = {r["symbol"]: r.get("cik") for r in json.loads(prices_path.read_text())} if prices_path.exists() else {}
+            overrides = load_overrides()
+            tickers = load_company_tickers(root / "company_tickers.json")
+            companies = {
+                symbol: resolve_cik(symbol, prices, overrides, tickers)
+                for symbol in sorted(watchlist.symbols("US"))
+            }
             extra = root / "companies.json"
             if extra.exists():
                 companies.update(json.loads(extra.read_text(encoding="utf8")))

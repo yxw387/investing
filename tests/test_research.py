@@ -35,3 +35,30 @@ class Inbox(unittest.TestCase):
     def test_wrong_issuer(self):
         with self.assertRaises(ValueError):
             list(monitor.extract(feed(), 2))
+
+    def test_missing_primary_document_is_skipped(self):
+        data = feed(1, 2)
+        data["filings"]["recent"]["primaryDocument"][0] = ""
+        rows = list(monitor.extract(data, 1))
+        self.assertEqual([row[0] for row in rows], ["0000000001-26-000002"])
+
+    def test_cik_lookup_prefers_prices_then_overrides_then_tickers(self):
+        prices = {"SBUX": None, "AAPL": 320193}
+        overrides = {"SBUX": 829224}
+        tickers = monitor.ticker_map({"0": {"cik_str": 78003, "ticker": "PFE", "title": "Pfizer"}})
+        self.assertEqual(monitor.resolve_cik("AAPL", prices, overrides, tickers), 320193)
+        self.assertEqual(monitor.resolve_cik("SBUX", prices, overrides, tickers), 829224)
+        self.assertEqual(monitor.resolve_cik("PFE", prices, overrides, tickers), 78003)
+        self.assertIsNone(monitor.resolve_cik("MISSING", prices, overrides, tickers))
+
+    def test_ack_accepts_multiple_rows_and_replay(self):
+        self.db.execute(
+            "INSERT INTO filings VALUES (1,'0000000001-26-000001','AAA','2026-01-01','8-K','https://example.com/a','pending')"
+        )
+        self.db.execute(
+            "INSERT INTO filings VALUES (2,'0000000001-26-000001','BBB','2026-01-01','8-K','https://example.com/b','pending')"
+        )
+        self.assertEqual(monitor.acknowledge(self.db, "0000000001-26-000001"), 2)
+        self.assertEqual(monitor.acknowledge(self.db, "0000000001-26-000001"), 0)
+        with self.assertRaises(SystemExit):
+            monitor.acknowledge(self.db, "0000000001-26-000099")

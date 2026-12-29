@@ -4,13 +4,13 @@
 
 ## SEC 待复核清单
 
-沿用 outputs/events.py 的限速、超时和重试。配置真实的 SEC_USER_AGENT（项目名和联系邮箱）。自动读取 outputs/watchlist.txt 中的美股和 work/prices.json 里的 CIK。无行情缓存或需要跟踪机构时，可在本地 work/research/companies.json 指定映射，虚构示例为 `{"EXAMPLE":123456}`。同名映射优先。
+沿用 outputs/events.py 的限速、超时和重试。配置真实的 SEC_USER_AGENT（项目名和联系邮箱）。自动读取 outputs/watchlist.txt 中的美股，并按 work/prices.json、outputs/data/sec_overrides.json 的 extra_cik、以及 SEC company_tickers.json 查找 CIK。无行情缓存或需要跟踪机构时，可在本地 work/research/companies.json 指定映射，虚构示例为 `{"EXAMPLE":123456}`。同名映射优先。缺少 primaryDocument 的旧申报会跳过。
 
 ```sh
 python3 research/monitor.py
 python3 research/monitor.py --list
 ```
 
-首次成功抓取每个 CIK 时建立基线，此后按 accession 去重。支持 8-K、10-Q、10-K、6-K、20-F、40-F、13F-HR 及 /A。只覆盖 SEC submissions 的 recent 区段，不补全历史。失败项输出到标准错误并返回非零，重跑即可；未复核清单持久化在 inbox.sqlite。阅读原件并核实影响后执行 `python3 research/monitor.py --ack 申报编号`。命令单次运行，未设置云端调度，不发送消息或自动改估值。离线测试可用 --fixtures 目录，文件名为 CIK 加十位数字及 .json，状态隔离在该目录 sandbox 下。
+首次成功抓取每个 CIK 时建立基线，此后按 accession 去重。支持 8-K、10-Q、10-K、6-K、20-F、40-F、13F-HR 及 /A。只覆盖 SEC submissions 的 recent 区段，不补全历史。失败项输出到标准错误并返回非零，重跑即可；未复核清单持久化在 inbox.sqlite。阅读原件并核实影响后执行 `python3 research/monitor.py --ack 申报编号`。同一编号对应多条待复核记录时会一并标记；已经复核过的编号可以重复执行。命令单次运行，未设置云端调度，不发送消息或自动改估值。离线测试可用 --fixtures 目录，文件名为 CIK 加十位数字及 .json，状态隔离在该目录 sandbox 下。
 
 离线验证：运行 `python3 .cursor/skills/verify-investing/control-investing test`。
