@@ -1,0 +1,127 @@
+{
+  "record": "valuations/MRNA/2026-12-29/record.json",
+  "company": "Moderna, Inc.",
+  "tool": {
+    "name": "value_cashflows.py",
+    "version": "2.0.0"
+  },
+  "value_per_share": 25.9367283219,
+  "passed": true,
+  "failed": [],
+  "checks": [
+    {
+      "name": "identity",
+      "passed": true,
+      "required": true,
+      "detail": "MRNA NASDAQ USD 2026-12-29"
+    },
+    {
+      "name": "tool",
+      "passed": true,
+      "required": true,
+      "detail": "value_cashflows.py 2.0.0"
+    },
+    {
+      "name": "sources",
+      "passed": true,
+      "required": true,
+      "detail": "11 sourced inputs with periods"
+    },
+    {
+      "name": "history",
+      "passed": true,
+      "required": true,
+      "detail": "history identities match the model base"
+    },
+    {
+      "name": "assumptions",
+      "passed": true,
+      "required": true,
+      "detail": "facts, guidance, and assumptions are separate"
+    },
+    {
+      "name": "company_modules",
+      "passed": true,
+      "required": true,
+      "detail": "biotech: clinical-pipeline, decision-tree, funding-runway"
+    },
+    {
+      "name": "cashflow_consistency",
+      "passed": true,
+      "required": true,
+      "detail": "independent recomputation matches the calculator"
+    },
+    {
+      "name": "wacc_vs_growth",
+      "passed": true,
+      "required": false,
+      "detail": "not an FCFF perpetuity"
+    },
+    {
+      "name": "gordon_applicability",
+      "passed": true,
+      "required": false,
+      "detail": "finite cashflows do not use a perpetuity"
+    },
+    {
+      "name": "cash_debt_double_count",
+      "passed": true,
+      "required": true,
+      "detail": "cash and debt are counted once"
+    },
+    {
+      "name": "dilution_double_count",
+      "passed": true,
+      "required": true,
+      "detail": "basic shares with none"
+    },
+    {
+      "name": "lease_double_count",
+      "passed": true,
+      "required": true,
+      "detail": "rent stays in EBIT and lease debt is not deducted"
+    },
+    {
+      "name": "sbc_dilution",
+      "passed": true,
+      "required": true,
+      "detail": "SBC is expensed and dilution treatment is consistent"
+    },
+    {
+      "name": "fiscal_vs_calendar",
+      "passed": true,
+      "required": true,
+      "detail": "fiscal periods ending 12-31"
+    },
+    {
+      "name": "discount_timing",
+      "passed": true,
+      "required": true,
+      "detail": "cashflows discounted from 2026-12-29"
+    },
+    {
+      "name": "scenario_consistency",
+      "passed": true,
+      "required": true,
+      "detail": "scenarios are internally consistent"
+    },
+    {
+      "name": "reverse_valuation",
+      "passed": true,
+      "required": false,
+      "detail": "explicit cashflow value 25.9367 compared with market price 234.8200"
+    },
+    {
+      "name": "reproducible",
+      "passed": true,
+      "required": true,
+      "detail": "repeated run value_per_share 25.9367283219"
+    },
+    {
+      "name": "previous_comparison",
+      "passed": true,
+      "required": false,
+      "detail": "no_previous_model"
+    }
+  ]
+}

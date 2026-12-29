@@ -57,3 +57,7 @@ Main.xlsx 的 SHORT / LONG / PLAY 表只说明用户做过方向研究，不说�
 ## 用户要求过、但没有留下结论的估值
 
 MU、SNDK、KIOXIA、SK hynix、ORCL、NBIS、CRWV、NVDA、MRNA、OABI、ABVX、SRPT、ADMA、SPRB、TME、PDD、TCOM、GOOGL、EWBC、Unitree，以及 Whale’s Tail 上「所有机构前十大持仓公司」。
+
+## 12-29 晚间估值
+
+用户要求重估 TME、PDD，并增加 MRNA、TWST、TSLA。沿用 TME 2031 年前收入冻结约束。[五份估值、分支概率与反推条件](five-2026-12-29.md)均属 AI 研究输出。

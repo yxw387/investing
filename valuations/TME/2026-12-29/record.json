@@ -1,0 +1,1266 @@
+{
+  "record_version": "1.0.0",
+  "identity": {
+    "ticker": "TME",
+    "company": "Tencent Music Entertainment Group",
+    "market": "NYSE ADS",
+    "currency": "USD",
+    "valuation_date": "2026-12-29",
+    "price": 10.33,
+    "price_date": "2026-12-28"
+  },
+  "tool": {
+    "name": "value_fcff.py",
+    "version": "2.0.0"
+  },
+  "company_type": "operating",
+  "modules": [
+    "fcff",
+    "reverse-dcf",
+    "scenarios"
+  ],
+  "sources": [
+    {
+      "input": "revenue",
+      "value": 5132.3737788052795,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "ebit",
+      "value": 1475.8744127078826,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "cash",
+      "value": 7679.916474009993,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "debt",
+      "value": 3295.6969199791183,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "shares",
+      "value": 1579.933851,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "Q3 2026 diluted ADS",
+      "kind": "derived"
+    },
+    {
+      "input": "cross_holdings",
+      "value": 2930.1364755015284,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "other_claims",
+      "value": 1105.5261391602655,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "FY revenue and operating income anchor",
+      "value": "RMB m revenue 32902+25769-24261, core EBIT (14535-4857)+(11318-4038)-(10673-3610). Q3 core 2291/8941. Cash includes term deposits. Debt 5878+5855+10034+206+123.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1744676/000119312526160257/tme-20251231.htm",
+      "publication_date": "2026-04-17",
+      "period": "FY2025",
+      "kind": "derived"
+    },
+    {
+      "input": "close",
+      "value": 10.33,
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/TME?range=5d&interval=1d",
+      "publication_date": "2026-12-28",
+      "period": "2026-12-28",
+      "kind": "reported"
+    },
+    {
+      "input": "constant RMB per USD",
+      "value": 6.7045,
+      "url": "https://ir.tencentmusic.com/2026-11-17-Tencent-Music-Entertainment-Group-Announces-Third-Quarter-2026-Unaudited-Financial-Results",
+      "publication_date": "2026-11-17",
+      "period": "2026-09-30",
+      "kind": "assumed"
+    }
+  ],
+  "history": {
+    "period_basis": "fiscal",
+    "fiscal_year_end": "12-31",
+    "source_period_labels": [
+      "FY2025",
+      "9M2026",
+      "9M2025"
+    ],
+    "revenue": 5132.3737788052795,
+    "ebit": 1475.8744127078826,
+    "tax": 295.17488254157655,
+    "tax_basis": "normalized on positive EBIT",
+    "cash": 7679.916474009993,
+    "debt": 3295.6969199791183,
+    "shares": 1579.933851
+  },
+  "assumptions": {
+    "facts": [
+      "RMB m revenue 32902+25769-24261, core EBIT (14535-4857)+(11318-4038)-(10673-3610). Q3 core 2291/8941. Cash includes term deposits. Debt 5878+5855+10034+206+123."
+    ],
+    "guidance": [],
+    "assumptions": [
+      "2027–30 flat in all cases. Base margin 27% then 29%. RMB 200m minimum annual net investment. IFRS lease depreciation in EBIT.",
+      "RMB m liquidity reserve 4000, NCI 2839, other claims 573. Listed 18608 at 90%, associates 2759 at 70%, other 1074 at 90%."
+    ]
+  },
+  "bridge_policy": {
+    "cashflow_basis": "fcff",
+    "share_basis": "diluted",
+    "option_treatment": "diluted_shares",
+    "lease_treatment": "capitalized_in_debt",
+    "lease_adjusted_ebit": true,
+    "lease_debt": 49.071519128943244,
+    "sbc_treatment": "expensed",
+    "cash_in_operating_forecast": false,
+    "debt_service_in_operating_forecast": false
+  },
+  "discount": {
+    "origin": "2026-12-29",
+    "first_cashflow_time": 1,
+    "updated_for_valuation_date": true
+  },
+  "model_input": {
+    "company": "Tencent Music Entertainment Group",
+    "currency": "USD",
+    "units": "millions",
+    "valuation_date": "2026-12-29",
+    "base": {
+      "revenue": 5132.3737788052795,
+      "shares": 1579.933851,
+      "cash": 7679.916474009993,
+      "debt": 3295.6969199791183,
+      "cross_holdings": 2930.1364755015284,
+      "other_claims": 1105.5261391602655
+    },
+    "current_price": 10.33,
+    "riskfree_rate": 0.04,
+    "scenarios": [
+      {
+        "name": "Bear",
+        "forecast": {
+          "revenue_growth": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.015,
+            0.015,
+            0.015,
+            0.015,
+            0.015,
+            0.015
+          ],
+          "ebit_margin": [
+            0.26,
+            0.25,
+            0.24,
+            0.23,
+            0.23,
+            0.23,
+            0.23,
+            0.23,
+            0.23,
+            0.23
+          ],
+          "cost_of_capital": 0.12,
+          "sales_to_capital": 2,
+          "tax_rate": 0.22,
+          "minimum_reinvestment": 29.830710716682823,
+          "nol_utilization_limit": 0.8,
+          "capital_release_fraction": 0,
+          "reinvestment_lag_years": 0
+        },
+        "terminal": {
+          "cost_of_capital": 0.11,
+          "return_on_invested_capital": 0.13,
+          "growth": 0.015
+        }
+      },
+      {
+        "name": "Base",
+        "forecast": {
+          "revenue_growth": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.045,
+            0.04,
+            0.035,
+            0.03,
+            0.03
+          ],
+          "ebit_margin": [
+            0.27,
+            0.27,
+            0.27,
+            0.27,
+            0.275,
+            0.28,
+            0.285,
+            0.29,
+            0.29,
+            0.29
+          ],
+          "cost_of_capital": 0.105,
+          "sales_to_capital": 2.5,
+          "tax_rate": 0.2,
+          "minimum_reinvestment": 29.830710716682823,
+          "nol_utilization_limit": 0.8,
+          "capital_release_fraction": 0,
+          "reinvestment_lag_years": 0
+        },
+        "terminal": {
+          "cost_of_capital": 0.095,
+          "return_on_invested_capital": 0.15,
+          "growth": 0.03
+        }
+      },
+      {
+        "name": "Bull",
+        "forecast": {
+          "revenue_growth": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.07,
+            0.06,
+            0.05,
+            0.04,
+            0.035,
+            0.035
+          ],
+          "ebit_margin": [
+            0.29,
+            0.295,
+            0.3,
+            0.305,
+            0.31,
+            0.32,
+            0.32,
+            0.32,
+            0.32,
+            0.32
+          ],
+          "cost_of_capital": 0.095,
+          "sales_to_capital": 3,
+          "tax_rate": 0.18,
+          "minimum_reinvestment": 29.830710716682823,
+          "nol_utilization_limit": 0.8,
+          "capital_release_fraction": 0,
+          "reinvestment_lag_years": 0
+        },
+        "terminal": {
+          "cost_of_capital": 0.09,
+          "return_on_invested_capital": 0.18,
+          "growth": 0.035
+        }
+      }
+    ]
+  },
+  "change_explanation": "Dec 8 base 12.49 used 5 flat years, 9M shares and ROIC reinvestment. Now 4 flat years, quarterly diluted ADS, turnover method, 6.7045 FX.",
+  "saved_output": {
+    "model": "Damodaran-style FCFF",
+    "model_version": "2.0.0",
+    "company": "Tencent Music Entertainment Group",
+    "valuation_date": "2026-12-29",
+    "currency": "USD",
+    "units": "millions",
+    "sources": [],
+    "scenario_results": [
+      {
+        "name": "Bear",
+        "forecast": [
+          {
+            "year": 1,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.26,
+            "ebit": 1334.4171824894,
+            "tax_rate": 0.22,
+            "cash_taxes": 293.5717801477,
+            "nopat": 1040.8454023417,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1011.014691625,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 1.12,
+            "present_value": 902.6916889509
+          },
+          {
+            "year": 2,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.25,
+            "ebit": 1283.0934447013,
+            "tax_rate": 0.22,
+            "cash_taxes": 282.2805578343,
+            "nopat": 1000.812886867,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 970.9821761503,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 1.2544,
+            "present_value": 774.0610460382
+          },
+          {
+            "year": 3,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.24,
+            "ebit": 1231.7697069133,
+            "tax_rate": 0.22,
+            "cash_taxes": 270.9893355209,
+            "nopat": 960.7803713923,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 930.9496606757,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 1.404928,
+            "present_value": 662.6315801775
+          },
+          {
+            "year": 4,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.23,
+            "ebit": 1180.4459691252,
+            "tax_rate": 0.22,
+            "cash_taxes": 259.6981132075,
+            "nopat": 920.7478559177,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 890.917145201,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 1.57351936,
+            "present_value": 566.193952136
+          },
+          {
+            "year": 5,
+            "revenue": 5209.3593854874,
+            "revenue_growth": 0.015,
+            "ebit_margin": 0.23,
+            "ebit": 1198.1526586621,
+            "tax_rate": 0.22,
+            "cash_taxes": 263.5935849057,
+            "nopat": 934.5590737564,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 38.492803341,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 38.492803341,
+            "fcff": 896.0662704154,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 1.7623416832,
+            "present_value": 508.4520663373
+          },
+          {
+            "year": 6,
+            "revenue": 5287.4997762697,
+            "revenue_growth": 0.015,
+            "ebit_margin": 0.23,
+            "ebit": 1216.124948542,
+            "tax_rate": 0.22,
+            "cash_taxes": 267.5474886792,
+            "nopat": 948.5774598628,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 39.0701953912,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 39.0701953912,
+            "fcff": 909.5072644716,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 1.9738226852,
+            "present_value": 460.7846851182
+          },
+          {
+            "year": 7,
+            "revenue": 5366.8122729137,
+            "revenue_growth": 0.015,
+            "ebit_margin": 0.23,
+            "ebit": 1234.3668227702,
+            "tax_rate": 0.22,
+            "cash_taxes": 271.5607010094,
+            "nopat": 962.8061217607,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 39.656248322,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 39.656248322,
+            "fcff": 923.1498734387,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 2.2106814074,
+            "present_value": 417.5861208883
+          },
+          {
+            "year": 8,
+            "revenue": 5447.3144570074,
+            "revenue_growth": 0.015,
+            "ebit_margin": 0.23,
+            "ebit": 1252.8823251117,
+            "tax_rate": 0.22,
+            "cash_taxes": 275.6341115246,
+            "nopat": 977.2482135871,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 40.2510920469,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 40.2510920469,
+            "fcff": 936.9971215403,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 2.4759631763,
+            "present_value": 378.4374220551
+          },
+          {
+            "year": 9,
+            "revenue": 5529.0241738625,
+            "revenue_growth": 0.015,
+            "ebit_margin": 0.23,
+            "ebit": 1271.6755599884,
+            "tax_rate": 0.22,
+            "cash_taxes": 279.7686231974,
+            "nopat": 991.9069367909,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 40.8548584276,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 40.8548584276,
+            "fcff": 951.0520783634,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 2.7730787575,
+            "present_value": 342.9589137374
+          },
+          {
+            "year": 10,
+            "revenue": 5611.9595364705,
+            "revenue_growth": 0.015,
+            "ebit_margin": 0.23,
+            "ebit": 1290.7506933882,
+            "tax_rate": 0.22,
+            "cash_taxes": 283.9651525454,
+            "nopat": 1006.7855408428,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.0,
+            "growth_reinvestment": 41.467681304,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 41.467681304,
+            "fcff": 965.3178595388,
+            "cost_of_capital": 0.12,
+            "cumulative_discount_factor": 3.1058482083,
+            "present_value": 310.8065155745
+          }
+        ],
+        "terminal": {
+          "revenue": 5696.1389295175,
+          "ebit": 1310.111953789,
+          "nopat": 1021.8873239554,
+          "growth": 0.015,
+          "cost_of_capital": 0.11,
+          "return_on_invested_capital": 0.13,
+          "reinvestment_rate": 0.1153846154,
+          "reinvestment": 117.910075841,
+          "fcff": 903.9772481144,
+          "terminal_value": 9515.5499801519,
+          "present_value": 3063.75242505,
+          "share_of_going_concern_value": 0.3652387039
+        },
+        "operating_value": {
+          "explicit_fcff_present_value": 5324.6039910135,
+          "going_concern": 8388.3564160636,
+          "failure_probability": 0.0,
+          "failure_proceeds": 0.0,
+          "probability_adjusted": 8388.3564160636
+        },
+        "equity_bridge": {
+          "operating_value": 8388.3564160636,
+          "cash": 7679.91647401,
+          "cross_holdings": 2930.1364755015,
+          "debt": -3295.6969199791,
+          "minority_interest": -0.0,
+          "other_claims": -1105.5261391603,
+          "option_value": -0.0,
+          "component_basis": "probability-weighted present-value assets and claims",
+          "going_concern_bridge": {
+            "cash": 7679.91647401,
+            "cross_holdings": 2930.1364755015,
+            "debt": 3295.6969199791,
+            "minority_interest": 0.0,
+            "other_claims": 1105.5261391603,
+            "option_value": 0.0
+          },
+          "failure_bridge": {
+            "cash": 7679.91647401,
+            "cross_holdings": 2930.1364755015,
+            "debt": 3295.6969199791,
+            "minority_interest": 0.0,
+            "other_claims": 1105.5261391603,
+            "option_value": 0.0
+          },
+          "raw_equity_value": 14597.1863064357,
+          "going_concern_raw_equity": 14597.1863064357,
+          "failure_raw_equity": 6208.8298903721,
+          "failure_bridge_net": 6208.8298903721,
+          "limited_liability_adjustment": 0.0,
+          "common_equity_value": 14597.1863064357,
+          "shares": 1579.933851,
+          "value_per_share": 9.2391123193
+        },
+        "sensitivity": {
+          "scope": "terminal WACC and growth; explicit WACC path fixed; lagged reinvestment recomputed",
+          "terminal_cost_of_capital": [
+            0.1,
+            0.105,
+            0.11,
+            0.115,
+            0.12
+          ],
+          "rows": [
+            {
+              "terminal_growth": 0.005,
+              "value_per_share": [
+                9.386968978,
+                9.2826178951,
+                9.1882050106,
+                9.1023751156,
+                9.0240086897
+              ]
+            },
+            {
+              "terminal_growth": 0.01,
+              "value_per_share": [
+                9.4253175684,
+                9.3134559764,
+                9.2127805435,
+                9.1216932472,
+                9.0388866141
+              ]
+            },
+            {
+              "terminal_growth": 0.015,
+              "value_per_share": [
+                9.467249378,
+                9.3468437081,
+                9.2391123193,
+                9.1421540693,
+                9.0544299384
+              ]
+            },
+            {
+              "terminal_growth": 0.02,
+              "value_per_share": [
+                9.5134362606,
+                9.3832310288,
+                9.267493045,
+                9.1639380068,
+                9.0707384725
+              ]
+            },
+            {
+              "terminal_growth": 0.025,
+              "value_per_share": [
+                9.5647292307,
+                9.4231803613,
+                9.2982843,
+                9.1872655789,
+                9.087933039
+              ]
+            }
+          ]
+        },
+        "diagnostics": [],
+        "market_comparison": {
+          "current_price": 10.33,
+          "value_to_price": 0.8943961587,
+          "upside_downside": -0.1056038413
+        }
+      },
+      {
+        "name": "Base",
+        "forecast": [
+          {
+            "year": 1,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.27,
+            "ebit": 1385.7409202774,
+            "tax_rate": 0.2,
+            "cash_taxes": 277.1481840555,
+            "nopat": 1108.5927362219,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1078.7620255053,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 1.105,
+            "present_value": 976.2552267016
+          },
+          {
+            "year": 2,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.27,
+            "ebit": 1385.7409202774,
+            "tax_rate": 0.2,
+            "cash_taxes": 277.1481840555,
+            "nopat": 1108.5927362219,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1078.7620255053,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 1.221025,
+            "present_value": 883.4888929426
+          },
+          {
+            "year": 3,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.27,
+            "ebit": 1385.7409202774,
+            "tax_rate": 0.2,
+            "cash_taxes": 277.1481840555,
+            "nopat": 1108.5927362219,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1078.7620255053,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 1.349232625,
+            "present_value": 799.5374596766
+          },
+          {
+            "year": 4,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.27,
+            "ebit": 1385.7409202774,
+            "tax_rate": 0.2,
+            "cash_taxes": 277.1481840555,
+            "nopat": 1108.5927362219,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1078.7620255053,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 1.4909020506,
+            "present_value": 723.5633119245
+          },
+          {
+            "year": 5,
+            "revenue": 5388.9924677455,
+            "revenue_growth": 0.05,
+            "ebit_margin": 0.275,
+            "ebit": 1481.97292863,
+            "tax_rate": 0.2,
+            "cash_taxes": 296.394585726,
+            "nopat": 1185.578342904,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 102.6474755761,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 102.6474755761,
+            "fcff": 1082.9308673279,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 1.6474467659,
+            "present_value": 657.3389135943
+          },
+          {
+            "year": 6,
+            "revenue": 5631.4971287941,
+            "revenue_growth": 0.045,
+            "ebit_margin": 0.28,
+            "ebit": 1576.8191960623,
+            "tax_rate": 0.2,
+            "cash_taxes": 315.3638392125,
+            "nopat": 1261.4553568499,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 97.0018644194,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 97.0018644194,
+            "fcff": 1164.4534924305,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 1.8204286764,
+            "present_value": 639.6589482187
+          },
+          {
+            "year": 7,
+            "revenue": 5856.7570139459,
+            "revenue_growth": 0.04,
+            "ebit_margin": 0.285,
+            "ebit": 1669.1757489746,
+            "tax_rate": 0.2,
+            "cash_taxes": 333.8351497949,
+            "nopat": 1335.3405991797,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 90.1039540607,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 90.1039540607,
+            "fcff": 1245.2366451189,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 2.0115736874,
+            "present_value": 619.0360576545
+          },
+          {
+            "year": 8,
+            "revenue": 6061.743509434,
+            "revenue_growth": 0.035,
+            "ebit_margin": 0.29,
+            "ebit": 1757.9056177358,
+            "tax_rate": 0.2,
+            "cash_taxes": 351.5811235472,
+            "nopat": 1406.3244941887,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 81.9945981952,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 81.9945981952,
+            "fcff": 1324.3298959934,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 2.2227889246,
+            "present_value": 595.7965155224
+          },
+          {
+            "year": 9,
+            "revenue": 6243.595814717,
+            "revenue_growth": 0.03,
+            "ebit_margin": 0.29,
+            "ebit": 1810.6427862679,
+            "tax_rate": 0.2,
+            "cash_taxes": 362.1285572536,
+            "nopat": 1448.5142290143,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 72.7409221132,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 72.7409221132,
+            "fcff": 1375.7733069011,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 2.4561817616,
+            "present_value": 560.1268311611
+          },
+          {
+            "year": 10,
+            "revenue": 6430.9036891585,
+            "revenue_growth": 0.03,
+            "ebit_margin": 0.29,
+            "ebit": 1864.962069856,
+            "tax_rate": 0.2,
+            "cash_taxes": 372.9924139712,
+            "nopat": 1491.9696558848,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 2.5,
+            "growth_reinvestment": 74.9231497766,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 74.9231497766,
+            "fcff": 1417.0465061082,
+            "cost_of_capital": 0.105,
+            "cumulative_discount_factor": 2.7140808466,
+            "present_value": 522.1091729375
+          }
+        ],
+        "terminal": {
+          "revenue": 6623.8307998332,
+          "ebit": 1920.9109319516,
+          "nopat": 1536.7287455613,
+          "growth": 0.03,
+          "cost_of_capital": 0.095,
+          "return_on_invested_capital": 0.15,
+          "reinvestment_rate": 0.2,
+          "reinvestment": 307.3457491123,
+          "fcff": 1229.3829964491,
+          "terminal_value": 18913.5845607546,
+          "present_value": 6968.6887125676,
+          "share_of_going_concern_value": 0.4997051895
+        },
+        "operating_value": {
+          "explicit_fcff_present_value": 6976.911330334,
+          "going_concern": 13945.6000429015,
+          "failure_probability": 0.0,
+          "failure_proceeds": 0.0,
+          "probability_adjusted": 13945.6000429015
+        },
+        "equity_bridge": {
+          "operating_value": 13945.6000429015,
+          "cash": 7679.91647401,
+          "cross_holdings": 2930.1364755015,
+          "debt": -3295.6969199791,
+          "minority_interest": -0.0,
+          "other_claims": -1105.5261391603,
+          "option_value": -0.0,
+          "component_basis": "probability-weighted present-value assets and claims",
+          "going_concern_bridge": {
+            "cash": 7679.91647401,
+            "cross_holdings": 2930.1364755015,
+            "debt": 3295.6969199791,
+            "minority_interest": 0.0,
+            "other_claims": 1105.5261391603,
+            "option_value": 0.0
+          },
+          "failure_bridge": {
+            "cash": 7679.91647401,
+            "cross_holdings": 2930.1364755015,
+            "debt": 3295.6969199791,
+            "minority_interest": 0.0,
+            "other_claims": 1105.5261391603,
+            "option_value": 0.0
+          },
+          "raw_equity_value": 20154.4299332737,
+          "going_concern_raw_equity": 20154.4299332737,
+          "failure_raw_equity": 6208.8298903721,
+          "failure_bridge_net": 6208.8298903721,
+          "limited_liability_adjustment": 0.0,
+          "common_equity_value": 20154.4299332737,
+          "shares": 1579.933851,
+          "value_per_share": 12.7565023817
+        },
+        "sensitivity": {
+          "scope": "terminal WACC and growth; explicit WACC path fixed; lagged reinvestment recomputed",
+          "terminal_cost_of_capital": [
+            0.085,
+            0.09,
+            0.095,
+            0.1,
+            0.105
+          ],
+          "rows": [
+            {
+              "terminal_growth": 0.02,
+              "value_per_share": [
+                13.0776732899,
+                12.7396791437,
+                12.4467508837,
+                12.1904386561,
+                11.9642808083
+              ]
+            },
+            {
+              "terminal_growth": 0.025,
+              "value_per_share": [
+                13.2989987051,
+                12.9179799772,
+                12.5913924962,
+                12.3083500127,
+                12.0606878396
+              ]
+            },
+            {
+              "terminal_growth": 0.03,
+              "value_per_share": [
+                13.558456407,
+                13.1240646433,
+                12.7565023817,
+                12.4414490147,
+                12.1684027633
+              ]
+            },
+            {
+              "terminal_growth": 0.035,
+              "value_per_share": [
+                13.8674860815,
+                13.3655105508,
+                12.9471976085,
+                12.5932405034,
+                12.2898486991
+              ]
+            },
+            {
+              "terminal_growth": 0.04,
+              "value_per_share": [
+                14.2426117197,
+                13.6529260721,
+                13.1704559967,
+                12.7683976006,
+                12.4281943423
+              ]
+            }
+          ]
+        },
+        "diagnostics": [
+          "Stable ROIC exceeds stable WACC by more than 5 percentage points; document the durable moat."
+        ],
+        "market_comparison": {
+          "current_price": 10.33,
+          "value_to_price": 1.2348985849,
+          "upside_downside": 0.2348985849
+        }
+      },
+      {
+        "name": "Bull",
+        "forecast": [
+          {
+            "year": 1,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.29,
+            "ebit": 1488.3883958535,
+            "tax_rate": 0.18,
+            "cash_taxes": 267.9099112536,
+            "nopat": 1220.4784845999,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1190.6477738832,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 1.095,
+            "present_value": 1087.3495651901
+          },
+          {
+            "year": 2,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.295,
+            "ebit": 1514.0502647476,
+            "tax_rate": 0.18,
+            "cash_taxes": 272.5290476546,
+            "nopat": 1241.521217093,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1211.6905063763,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 1.199025,
+            "present_value": 1010.5631712235
+          },
+          {
+            "year": 3,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.3,
+            "ebit": 1539.7121336416,
+            "tax_rate": 0.18,
+            "cash_taxes": 277.1481840555,
+            "nopat": 1262.5639495861,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1232.7332388694,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 1.312932375,
+            "present_value": 938.91601909
+          },
+          {
+            "year": 4,
+            "revenue": 5132.3737788053,
+            "revenue_growth": 0.0,
+            "ebit_margin": 0.305,
+            "ebit": 1565.3740025356,
+            "tax_rate": 0.18,
+            "cash_taxes": 281.7673204564,
+            "nopat": 1283.6066820792,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 0.0,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 29.8307107167,
+            "fcff": 1253.7759713625,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 1.4376609506,
+            "present_value": 872.0943354672
+          },
+          {
+            "year": 5,
+            "revenue": 5491.6399433216,
+            "revenue_growth": 0.07,
+            "ebit_margin": 0.31,
+            "ebit": 1702.4083824297,
+            "tax_rate": 0.18,
+            "cash_taxes": 306.4335088373,
+            "nopat": 1395.9748735924,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 119.7553881721,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 119.7553881721,
+            "fcff": 1276.2194854202,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 1.5742387409,
+            "present_value": 810.6899241107
+          },
+          {
+            "year": 6,
+            "revenue": 5821.1383399209,
+            "revenue_growth": 0.06,
+            "ebit_margin": 0.32,
+            "ebit": 1862.7642687747,
+            "tax_rate": 0.18,
+            "cash_taxes": 335.2975683794,
+            "nopat": 1527.4667003953,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 109.8327988664,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 109.8327988664,
+            "fcff": 1417.6339015288,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 1.7237914213,
+            "present_value": 822.3929438288
+          },
+          {
+            "year": 7,
+            "revenue": 6112.195256917,
+            "revenue_growth": 0.05,
+            "ebit_margin": 0.32,
+            "ebit": 1955.9024822134,
+            "tax_rate": 0.18,
+            "cash_taxes": 352.0624467984,
+            "nopat": 1603.840035415,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 97.018972332,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 97.018972332,
+            "fcff": 1506.821063083,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 1.8875516063,
+            "present_value": 798.2939687661
+          },
+          {
+            "year": 8,
+            "revenue": 6356.6830671937,
+            "revenue_growth": 0.04,
+            "ebit_margin": 0.32,
+            "ebit": 2034.138581502,
+            "tax_rate": 0.18,
+            "cash_taxes": 366.1449446704,
+            "nopat": 1667.9936368316,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 81.4959367589,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 81.4959367589,
+            "fcff": 1586.4977000727,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 2.066869009,
+            "present_value": 767.5850250796
+          },
+          {
+            "year": 9,
+            "revenue": 6579.1669745455,
+            "revenue_growth": 0.035,
+            "ebit_margin": 0.32,
+            "ebit": 2105.3334318545,
+            "tax_rate": 0.18,
+            "cash_taxes": 378.9600177338,
+            "nopat": 1726.3734141207,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 74.1613024506,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 74.1613024506,
+            "fcff": 1652.2121116701,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 2.2632215648,
+            "present_value": 730.026674085
+          },
+          {
+            "year": 10,
+            "revenue": 6809.4378186545,
+            "revenue_growth": 0.035,
+            "ebit_margin": 0.32,
+            "ebit": 2179.0201019695,
+            "tax_rate": 0.18,
+            "cash_taxes": 392.2236183545,
+            "nopat": 1786.796483615,
+            "nol_carryforward": 0.0,
+            "sales_to_capital": 3.0,
+            "growth_reinvestment": 76.7569480364,
+            "minimum_reinvestment": 29.8307107167,
+            "reinvestment": 76.7569480364,
+            "fcff": 1710.0395355786,
+            "cost_of_capital": 0.095,
+            "cumulative_discount_factor": 2.4782276135,
+            "present_value": 690.0252124913
+          }
+        ],
+        "terminal": {
+          "revenue": 7047.7681423075,
+          "ebit": 2255.2858055384,
+          "nopat": 1849.3343605415,
+          "growth": 0.035,
+          "cost_of_capital": 0.09,
+          "return_on_invested_capital": 0.18,
+          "reinvestment_rate": 0.1944444444,
+          "reinvestment": 359.5927923275,
+          "fcff": 1489.741568214,
+          "terminal_value": 27086.210331163,
+          "present_value": 10929.6701336328,
+          "share_of_going_concern_value": 0.561717078
+        },
+        "operating_value": {
+          "explicit_fcff_present_value": 8527.9368393325,
+          "going_concern": 19457.6069729653,
+          "failure_probability": 0.0,
+          "failure_proceeds": 0.0,
+          "probability_adjusted": 19457.6069729653
+        },
+        "equity_bridge": {
+          "operating_value": 19457.6069729653,
+          "cash": 7679.91647401,
+          "cross_holdings": 2930.1364755015,
+          "debt": -3295.6969199791,
+          "minority_interest": -0.0,
+          "other_claims": -1105.5261391603,
+          "option_value": -0.0,
+          "component_basis": "probability-weighted present-value assets and claims",
+          "going_concern_bridge": {
+            "cash": 7679.91647401,
+            "cross_holdings": 2930.1364755015,
+            "debt": 3295.6969199791,
+            "minority_interest": 0.0,
+            "other_claims": 1105.5261391603,
+            "option_value": 0.0
+          },
+          "failure_bridge": {
+            "cash": 7679.91647401,
+            "cross_holdings": 2930.1364755015,
+            "debt": 3295.6969199791,
+            "minority_interest": 0.0,
+            "other_claims": 1105.5261391603,
+            "option_value": 0.0
+          },
+          "raw_equity_value": 25666.4368633374,
+          "going_concern_raw_equity": 25666.4368633374,
+          "failure_raw_equity": 6208.8298903721,
+          "failure_bridge_net": 6208.8298903721,
+          "limited_liability_adjustment": 0.0,
+          "common_equity_value": 25666.4368633374,
+          "shares": 1579.933851,
+          "value_per_share": 16.2452604247
+        },
+        "sensitivity": {
+          "scope": "terminal WACC and growth; explicit WACC path fixed; lagged reinvestment recomputed",
+          "terminal_cost_of_capital": [
+            0.08,
+            0.085,
+            0.09,
+            0.095,
+            0.1
+          ],
+          "rows": [
+            {
+              "terminal_growth": 0.025,
+              "value_per_share": [
+                16.6509020094,
+                16.0406150135,
+                15.5242183246,
+                15.0815925913,
+                14.6979836224
+              ]
+            },
+            {
+              "terminal_growth": 0.03,
+              "value_per_share": [
+                17.1614111629,
+                16.449233608,
+                15.8557523121,
+                15.353575831,
+                14.9231388473
+              ]
+            },
+            {
+              "terminal_growth": 0.035,
+              "value_per_share": [
+                17.7825498395,
+                16.9370406614,
+                16.2452604247,
+                15.6687768942,
+                15.1809831375
+              ]
+            },
+            {
+              "terminal_growth": 0.04,
+              "value_per_share": [
+                18.5558041104,
+                17.5304323268,
+                16.7101348999,
+                16.0389824598,
+                15.4796887596
+              ]
+            },
+            {
+              "terminal_growth": 0.045,
+              "value_per_share": [
+                19.5463663731,
+                18.2690028337,
+                17.2754978586,
+                16.4806938786,
+                15.8303997131
+              ]
+            }
+          ]
+        },
+        "diagnostics": [
+          "Stable ROIC exceeds stable WACC by more than 5 percentage points; document the durable moat."
+        ],
+        "market_comparison": {
+          "current_price": 10.33,
+          "value_to_price": 1.5726292764,
+          "upside_downside": 0.5726292764
+        }
+      }
+    ]
+  },
+  "reverse_case": {
+    "driver": "flat EBIT margin",
+    "value": 0.20738501453399655,
+    "recovered": 10.3300000714
+  },
+  "sensitivity": {
+    "delay_to_2032": 12.4642397832,
+    "flat_25pct": 11.6904252728
+  }
+}

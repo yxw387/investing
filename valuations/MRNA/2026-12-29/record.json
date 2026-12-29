@@ -1,0 +1,3578 @@
+{
+  "record_version": "1.0.0",
+  "identity": {
+    "ticker": "MRNA",
+    "company": "Moderna, Inc.",
+    "market": "NASDAQ",
+    "currency": "USD",
+    "valuation_date": "2026-12-29",
+    "price": 234.82,
+    "price_date": "2026-12-28"
+  },
+  "tool": {
+    "name": "value_cashflows.py",
+    "version": "2.0.0"
+  },
+  "company_type": "biotech",
+  "modules": [
+    "clinical-pipeline",
+    "decision-tree",
+    "funding-runway"
+  ],
+  "sources": [
+    {
+      "input": "revenue",
+      "value": 2525.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+      "publication_date": "2026-11-06",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "ebit",
+      "value": -2930.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+      "publication_date": "2026-11-06",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "cash",
+      "value": 7976.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+      "publication_date": "2026-11-06",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "debt",
+      "value": 3600.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+      "publication_date": "2026-11-06",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "shares",
+      "value": 404.620975,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+      "publication_date": "2026-11-06",
+      "period": "2026-10-30",
+      "kind": "derived"
+    },
+    {
+      "input": "cross_holdings",
+      "value": 0.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+      "publication_date": "2026-11-06",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "other_claims",
+      "value": 400.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/mrna-20260930.htm",
+      "publication_date": "2026-11-06",
+      "period": "2026-09-30",
+      "kind": "derived"
+    },
+    {
+      "input": "FY revenue and operating income anchor",
+      "value": "USD m revenue 1944+1847-1266, operating result -3074-2073+2217. Cash and investments 1195+3976+2805. Debt at face 600+3000. Merck economics generally shared equally.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm",
+      "publication_date": "2026-02-20",
+      "period": "FY2025",
+      "kind": "derived"
+    },
+    {
+      "input": "close",
+      "value": 234.82,
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MRNA?range=5d&interval=1d",
+      "publication_date": "2026-12-28",
+      "period": "2026-12-28",
+      "kind": "reported"
+    },
+    {
+      "input": "DFS interim expansion only",
+      "value": true,
+      "url": "https://news.modernatx.com/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with",
+      "publication_date": "2026-12-17",
+      "period": "2026-12",
+      "kind": "reported"
+    },
+    {
+      "input": "Melanoma priority review",
+      "value": true,
+      "url": "https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/",
+      "publication_date": "2026-12-22",
+      "period": "2026-12",
+      "kind": "reported"
+    }
+  ],
+  "history": {
+    "period_basis": "fiscal",
+    "fiscal_year_end": "12-31",
+    "source_period_labels": [
+      "FY2025",
+      "9M2026",
+      "9M2025"
+    ],
+    "revenue": 2525.0,
+    "ebit": -2930.0,
+    "tax": 0.0,
+    "tax_basis": "normalized on positive EBIT",
+    "cash": 7976.0,
+    "debt": 3600.0,
+    "shares": 404.620975
+  },
+  "assumptions": {
+    "facts": [
+      "USD m revenue 1944+1847-1266, operating result -3074-2073+2217. Cash and investments 1195+3976+2805. Debt at face 600+3000. Merck economics generally shared equally."
+    ],
+    "guidance": [
+      "Melanoma target action June 28, 2027. Bladder expansion decision without formal test."
+    ],
+    "assumptions": [
+      "2027–44 finite FCFF. No INT / melanoma only / broader success. Melanoma global peak 2500/4000/7000, incremental other cancers 7000/17000/35000. Launch 2028 and 2030. Company share 50% times (42/55/63% operating contribution after production and commercial costs net of 21% income tax less 5% reinvestment). Remaining development deducted separately.",
+      "Non-INT after-tax FCFF path includes corporate costs, SBC and reinvestment. No terminal or platform premium. $400m risk reserve against additional litigation exposure up to $1300m. Convertible face deducted once, no extra conversion shares. Liquidity stress assumes $60m annual interest through 2029, $600m repayment 2029 and $3000m 2032, no refinancing. September balances proxy December."
+    ]
+  },
+  "bridge_policy": {
+    "cashflow_basis": "fcff",
+    "share_basis": "basic",
+    "option_treatment": "none",
+    "lease_treatment": "rent_in_ebit",
+    "lease_adjusted_ebit": false,
+    "lease_debt": 0,
+    "sbc_treatment": "expensed",
+    "cash_in_operating_forecast": false,
+    "debt_service_in_operating_forecast": false
+  },
+  "discount": {
+    "origin": "2026-12-29",
+    "first_cashflow_time": 1,
+    "updated_for_valuation_date": true
+  },
+  "model_input": {
+    "company": "Moderna, Inc.",
+    "currency": "USD",
+    "units": "millions",
+    "valuation_date": "2026-12-29",
+    "shares": 404.620975,
+    "cashflow_basis": "fcff",
+    "scenarios": [
+      {
+        "name": "Bear",
+        "branches": [
+          {
+            "name": "No INT",
+            "probability": 0.3,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -2000.0
+              },
+              {
+                "time": 2,
+                "amount": -1450.0
+              },
+              {
+                "time": 3,
+                "amount": -950.0
+              },
+              {
+                "time": 4,
+                "amount": -550.0
+              },
+              {
+                "time": 5,
+                "amount": -300.0
+              },
+              {
+                "time": 6,
+                "amount": -100.0
+              },
+              {
+                "time": 7,
+                "amount": 0.0
+              },
+              {
+                "time": 8,
+                "amount": 0.0
+              },
+              {
+                "time": 9,
+                "amount": 0.0
+              },
+              {
+                "time": 10,
+                "amount": 0.0
+              },
+              {
+                "time": 11,
+                "amount": 0.0
+              },
+              {
+                "time": 12,
+                "amount": 0.0
+              },
+              {
+                "time": 13,
+                "amount": 0.0
+              },
+              {
+                "time": 14,
+                "amount": 0.0
+              },
+              {
+                "time": 15,
+                "amount": 0.0
+              },
+              {
+                "time": 16,
+                "amount": 0.0
+              },
+              {
+                "time": 17,
+                "amount": 0.0
+              },
+              {
+                "time": 18,
+                "amount": 0.0
+              }
+            ],
+            "wacc": 0.13,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          },
+          {
+            "name": "Melanoma only",
+            "probability": 0.55,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -2000.0
+              },
+              {
+                "time": 2,
+                "amount": -1521.82
+              },
+              {
+                "time": 3,
+                "amount": -972.505
+              },
+              {
+                "time": 4,
+                "amount": -548.5325
+              },
+              {
+                "time": 5,
+                "amount": -71.0375
+              },
+              {
+                "time": 6,
+                "amount": 192.3675
+              },
+              {
+                "time": 7,
+                "amount": 334.6375
+              },
+              {
+                "time": 8,
+                "amount": 352.25
+              },
+              {
+                "time": 9,
+                "amount": 352.25
+              },
+              {
+                "time": 10,
+                "amount": 352.25
+              },
+              {
+                "time": 11,
+                "amount": 352.25
+              },
+              {
+                "time": 12,
+                "amount": 334.6375
+              },
+              {
+                "time": 13,
+                "amount": 317.025
+              },
+              {
+                "time": 14,
+                "amount": 281.8
+              },
+              {
+                "time": 15,
+                "amount": 228.9625
+              },
+              {
+                "time": 16,
+                "amount": 158.5125
+              },
+              {
+                "time": 17,
+                "amount": 88.0625
+              },
+              {
+                "time": 18,
+                "amount": 35.225
+              }
+            ],
+            "wacc": 0.13,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          },
+          {
+            "name": "Multi-indication",
+            "probability": 0.15,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -2000.0
+              },
+              {
+                "time": 2,
+                "amount": -1621.82
+              },
+              {
+                "time": 3,
+                "amount": -1272.505
+              },
+              {
+                "time": 4,
+                "amount": -819.6285
+              },
+              {
+                "time": 5,
+                "amount": -254.05150000000003
+              },
+              {
+                "time": 6,
+                "amount": 316.4765
+              },
+              {
+                "time": 7,
+                "amount": 775.7325
+              },
+              {
+                "time": 8,
+                "amount": 1170.879
+              },
+              {
+                "time": 9,
+                "amount": 1289.235
+              },
+              {
+                "time": 10,
+                "amount": 1338.55
+              },
+              {
+                "time": 11,
+                "amount": 1338.55
+              },
+              {
+                "time": 12,
+                "amount": 1320.9375
+              },
+              {
+                "time": 13,
+                "amount": 1303.325
+              },
+              {
+                "time": 14,
+                "amount": 1218.785
+              },
+              {
+                "time": 15,
+                "amount": 1116.6325
+              },
+              {
+                "time": 16,
+                "amount": 947.5525
+              },
+              {
+                "time": 17,
+                "amount": 729.1575
+              },
+              {
+                "time": 18,
+                "amount": 479.06
+              }
+            ],
+            "wacc": 0.13,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          }
+        ]
+      },
+      {
+        "name": "Base",
+        "branches": [
+          {
+            "name": "No INT",
+            "probability": 0.1,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -1650.0
+              },
+              {
+                "time": 2,
+                "amount": -1100.0
+              },
+              {
+                "time": 3,
+                "amount": -500.0
+              },
+              {
+                "time": 4,
+                "amount": 0.0
+              },
+              {
+                "time": 5,
+                "amount": 250.0
+              },
+              {
+                "time": 6,
+                "amount": 400.0
+              },
+              {
+                "time": 7,
+                "amount": 500.0
+              },
+              {
+                "time": 8,
+                "amount": 550.0
+              },
+              {
+                "time": 9,
+                "amount": 600.0
+              },
+              {
+                "time": 10,
+                "amount": 600.0
+              },
+              {
+                "time": 11,
+                "amount": 550.0
+              },
+              {
+                "time": 12,
+                "amount": 500.0
+              },
+              {
+                "time": 13,
+                "amount": 450.0
+              },
+              {
+                "time": 14,
+                "amount": 400.0
+              },
+              {
+                "time": 15,
+                "amount": 350.0
+              },
+              {
+                "time": 16,
+                "amount": 300.0
+              },
+              {
+                "time": 17,
+                "amount": 200.0
+              },
+              {
+                "time": 18,
+                "amount": 100.0
+              }
+            ],
+            "wacc": 0.11,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          },
+          {
+            "name": "Melanoma only",
+            "probability": 0.45,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -1650.0
+              },
+              {
+                "time": 2,
+                "amount": -1138.48
+              },
+              {
+                "time": 3,
+                "amount": -430.81999999999994
+              },
+              {
+                "time": 4,
+                "amount": 180.67000000000007
+              },
+              {
+                "time": 5,
+                "amount": 749.8500000000001
+              },
+              {
+                "time": 6,
+                "amount": 1038.27
+              },
+              {
+                "time": 7,
+                "amount": 1230.5500000000002
+              },
+              {
+                "time": 8,
+                "amount": 1319.0
+              },
+              {
+                "time": 9,
+                "amount": 1369.0
+              },
+              {
+                "time": 10,
+                "amount": 1369.0
+              },
+              {
+                "time": 11,
+                "amount": 1319.0
+              },
+              {
+                "time": 12,
+                "amount": 1230.5500000000002
+              },
+              {
+                "time": 13,
+                "amount": 1142.1000000000001
+              },
+              {
+                "time": 14,
+                "amount": 1015.2
+              },
+              {
+                "time": 15,
+                "amount": 849.8500000000001
+              },
+              {
+                "time": 16,
+                "amount": 646.0500000000001
+              },
+              {
+                "time": 17,
+                "amount": 392.25
+              },
+              {
+                "time": 18,
+                "amount": 176.9
+              }
+            ],
+            "wacc": 0.11,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          },
+          {
+            "name": "Multi-indication",
+            "probability": 0.45,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -1650.0
+              },
+              {
+                "time": 2,
+                "amount": -1238.48
+              },
+              {
+                "time": 3,
+                "amount": -730.8199999999999
+              },
+              {
+                "time": 4,
+                "amount": 92.13000000000011
+              },
+              {
+                "time": 5,
+                "amount": 1068.8650000000002
+              },
+              {
+                "time": 6,
+                "amount": 2143.6175000000003
+              },
+              {
+                "time": 7,
+                "amount": 3154.9125000000004
+              },
+              {
+                "time": 8,
+                "amount": 4031.6475000000005
+              },
+              {
+                "time": 9,
+                "amount": 4473.837500000001
+              },
+              {
+                "time": 10,
+                "amount": 4637.25
+              },
+              {
+                "time": 11,
+                "amount": 4587.25
+              },
+              {
+                "time": 12,
+                "amount": 4498.800000000001
+              },
+              {
+                "time": 13,
+                "amount": 4410.35
+              },
+              {
+                "time": 14,
+                "amount": 4120.0375
+              },
+              {
+                "time": 15,
+                "amount": 3791.2750000000005
+              },
+              {
+                "time": 16,
+                "amount": 3260.6500000000005
+              },
+              {
+                "time": 17,
+                "amount": 2516.6125
+              },
+              {
+                "time": 18,
+                "amount": 1647.6125000000002
+              }
+            ],
+            "wacc": 0.11,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          }
+        ]
+      },
+      {
+        "name": "Bull",
+        "branches": [
+          {
+            "name": "No INT",
+            "probability": 0.05,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -1350.0
+              },
+              {
+                "time": 2,
+                "amount": -750.0
+              },
+              {
+                "time": 3,
+                "amount": -50.0
+              },
+              {
+                "time": 4,
+                "amount": 450.0
+              },
+              {
+                "time": 5,
+                "amount": 700.0
+              },
+              {
+                "time": 6,
+                "amount": 900.0
+              },
+              {
+                "time": 7,
+                "amount": 1100.0
+              },
+              {
+                "time": 8,
+                "amount": 1300.0
+              },
+              {
+                "time": 9,
+                "amount": 1400.0
+              },
+              {
+                "time": 10,
+                "amount": 1400.0
+              },
+              {
+                "time": 11,
+                "amount": 1300.0
+              },
+              {
+                "time": 12,
+                "amount": 1200.0
+              },
+              {
+                "time": 13,
+                "amount": 1100.0
+              },
+              {
+                "time": 14,
+                "amount": 1000.0
+              },
+              {
+                "time": 15,
+                "amount": 900.0
+              },
+              {
+                "time": 16,
+                "amount": 750.0
+              },
+              {
+                "time": 17,
+                "amount": 500.0
+              },
+              {
+                "time": 18,
+                "amount": 250.0
+              }
+            ],
+            "wacc": 0.095,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          },
+          {
+            "name": "Melanoma only",
+            "probability": 0.2,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -1350.0
+              },
+              {
+                "time": 2,
+                "amount": -724.644
+              },
+              {
+                "time": 3,
+                "amount": 194.72900000000004
+              },
+              {
+                "time": 4,
+                "amount": 973.7885000000001
+              },
+              {
+                "time": 5,
+                "amount": 1718.5175
+              },
+              {
+                "time": 6,
+                "amount": 2200.5685000000003
+              },
+              {
+                "time": 7,
+                "amount": 2588.6025
+              },
+              {
+                "time": 8,
+                "amount": 2866.95
+              },
+              {
+                "time": 9,
+                "amount": 2966.95
+              },
+              {
+                "time": 10,
+                "amount": 2966.95
+              },
+              {
+                "time": 11,
+                "amount": 2866.95
+              },
+              {
+                "time": 12,
+                "amount": 2688.6025
+              },
+              {
+                "time": 13,
+                "amount": 2510.255
+              },
+              {
+                "time": 14,
+                "amount": 2253.5600000000004
+              },
+              {
+                "time": 15,
+                "amount": 1918.5175
+              },
+              {
+                "time": 16,
+                "amount": 1455.1275
+              },
+              {
+                "time": 17,
+                "amount": 891.7375
+              },
+              {
+                "time": 18,
+                "amount": 406.69500000000005
+              }
+            ],
+            "wacc": 0.095,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          },
+          {
+            "name": "Multi-indication",
+            "probability": 0.75,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": -1350.0
+              },
+              {
+                "time": 2,
+                "amount": -824.644
+              },
+              {
+                "time": 3,
+                "amount": -105.27099999999996
+              },
+              {
+                "time": 4,
+                "amount": 1250.5685
+              },
+              {
+                "time": 5,
+                "amount": 3042.1625000000004
+              },
+              {
+                "time": 6,
+                "amount": 5269.511
+              },
+              {
+                "time": 7,
+                "amount": 7481.1900000000005
+              },
+              {
+                "time": 8,
+                "amount": 9369.7925
+              },
+              {
+                "time": 9,
+                "amount": 10409.962500000001
+              },
+              {
+                "time": 10,
+                "amount": 10801.7
+              },
+              {
+                "time": 11,
+                "amount": 10701.7
+              },
+              {
+                "time": 12,
+                "amount": 10523.3525
+              },
+              {
+                "time": 13,
+                "amount": 10345.005000000001
+              },
+              {
+                "time": 14,
+                "amount": 9696.5725
+              },
+              {
+                "time": 15,
+                "amount": 8969.7925
+              },
+              {
+                "time": 16,
+                "amount": 7722.927500000001
+              },
+              {
+                "time": 17,
+                "amount": 5984.325000000001
+              },
+              {
+                "time": 18,
+                "amount": 3932.3325000000004
+              }
+            ],
+            "wacc": 0.095,
+            "equity_bridge": {
+              "cash": 7976,
+              "debt": 3600,
+              "other_claims": 400
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "change_explanation": "Dec 18 44.86 used separate indication probabilities. Here use joint mutually exclusive branches after priority review. No second uplift for bladder data.",
+  "saved_output": {
+    "model": "Explicit cashflow / decision-tree",
+    "model_version": "2.0.0",
+    "company": "Moderna, Inc.",
+    "valuation_date": "2026-12-29",
+    "currency": "USD",
+    "units": "millions",
+    "cashflow_basis": "fcff",
+    "shares": 404.620975,
+    "sources": [],
+    "scenario_results": [
+      {
+        "name": "Bear",
+        "branches": [
+          {
+            "name": "No INT",
+            "probability": 0.3,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -2000.0,
+                "discount_factor": 1.13,
+                "present_value": -1769.9115044248
+              },
+              {
+                "time": 2.0,
+                "cashflow": -1450.0,
+                "discount_factor": 1.2769,
+                "present_value": -1135.562690892
+              },
+              {
+                "time": 3.0,
+                "cashflow": -950.0,
+                "discount_factor": 1.442897,
+                "present_value": -658.3976541638
+              },
+              {
+                "time": 4.0,
+                "cashflow": -550.0,
+                "discount_factor": 1.63047361,
+                "present_value": -337.3253002237
+              },
+              {
+                "time": 5.0,
+                "cashflow": -300.0,
+                "discount_factor": 1.8424351793,
+                "present_value": -162.8279807998
+              },
+              {
+                "time": 6.0,
+                "cashflow": -100.0,
+                "discount_factor": 2.0819517526,
+                "present_value": -48.0318527433
+              },
+              {
+                "time": 7.0,
+                "cashflow": 0.0,
+                "discount_factor": 2.3526054804,
+                "present_value": 0.0
+              },
+              {
+                "time": 8.0,
+                "cashflow": 0.0,
+                "discount_factor": 2.6584441929,
+                "present_value": 0.0
+              },
+              {
+                "time": 9.0,
+                "cashflow": 0.0,
+                "discount_factor": 3.004041938,
+                "present_value": 0.0
+              },
+              {
+                "time": 10.0,
+                "cashflow": 0.0,
+                "discount_factor": 3.3945673899,
+                "present_value": 0.0
+              },
+              {
+                "time": 11.0,
+                "cashflow": 0.0,
+                "discount_factor": 3.8358611506,
+                "present_value": 0.0
+              },
+              {
+                "time": 12.0,
+                "cashflow": 0.0,
+                "discount_factor": 4.3345231002,
+                "present_value": 0.0
+              },
+              {
+                "time": 13.0,
+                "cashflow": 0.0,
+                "discount_factor": 4.8980111032,
+                "present_value": 0.0
+              },
+              {
+                "time": 14.0,
+                "cashflow": 0.0,
+                "discount_factor": 5.5347525466,
+                "present_value": 0.0
+              },
+              {
+                "time": 15.0,
+                "cashflow": 0.0,
+                "discount_factor": 6.2542703777,
+                "present_value": 0.0
+              },
+              {
+                "time": 16.0,
+                "cashflow": 0.0,
+                "discount_factor": 7.0673255268,
+                "present_value": 0.0
+              },
+              {
+                "time": 17.0,
+                "cashflow": 0.0,
+                "discount_factor": 7.9860778453,
+                "present_value": 0.0
+              },
+              {
+                "time": 18.0,
+                "cashflow": 0.0,
+                "discount_factor": 9.0242679652,
+                "present_value": 0.0
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": -0.0,
+            "cashflow_value": -4112.0569832474,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": -136.0569832474,
+            "common_equity_value": 0,
+            "value_per_share": 0.0
+          },
+          {
+            "name": "Melanoma only",
+            "probability": 0.55,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -2000.0,
+                "discount_factor": 1.13,
+                "present_value": -1769.9115044248
+              },
+              {
+                "time": 2.0,
+                "cashflow": -1521.82,
+                "discount_factor": 1.2769,
+                "present_value": -1191.8082856919
+              },
+              {
+                "time": 3.0,
+                "cashflow": -972.505,
+                "discount_factor": 1.442897,
+                "present_value": -673.9947480659
+              },
+              {
+                "time": 4.0,
+                "cashflow": -548.5325,
+                "discount_factor": 1.63047361,
+                "present_value": -336.4252549908
+              },
+              {
+                "time": 5.0,
+                "cashflow": -71.0375,
+                "discount_factor": 1.8424351793,
+                "present_value": -38.5563089536
+              },
+              {
+                "time": 6.0,
+                "cashflow": 192.3675,
+                "discount_factor": 2.0819517526,
+                "present_value": 92.397674326
+              },
+              {
+                "time": 7.0,
+                "cashflow": 334.6375,
+                "discount_factor": 2.3526054804,
+                "present_value": 142.2412311716
+              },
+              {
+                "time": 8.0,
+                "cashflow": 352.25,
+                "discount_factor": 2.6584441929,
+                "present_value": 132.5023112917
+              },
+              {
+                "time": 9.0,
+                "cashflow": 352.25,
+                "discount_factor": 3.004041938,
+                "present_value": 117.258682559
+              },
+              {
+                "time": 10.0,
+                "cashflow": 352.25,
+                "discount_factor": 3.3945673899,
+                "present_value": 103.7687456274
+              },
+              {
+                "time": 11.0,
+                "cashflow": 352.25,
+                "discount_factor": 3.8358611506,
+                "present_value": 91.8307483429
+              },
+              {
+                "time": 12.0,
+                "cashflow": 334.6375,
+                "discount_factor": 4.3345231002,
+                "present_value": 77.2028415272
+              },
+              {
+                "time": 13.0,
+                "cashflow": 317.025,
+                "discount_factor": 4.8980111032,
+                "present_value": 64.7252513968
+              },
+              {
+                "time": 14.0,
+                "cashflow": 281.8,
+                "discount_factor": 5.5347525466,
+                "present_value": 50.9146520329
+              },
+              {
+                "time": 15.0,
+                "cashflow": 228.9625,
+                "discount_factor": 6.2542703777,
+                "present_value": 36.6089865281
+              },
+              {
+                "time": 16.0,
+                "cashflow": 158.5125,
+                "discount_factor": 7.0673255268,
+                "present_value": 22.428922992
+              },
+              {
+                "time": 17.0,
+                "cashflow": 88.0625,
+                "discount_factor": 7.9860778453,
+                "present_value": 11.0270024543
+              },
+              {
+                "time": 18.0,
+                "cashflow": 35.225,
+                "discount_factor": 9.0242679652,
+                "present_value": 3.9033637006
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": -0.0,
+            "cashflow_value": -3063.8856881765,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 912.1143118235,
+            "common_equity_value": 912.1143118235,
+            "value_per_share": 2.2542437693
+          },
+          {
+            "name": "Multi-indication",
+            "probability": 0.15,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -2000.0,
+                "discount_factor": 1.13,
+                "present_value": -1769.9115044248
+              },
+              {
+                "time": 2.0,
+                "cashflow": -1621.82,
+                "discount_factor": 1.2769,
+                "present_value": -1270.1229540293
+              },
+              {
+                "time": 3.0,
+                "cashflow": -1272.505,
+                "discount_factor": 1.442897,
+                "present_value": -881.9097967492
+              },
+              {
+                "time": 4.0,
+                "cashflow": -819.6285,
+                "discount_factor": 1.63047361,
+                "present_value": -502.6935087898
+              },
+              {
+                "time": 5.0,
+                "cashflow": -254.0515,
+                "discount_factor": 1.8424351793,
+                "present_value": -137.8889758806
+              },
+              {
+                "time": 6.0,
+                "cashflow": 316.4765,
+                "discount_factor": 2.0819517526,
+                "present_value": 152.0095264472
+              },
+              {
+                "time": 7.0,
+                "cashflow": 775.7325,
+                "discount_factor": 2.3526054804,
+                "present_value": 329.7333558248
+              },
+              {
+                "time": 8.0,
+                "cashflow": 1170.879,
+                "discount_factor": 2.6584441929,
+                "present_value": 440.4376827335
+              },
+              {
+                "time": 9.0,
+                "cashflow": 1289.235,
+                "discount_factor": 3.004041938,
+                "present_value": 429.1667781659
+              },
+              {
+                "time": 10.0,
+                "cashflow": 1338.55,
+                "discount_factor": 3.3945673899,
+                "present_value": 394.3212333842
+              },
+              {
+                "time": 11.0,
+                "cashflow": 1338.55,
+                "discount_factor": 3.8358611506,
+                "present_value": 348.9568437029
+              },
+              {
+                "time": 12.0,
+                "cashflow": 1320.9375,
+                "discount_factor": 4.3345231002,
+                "present_value": 304.7480586599
+              },
+              {
+                "time": 13.0,
+                "cashflow": 1303.325,
+                "discount_factor": 4.8980111032,
+                "present_value": 266.0927001868
+              },
+              {
+                "time": 14.0,
+                "cashflow": 1218.785,
+                "discount_factor": 5.5347525466,
+                "present_value": 220.2058700422
+              },
+              {
+                "time": 15.0,
+                "cashflow": 1116.6325,
+                "discount_factor": 6.2542703777,
+                "present_value": 178.5392112215
+              },
+              {
+                "time": 16.0,
+                "cashflow": 947.5525,
+                "discount_factor": 7.0673255268,
+                "present_value": 134.0751174411
+              },
+              {
+                "time": 17.0,
+                "cashflow": 729.1575,
+                "discount_factor": 7.9860778453,
+                "present_value": 91.3035803214
+              },
+              {
+                "time": 18.0,
+                "cashflow": 479.06,
+                "discount_factor": 9.0242679652,
+                "present_value": 53.0857463286
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": -0.0,
+            "cashflow_value": -1219.8510354135,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 2756.1489645865,
+            "common_equity_value": 2756.1489645865,
+            "value_per_share": 6.8116808937
+          }
+        ],
+        "expected_raw_equity_value": 874.2681212167,
+        "common_equity_value": 915.0852161909,
+        "value_per_share": 2.2615862072,
+        "diagnostics": [
+          "Branch probabilities are joint mutually exclusive outcomes, not independent per-drug probabilities. Cashflows must already include taxes, development costs and reinvestment.",
+          "The payoff floor is not a funding model or a guarantee of survival. Verify dated liquidity, debt maturity and new-investor claims before using the result."
+        ]
+      },
+      {
+        "name": "Base",
+        "branches": [
+          {
+            "name": "No INT",
+            "probability": 0.1,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -1650.0,
+                "discount_factor": 1.11,
+                "present_value": -1486.4864864865
+              },
+              {
+                "time": 2.0,
+                "cashflow": -1100.0,
+                "discount_factor": 1.2321,
+                "present_value": -892.7846765685
+              },
+              {
+                "time": 3.0,
+                "cashflow": -500.0,
+                "discount_factor": 1.367631,
+                "present_value": -365.5956906505
+              },
+              {
+                "time": 4.0,
+                "cashflow": 0.0,
+                "discount_factor": 1.51807041,
+                "present_value": 0.0
+              },
+              {
+                "time": 5.0,
+                "cashflow": 250.0,
+                "discount_factor": 1.6850581551,
+                "present_value": 148.3628320146
+              },
+              {
+                "time": 6.0,
+                "cashflow": 400.0,
+                "discount_factor": 1.8704145522,
+                "present_value": 213.8563344355
+              },
+              {
+                "time": 7.0,
+                "cashflow": 500.0,
+                "discount_factor": 2.0761601529,
+                "present_value": 240.8292054454
+              },
+              {
+                "time": 8.0,
+                "cashflow": 550.0,
+                "discount_factor": 2.3045377697,
+                "present_value": 238.6595729639
+              },
+              {
+                "time": 9.0,
+                "cashflow": 600.0,
+                "discount_factor": 2.5580369244,
+                "present_value": 234.5548628638
+              },
+              {
+                "time": 10.0,
+                "cashflow": 600.0,
+                "discount_factor": 2.8394209861,
+                "present_value": 211.3106872647
+              },
+              {
+                "time": 11.0,
+                "cashflow": 550.0,
+                "discount_factor": 3.1517572945,
+                "present_value": 174.5058228162
+              },
+              {
+                "time": 12.0,
+                "cashflow": 500.0,
+                "discount_factor": 3.4984505969,
+                "present_value": 142.9204118069
+              },
+              {
+                "time": 13.0,
+                "cashflow": 450.0,
+                "discount_factor": 3.8832801626,
+                "present_value": 115.8814149785
+              },
+              {
+                "time": 14.0,
+                "cashflow": 400.0,
+                "discount_factor": 4.3104409805,
+                "present_value": 92.7979299127
+              },
+              {
+                "time": 15.0,
+                "cashflow": 350.0,
+                "discount_factor": 4.7845894883,
+                "present_value": 73.1515213276
+              },
+              {
+                "time": 16.0,
+                "cashflow": 300.0,
+                "discount_factor": 5.3108943321,
+                "present_value": 56.4876612568
+              },
+              {
+                "time": 17.0,
+                "cashflow": 200.0,
+                "discount_factor": 5.8950927086,
+                "present_value": 33.9265232774
+              },
+              {
+                "time": 18.0,
+                "cashflow": 100.0,
+                "discount_factor": 6.5435529065,
+                "present_value": 15.2822176925
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": -0.0,
+            "cashflow_value": -752.3398556488,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 3223.6601443512,
+            "common_equity_value": 3223.6601443512,
+            "value_per_share": 7.9671108112
+          },
+          {
+            "name": "Melanoma only",
+            "probability": 0.45,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -1650.0,
+                "discount_factor": 1.11,
+                "present_value": -1486.4864864865
+              },
+              {
+                "time": 2.0,
+                "cashflow": -1138.48,
+                "discount_factor": 1.2321,
+                "present_value": -924.0159077997
+              },
+              {
+                "time": 3.0,
+                "cashflow": -430.82,
+                "discount_factor": 1.367631,
+                "present_value": -315.0118708921
+              },
+              {
+                "time": 4.0,
+                "cashflow": 180.67,
+                "discount_factor": 1.51807041,
+                "present_value": 119.0129250988
+              },
+              {
+                "time": 5.0,
+                "cashflow": 749.85,
+                "discount_factor": 1.6850581551,
+                "present_value": 444.9994783447
+              },
+              {
+                "time": 6.0,
+                "cashflow": 1038.27,
+                "discount_factor": 1.8704145522,
+                "present_value": 555.1015408859
+              },
+              {
+                "time": 7.0,
+                "cashflow": 1230.55,
+                "discount_factor": 2.0761601529,
+                "present_value": 592.7047575217
+              },
+              {
+                "time": 8.0,
+                "cashflow": 1319.0,
+                "discount_factor": 2.3045377697,
+                "present_value": 572.3490486171
+              },
+              {
+                "time": 9.0,
+                "cashflow": 1369.0,
+                "discount_factor": 2.5580369244,
+                "present_value": 535.1760121009
+              },
+              {
+                "time": 10.0,
+                "cashflow": 1369.0,
+                "discount_factor": 2.8394209861,
+                "present_value": 482.1405514422
+              },
+              {
+                "time": 11.0,
+                "cashflow": 1319.0,
+                "discount_factor": 3.1517572945,
+                "present_value": 418.4966914446
+              },
+              {
+                "time": 12.0,
+                "cashflow": 1230.55,
+                "discount_factor": 3.4984505969,
+                "present_value": 351.7414254979
+              },
+              {
+                "time": 13.0,
+                "cashflow": 1142.1,
+                "discount_factor": 3.8832801626,
+                "present_value": 294.1070312155
+              },
+              {
+                "time": 14.0,
+                "cashflow": 1015.2,
+                "discount_factor": 4.3104409805,
+                "present_value": 235.5211461185
+              },
+              {
+                "time": 15.0,
+                "cashflow": 849.85,
+                "discount_factor": 4.7845894883,
+                "present_value": 177.6223440008
+              },
+              {
+                "time": 16.0,
+                "cashflow": 646.05,
+                "discount_factor": 5.3108943321,
+                "present_value": 121.6461785166
+              },
+              {
+                "time": 17.0,
+                "cashflow": 392.25,
+                "discount_factor": 5.8950927086,
+                "present_value": 66.5383937778
+              },
+              {
+                "time": 18.0,
+                "cashflow": 176.9,
+                "discount_factor": 6.5435529065,
+                "present_value": 27.0342430981
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": 0.0,
+            "cashflow_value": 2268.6775025028,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 6244.6775025028,
+            "common_equity_value": 6244.6775025028,
+            "value_per_share": 15.4334003631
+          },
+          {
+            "name": "Multi-indication",
+            "probability": 0.45,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -1650.0,
+                "discount_factor": 1.11,
+                "present_value": -1486.4864864865
+              },
+              {
+                "time": 2.0,
+                "cashflow": -1238.48,
+                "discount_factor": 1.2321,
+                "present_value": -1005.1781511241
+              },
+              {
+                "time": 3.0,
+                "cashflow": -730.82,
+                "discount_factor": 1.367631,
+                "present_value": -534.3692852824
+              },
+              {
+                "time": 4.0,
+                "cashflow": 92.13,
+                "discount_factor": 1.51807041,
+                "present_value": 60.688884648
+              },
+              {
+                "time": 5.0,
+                "cashflow": 1068.865,
+                "discount_factor": 1.6850581551,
+                "present_value": 634.3193537653
+              },
+              {
+                "time": 6.0,
+                "cashflow": 2143.6175,
+                "discount_factor": 1.8704145522,
+                "present_value": 1146.0654524546
+              },
+              {
+                "time": 7.0,
+                "cashflow": 3154.9125,
+                "discount_factor": 2.0761601529,
+                "present_value": 1519.5901412495
+              },
+              {
+                "time": 8.0,
+                "cashflow": 4031.6475,
+                "discount_factor": 2.3045377697,
+                "present_value": 1749.4386739837
+              },
+              {
+                "time": 9.0,
+                "cashflow": 4473.8375,
+                "discount_factor": 2.5580369244,
+                "present_value": 1748.9339021457
+              },
+              {
+                "time": 10.0,
+                "cashflow": 4637.25,
+                "discount_factor": 2.8394209861,
+                "present_value": 1633.1674741969
+              },
+              {
+                "time": 11.0,
+                "cashflow": 4587.25,
+                "discount_factor": 3.1517572945,
+                "present_value": 1455.4578831155
+              },
+              {
+                "time": 12.0,
+                "cashflow": 4498.8,
+                "discount_factor": 3.4984505969,
+                "present_value": 1285.9406972734
+              },
+              {
+                "time": 13.0,
+                "cashflow": 4410.35,
+                "discount_factor": 3.8832801626,
+                "present_value": 1135.7279967791
+              },
+              {
+                "time": 14.0,
+                "cashflow": 4120.0375,
+                "discount_factor": 4.3104409805,
+                "present_value": 955.8273779072
+              },
+              {
+                "time": 15.0,
+                "cashflow": 3791.275,
+                "discount_factor": 4.7845894883,
+                "present_value": 792.3929543467
+              },
+              {
+                "time": 16.0,
+                "cashflow": 3260.65,
+                "discount_factor": 5.3108943321,
+                "present_value": 613.9549755904
+              },
+              {
+                "time": 17.0,
+                "cashflow": 2516.6125,
+                "discount_factor": 5.8950927086,
+                "present_value": 426.899562807
+              },
+              {
+                "time": 18.0,
+                "cashflow": 1647.6125,
+                "discount_factor": 6.5435529065,
+                "present_value": 251.7917289791
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": 0.0,
+            "cashflow_value": 12384.163136349,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 16360.163136349,
+            "common_equity_value": 16360.163136349,
+            "value_per_share": 40.4333046164
+          }
+        ],
+        "expected_raw_equity_value": 10494.5443019184,
+        "common_equity_value": 10494.5443019184,
+        "value_per_share": 25.9367283219,
+        "diagnostics": [
+          "Branch probabilities are joint mutually exclusive outcomes, not independent per-drug probabilities. Cashflows must already include taxes, development costs and reinvestment.",
+          "The payoff floor is not a funding model or a guarantee of survival. Verify dated liquidity, debt maturity and new-investor claims before using the result."
+        ]
+      },
+      {
+        "name": "Bull",
+        "branches": [
+          {
+            "name": "No INT",
+            "probability": 0.05,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -1350.0,
+                "discount_factor": 1.095,
+                "present_value": -1232.8767123288
+              },
+              {
+                "time": 2.0,
+                "cashflow": -750.0,
+                "discount_factor": 1.199025,
+                "present_value": -625.5082254332
+              },
+              {
+                "time": 3.0,
+                "cashflow": -50.0,
+                "discount_factor": 1.312932375,
+                "present_value": -38.0826925682
+              },
+              {
+                "time": 4.0,
+                "cashflow": 450.0,
+                "discount_factor": 1.4376609506,
+                "present_value": 313.0084320676
+              },
+              {
+                "time": 5.0,
+                "cashflow": 700.0,
+                "discount_factor": 1.5742387409,
+                "present_value": 444.6593656973
+              },
+              {
+                "time": 6.0,
+                "cashflow": 900.0,
+                "discount_factor": 1.7237914213,
+                "present_value": 522.1049303687
+              },
+              {
+                "time": 7.0,
+                "cashflow": 1100.0,
+                "discount_factor": 1.8875516063,
+                "present_value": 582.7655234962
+              },
+              {
+                "time": 8.0,
+                "cashflow": 1300.0,
+                "discount_factor": 2.066869009,
+                "present_value": 628.9706770818
+              },
+              {
+                "time": 9.0,
+                "cashflow": 1400.0,
+                "discount_factor": 2.2632215648,
+                "present_value": 618.5872482716
+              },
+              {
+                "time": 10.0,
+                "cashflow": 1400.0,
+                "discount_factor": 2.4782276135,
+                "present_value": 564.9198614352
+              },
+              {
+                "time": 11.0,
+                "cashflow": 1300.0,
+                "discount_factor": 2.7136592367,
+                "present_value": 479.0579385948
+              },
+              {
+                "time": 12.0,
+                "cashflow": 1200.0,
+                "discount_factor": 2.9714568642,
+                "present_value": 403.8423086152
+              },
+              {
+                "time": 13.0,
+                "cashflow": 1100.0,
+                "discount_factor": 3.2537452663,
+                "present_value": 338.0719478514
+              },
+              {
+                "time": 14.0,
+                "cashflow": 1000.0,
+                "discount_factor": 3.5628510666,
+                "present_value": 280.6740953519
+              },
+              {
+                "time": 15.0,
+                "cashflow": 900.0,
+                "discount_factor": 3.901321918,
+                "present_value": 230.6910372755
+              },
+              {
+                "time": 16.0,
+                "cashflow": 750.0,
+                "discount_factor": 4.2719475002,
+                "present_value": 175.5639553086
+              },
+              {
+                "time": 17.0,
+                "cashflow": 500.0,
+                "discount_factor": 4.6777825127,
+                "present_value": 106.8882528515
+              },
+              {
+                "time": 18.0,
+                "cashflow": 250.0,
+                "discount_factor": 5.1221718514,
+                "present_value": 48.8074213934
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": 0.0,
+            "cashflow_value": 3842.1453653306,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 7818.1453653306,
+            "common_equity_value": 7818.1453653306,
+            "value_per_share": 19.3221455347
+          },
+          {
+            "name": "Melanoma only",
+            "probability": 0.2,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -1350.0,
+                "discount_factor": 1.095,
+                "present_value": -1232.8767123288
+              },
+              {
+                "time": 2.0,
+                "cashflow": -724.644,
+                "discount_factor": 1.199025,
+                "present_value": -604.3610433477
+              },
+              {
+                "time": 3.0,
+                "cashflow": 194.729,
+                "discount_factor": 1.312932375,
+                "present_value": 148.3160928224
+              },
+              {
+                "time": 4.0,
+                "cashflow": 973.7885,
+                "discount_factor": 1.4376609506,
+                "present_value": 677.34224789
+              },
+              {
+                "time": 5.0,
+                "cashflow": 1718.5175,
+                "discount_factor": 1.5742387409,
+                "present_value": 1091.649859271
+              },
+              {
+                "time": 6.0,
+                "cashflow": 2200.5685,
+                "discount_factor": 1.7237914213,
+                "present_value": 1276.5862927377
+              },
+              {
+                "time": 7.0,
+                "cashflow": 2588.6025,
+                "discount_factor": 1.8875516063,
+                "present_value": 1371.4075373056
+              },
+              {
+                "time": 8.0,
+                "cashflow": 2866.95,
+                "discount_factor": 2.066869009,
+                "present_value": 1387.0980635844
+              },
+              {
+                "time": 9.0,
+                "cashflow": 2966.95,
+                "discount_factor": 2.2632215648,
+                "present_value": 1310.9410258995
+              },
+              {
+                "time": 10.0,
+                "cashflow": 2966.95,
+                "discount_factor": 2.4782276135,
+                "present_value": 1197.2064163466
+              },
+              {
+                "time": 11.0,
+                "cashflow": 2866.95,
+                "discount_factor": 2.7136592367,
+                "present_value": 1056.4885823495
+              },
+              {
+                "time": 12.0,
+                "cashflow": 2688.6025,
+                "discount_factor": 2.9714568642,
+                "present_value": 904.8095337905
+              },
+              {
+                "time": 13.0,
+                "cashflow": 2510.255,
+                "discount_factor": 3.2537452663,
+                "present_value": 771.4970885942
+              },
+              {
+                "time": 14.0,
+                "cashflow": 2253.56,
+                "discount_factor": 3.5628510666,
+                "present_value": 632.5159143213
+              },
+              {
+                "time": 15.0,
+                "cashflow": 1918.5175,
+                "discount_factor": 3.901321918,
+                "present_value": 491.7608801181
+              },
+              {
+                "time": 16.0,
+                "cashflow": 1455.1275,
+                "discount_factor": 4.2719475002,
+                "present_value": 340.6239191712
+              },
+              {
+                "time": 17.0,
+                "cashflow": 891.7375,
+                "discount_factor": 4.6777825127,
+                "present_value": 190.6325267544
+              },
+              {
+                "time": 18.0,
+                "cashflow": 406.695,
+                "discount_factor": 5.1221718514,
+                "present_value": 79.3989369743
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": 0.0,
+            "cashflow_value": 11091.0371622542,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 15067.0371622542,
+            "common_equity_value": 15067.0371622542,
+            "value_per_share": 37.2374100533
+          },
+          {
+            "name": "Multi-indication",
+            "probability": 0.75,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": -1350.0,
+                "discount_factor": 1.095,
+                "present_value": -1232.8767123288
+              },
+              {
+                "time": 2.0,
+                "cashflow": -824.644,
+                "discount_factor": 1.199025,
+                "present_value": -687.7621400721
+              },
+              {
+                "time": 3.0,
+                "cashflow": -105.271,
+                "discount_factor": 1.312932375,
+                "present_value": -80.180062587
+              },
+              {
+                "time": 4.0,
+                "cashflow": 1250.5685,
+                "discount_factor": 1.4376609506,
+                "present_value": 869.8633008404
+              },
+              {
+                "time": 5.0,
+                "cashflow": 3042.1625,
+                "discount_factor": 1.5742387409,
+                "present_value": 1932.465782283
+              },
+              {
+                "time": 6.0,
+                "cashflow": 5269.511,
+                "discount_factor": 1.7237914213,
+                "present_value": 3056.9307485909
+              },
+              {
+                "time": 7.0,
+                "cashflow": 7481.19,
+                "discount_factor": 1.8875516063,
+                "present_value": 3963.4360061133
+              },
+              {
+                "time": 8.0,
+                "cashflow": 9369.7925,
+                "discount_factor": 2.066869009,
+                "present_value": 4533.3267175703
+              },
+              {
+                "time": 9.0,
+                "cashflow": 10409.9625,
+                "discount_factor": 2.2632215648,
+                "present_value": 4599.6214696323
+              },
+              {
+                "time": 10.0,
+                "cashflow": 10801.7,
+                "discount_factor": 2.4782276135,
+                "present_value": 4358.6391909035
+              },
+              {
+                "time": 11.0,
+                "cashflow": 10701.7,
+                "discount_factor": 2.7136592367,
+                "present_value": 3943.6418011228
+              },
+              {
+                "time": 12.0,
+                "cashflow": 10523.3525,
+                "discount_factor": 2.9714568642,
+                "present_value": 3541.4791399762
+              },
+              {
+                "time": 13.0,
+                "cashflow": 10345.005,
+                "discount_factor": 3.2537452663,
+                "present_value": 3179.4145371657
+              },
+              {
+                "time": 14.0,
+                "cashflow": 9696.5725,
+                "discount_factor": 3.5628510666,
+                "present_value": 2721.5767144517
+              },
+              {
+                "time": 15.0,
+                "cashflow": 8969.7925,
+                "discount_factor": 3.901321918,
+                "present_value": 2299.1674844127
+              },
+              {
+                "time": 16.0,
+                "cashflow": 7722.9275,
+                "discount_factor": 4.2719475002,
+                "present_value": 1807.8235979491
+              },
+              {
+                "time": 17.0,
+                "cashflow": 5984.325,
+                "discount_factor": 4.6777825127,
+                "present_value": 1279.3080874914
+              },
+              {
+                "time": 18.0,
+                "cashflow": 3932.3325,
+                "discount_factor": 5.1221718514,
+                "present_value": 767.7080375457
+              }
+            ],
+            "terminal_present_value": 0.0,
+            "terminal_share": 0.0,
+            "cashflow_value": 40853.5837010613,
+            "equity_bridge": {
+              "cash": 7976.0,
+              "cross_holdings": 0.0,
+              "debt": 3600.0,
+              "minority_interest": 0.0,
+              "other_claims": 400.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 44829.5837010613,
+            "common_equity_value": 44829.5837010613,
+            "value_per_share": 110.7940182811
+          }
+        ],
+        "expected_raw_equity_value": 37026.5024765133,
+        "common_equity_value": 37026.5024765133,
+        "value_per_share": 91.5091029982,
+        "diagnostics": [
+          "Branch probabilities are joint mutually exclusive outcomes, not independent per-drug probabilities. Cashflows must already include taxes, development costs and reinvestment.",
+          "The payoff floor is not a funding model or a guarantee of survival. Verify dated liquidity, debt maturity and new-investor claims before using the result."
+        ]
+      }
+    ]
+  },
+  "reverse_case": {
+    "driver": "multi-indication ex-melanoma peak USD m",
+    "value": 303600.7498593667,
+    "recovered": 234.8199999233
+  },
+  "branch_data": [
+    [
+      {
+        "branch": "No INT",
+        "minimum_liquidity": -1554.0,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -1550,
+            450,
+            0,
+            -2000.0,
+            5516.0
+          ],
+          [
+            2028,
+            -1150,
+            300,
+            0,
+            -1450.0,
+            4006.0
+          ],
+          [
+            2029,
+            -800,
+            150,
+            0,
+            -950.0,
+            2396.0
+          ],
+          [
+            2030,
+            -550,
+            0,
+            0,
+            -550.0,
+            1846.0
+          ],
+          [
+            2031,
+            -300,
+            0,
+            0,
+            -300.0,
+            1546.0
+          ],
+          [
+            2032,
+            -100,
+            0,
+            0,
+            -100.0,
+            -1554.0
+          ],
+          [
+            2033,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2034,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2035,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2036,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2037,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2038,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2039,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2040,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2041,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2042,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2043,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ],
+          [
+            2044,
+            0,
+            0,
+            0,
+            0.0,
+            -1554.0
+          ]
+        ]
+      },
+      {
+        "branch": "Melanoma only",
+        "minimum_liquidity": -1125.5275,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -1550,
+            450,
+            0,
+            -2000.0,
+            5516.0
+          ],
+          [
+            2028,
+            -1150,
+            400,
+            200.0,
+            -1521.82,
+            3934.1800000000003
+          ],
+          [
+            2029,
+            -800,
+            250,
+            550.0,
+            -972.505,
+            2301.675
+          ],
+          [
+            2030,
+            -550,
+            150,
+            1075.0,
+            -548.5325,
+            1753.1425000000002
+          ],
+          [
+            2031,
+            -300,
+            0,
+            1625.0,
+            -71.0375,
+            1682.1050000000002
+          ],
+          [
+            2032,
+            -100,
+            0,
+            2075.0,
+            192.3675,
+            -1125.5275
+          ],
+          [
+            2033,
+            0,
+            0,
+            2375.0,
+            334.6375,
+            -790.8899999999999
+          ],
+          [
+            2034,
+            0,
+            0,
+            2500,
+            352.25,
+            -438.6399999999999
+          ],
+          [
+            2035,
+            0,
+            0,
+            2500,
+            352.25,
+            -86.38999999999987
+          ],
+          [
+            2036,
+            0,
+            0,
+            2500,
+            352.25,
+            265.8600000000001
+          ],
+          [
+            2037,
+            0,
+            0,
+            2500,
+            352.25,
+            618.1100000000001
+          ],
+          [
+            2038,
+            0,
+            0,
+            2375.0,
+            334.6375,
+            952.7475000000002
+          ],
+          [
+            2039,
+            0,
+            0,
+            2250.0,
+            317.025,
+            1269.7725
+          ],
+          [
+            2040,
+            0,
+            0,
+            2000.0,
+            281.8,
+            1551.5725
+          ],
+          [
+            2041,
+            0,
+            0,
+            1625.0,
+            228.9625,
+            1780.535
+          ],
+          [
+            2042,
+            0,
+            0,
+            1125.0,
+            158.5125,
+            1939.0475000000001
+          ],
+          [
+            2043,
+            0,
+            0,
+            625.0,
+            88.0625,
+            2027.1100000000001
+          ],
+          [
+            2044,
+            0,
+            0,
+            250.0,
+            35.225,
+            2062.335
+          ]
+        ]
+      },
+      {
+        "branch": "Multi-indication",
+        "minimum_liquidity": -1855.5285000000001,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -1550,
+            450,
+            0,
+            -2000.0,
+            5516.0
+          ],
+          [
+            2028,
+            -1150,
+            500,
+            200.0,
+            -1621.82,
+            3834.1800000000003
+          ],
+          [
+            2029,
+            -800,
+            550,
+            550.0,
+            -1272.505,
+            1901.6750000000002
+          ],
+          [
+            2030,
+            -550,
+            500,
+            1635.0,
+            -819.6285,
+            1082.0465000000002
+          ],
+          [
+            2031,
+            -300,
+            400,
+            3165.0,
+            -254.05150000000003,
+            827.9950000000001
+          ],
+          [
+            2032,
+            -100,
+            300,
+            5085.0,
+            316.4765,
+            -1855.5285000000001
+          ],
+          [
+            2033,
+            0,
+            200,
+            6925.0,
+            775.7325,
+            -1079.7960000000003
+          ],
+          [
+            2034,
+            0,
+            0,
+            8310.0,
+            1170.879,
+            91.08299999999963
+          ],
+          [
+            2035,
+            0,
+            0,
+            9150.0,
+            1289.235,
+            1380.3179999999995
+          ],
+          [
+            2036,
+            0,
+            0,
+            9500,
+            1338.55,
+            2718.8679999999995
+          ],
+          [
+            2037,
+            0,
+            0,
+            9500,
+            1338.55,
+            4057.4179999999997
+          ],
+          [
+            2038,
+            0,
+            0,
+            9375.0,
+            1320.9375,
+            5378.3555
+          ],
+          [
+            2039,
+            0,
+            0,
+            9250.0,
+            1303.325,
+            6681.6804999999995
+          ],
+          [
+            2040,
+            0,
+            0,
+            8650.0,
+            1218.785,
+            7900.465499999999
+          ],
+          [
+            2041,
+            0,
+            0,
+            7925.0,
+            1116.6325,
+            9017.098
+          ],
+          [
+            2042,
+            0,
+            0,
+            6725.0,
+            947.5525,
+            9964.6505
+          ],
+          [
+            2043,
+            0,
+            0,
+            5175.0,
+            729.1575,
+            10693.807999999999
+          ],
+          [
+            2044,
+            0,
+            0,
+            3400.0,
+            479.06,
+            11172.867999999999
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "branch": "No INT",
+        "minimum_liquidity": 1196.0,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -1200,
+            450,
+            0,
+            -1650.0,
+            5866.0
+          ],
+          [
+            2028,
+            -800,
+            300,
+            0,
+            -1100.0,
+            4706.0
+          ],
+          [
+            2029,
+            -350,
+            150,
+            0,
+            -500.0,
+            3546.0
+          ],
+          [
+            2030,
+            0,
+            0,
+            0,
+            0.0,
+            3546.0
+          ],
+          [
+            2031,
+            250,
+            0,
+            0,
+            250.0,
+            3796.0
+          ],
+          [
+            2032,
+            400,
+            0,
+            0,
+            400.0,
+            1196.0
+          ],
+          [
+            2033,
+            500,
+            0,
+            0,
+            500.0,
+            1696.0
+          ],
+          [
+            2034,
+            550,
+            0,
+            0,
+            550.0,
+            2246.0
+          ],
+          [
+            2035,
+            600,
+            0,
+            0,
+            600.0,
+            2846.0
+          ],
+          [
+            2036,
+            600,
+            0,
+            0,
+            600.0,
+            3446.0
+          ],
+          [
+            2037,
+            550,
+            0,
+            0,
+            550.0,
+            3996.0
+          ],
+          [
+            2038,
+            500,
+            0,
+            0,
+            500.0,
+            4496.0
+          ],
+          [
+            2039,
+            450,
+            0,
+            0,
+            450.0,
+            4946.0
+          ],
+          [
+            2040,
+            400,
+            0,
+            0,
+            400.0,
+            5346.0
+          ],
+          [
+            2041,
+            350,
+            0,
+            0,
+            350.0,
+            5696.0
+          ],
+          [
+            2042,
+            300,
+            0,
+            0,
+            300.0,
+            5996.0
+          ],
+          [
+            2043,
+            200,
+            0,
+            0,
+            200.0,
+            6196.0
+          ],
+          [
+            2044,
+            100,
+            0,
+            0,
+            100.0,
+            6296.0
+          ]
+        ]
+      },
+      {
+        "branch": "Melanoma only",
+        "minimum_liquidity": 2545.490000000001,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -1200,
+            450,
+            0,
+            -1650.0,
+            5866.0
+          ],
+          [
+            2028,
+            -800,
+            400,
+            320.0,
+            -1138.48,
+            4667.52
+          ],
+          [
+            2029,
+            -350,
+            250,
+            880.0,
+            -430.81999999999994,
+            3576.7000000000007
+          ],
+          [
+            2030,
+            0,
+            150,
+            1720.0,
+            180.67000000000007,
+            3757.370000000001
+          ],
+          [
+            2031,
+            250,
+            0,
+            2600.0,
+            749.8500000000001,
+            4507.220000000001
+          ],
+          [
+            2032,
+            400,
+            0,
+            3320.0,
+            1038.27,
+            2545.490000000001
+          ],
+          [
+            2033,
+            500,
+            0,
+            3800.0,
+            1230.5500000000002,
+            3776.0400000000013
+          ],
+          [
+            2034,
+            550,
+            0,
+            4000,
+            1319.0,
+            5095.040000000001
+          ],
+          [
+            2035,
+            600,
+            0,
+            4000,
+            1369.0,
+            6464.040000000001
+          ],
+          [
+            2036,
+            600,
+            0,
+            4000,
+            1369.0,
+            7833.040000000001
+          ],
+          [
+            2037,
+            550,
+            0,
+            4000,
+            1319.0,
+            9152.04
+          ],
+          [
+            2038,
+            500,
+            0,
+            3800.0,
+            1230.5500000000002,
+            10382.59
+          ],
+          [
+            2039,
+            450,
+            0,
+            3600.0,
+            1142.1000000000001,
+            11524.69
+          ],
+          [
+            2040,
+            400,
+            0,
+            3200.0,
+            1015.2,
+            12539.890000000001
+          ],
+          [
+            2041,
+            350,
+            0,
+            2600.0,
+            849.8500000000001,
+            13389.740000000002
+          ],
+          [
+            2042,
+            300,
+            0,
+            1800.0,
+            646.0500000000001,
+            14035.79
+          ],
+          [
+            2043,
+            200,
+            0,
+            1000.0,
+            392.25,
+            14428.04
+          ],
+          [
+            2044,
+            100,
+            0,
+            400.0,
+            176.9,
+            14604.94
+          ]
+        ]
+      },
+      {
+        "branch": "Multi-indication",
+        "minimum_liquidity": 3176.7000000000007,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -1200,
+            450,
+            0,
+            -1650.0,
+            5866.0
+          ],
+          [
+            2028,
+            -800,
+            500,
+            320.0,
+            -1238.48,
+            4567.52
+          ],
+          [
+            2029,
+            -350,
+            550,
+            880.0,
+            -730.8199999999999,
+            3176.7000000000007
+          ],
+          [
+            2030,
+            0,
+            500,
+            3080.0,
+            92.13000000000011,
+            3268.830000000001
+          ],
+          [
+            2031,
+            250,
+            400,
+            6340.0,
+            1068.8650000000002,
+            4337.6950000000015
+          ],
+          [
+            2032,
+            400,
+            300,
+            10630.0,
+            2143.6175000000003,
+            3481.312500000002
+          ],
+          [
+            2033,
+            500,
+            200,
+            14850.0,
+            3154.9125000000004,
+            6636.225000000002
+          ],
+          [
+            2034,
+            550,
+            0,
+            18110.0,
+            4031.6475000000005,
+            10667.872500000003
+          ],
+          [
+            2035,
+            600,
+            0,
+            20150.0,
+            4473.837500000001,
+            15141.710000000003
+          ],
+          [
+            2036,
+            600,
+            0,
+            21000,
+            4637.25,
+            19778.960000000003
+          ],
+          [
+            2037,
+            550,
+            0,
+            21000,
+            4587.25,
+            24366.210000000003
+          ],
+          [
+            2038,
+            500,
+            0,
+            20800.0,
+            4498.800000000001,
+            28865.010000000002
+          ],
+          [
+            2039,
+            450,
+            0,
+            20600.0,
+            4410.35,
+            33275.36
+          ],
+          [
+            2040,
+            400,
+            0,
+            19350.0,
+            4120.0375,
+            37395.3975
+          ],
+          [
+            2041,
+            350,
+            0,
+            17900.0,
+            3791.2750000000005,
+            41186.6725
+          ],
+          [
+            2042,
+            300,
+            0,
+            15400.0,
+            3260.6500000000005,
+            44447.3225
+          ],
+          [
+            2043,
+            200,
+            0,
+            12050.0,
+            2516.6125,
+            46963.935000000005
+          ],
+          [
+            2044,
+            100,
+            0,
+            8050.0,
+            1647.6125000000002,
+            48611.54750000001
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "branch": "No INT",
+        "minimum_liquidity": 3696.0,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -900,
+            450,
+            0,
+            -1350.0,
+            6166.0
+          ],
+          [
+            2028,
+            -450,
+            300,
+            0,
+            -750.0,
+            5356.0
+          ],
+          [
+            2029,
+            100,
+            150,
+            0,
+            -50.0,
+            4646.0
+          ],
+          [
+            2030,
+            450,
+            0,
+            0,
+            450.0,
+            5096.0
+          ],
+          [
+            2031,
+            700,
+            0,
+            0,
+            700.0,
+            5796.0
+          ],
+          [
+            2032,
+            900,
+            0,
+            0,
+            900.0,
+            3696.0
+          ],
+          [
+            2033,
+            1100,
+            0,
+            0,
+            1100.0,
+            4796.0
+          ],
+          [
+            2034,
+            1300,
+            0,
+            0,
+            1300.0,
+            6096.0
+          ],
+          [
+            2035,
+            1400,
+            0,
+            0,
+            1400.0,
+            7496.0
+          ],
+          [
+            2036,
+            1400,
+            0,
+            0,
+            1400.0,
+            8896.0
+          ],
+          [
+            2037,
+            1300,
+            0,
+            0,
+            1300.0,
+            10196.0
+          ],
+          [
+            2038,
+            1200,
+            0,
+            0,
+            1200.0,
+            11396.0
+          ],
+          [
+            2039,
+            1100,
+            0,
+            0,
+            1100.0,
+            12496.0
+          ],
+          [
+            2040,
+            1000,
+            0,
+            0,
+            1000.0,
+            13496.0
+          ],
+          [
+            2041,
+            900,
+            0,
+            0,
+            900.0,
+            14396.0
+          ],
+          [
+            2042,
+            750,
+            0,
+            0,
+            750.0,
+            15146.0
+          ],
+          [
+            2043,
+            500,
+            0,
+            0,
+            500.0,
+            15646.0
+          ],
+          [
+            2044,
+            250,
+            0,
+            0,
+            250.0,
+            15896.0
+          ]
+        ]
+      },
+      {
+        "branch": "Melanoma only",
+        "minimum_liquidity": 4916.085,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -900,
+            450,
+            0,
+            -1350.0,
+            6166.0
+          ],
+          [
+            2028,
+            -450,
+            400,
+            560.0,
+            -724.644,
+            5381.356
+          ],
+          [
+            2029,
+            100,
+            250,
+            1540.0,
+            194.72900000000004,
+            4916.085
+          ],
+          [
+            2030,
+            450,
+            150,
+            3010.0,
+            973.7885000000001,
+            5889.8735
+          ],
+          [
+            2031,
+            700,
+            0,
+            4550.0,
+            1718.5175,
+            7608.391
+          ],
+          [
+            2032,
+            900,
+            0,
+            5810.0,
+            2200.5685000000003,
+            6808.9595
+          ],
+          [
+            2033,
+            1100,
+            0,
+            6650.0,
+            2588.6025,
+            9397.562
+          ],
+          [
+            2034,
+            1300,
+            0,
+            7000,
+            2866.95,
+            12264.511999999999
+          ],
+          [
+            2035,
+            1400,
+            0,
+            7000,
+            2966.95,
+            15231.462
+          ],
+          [
+            2036,
+            1400,
+            0,
+            7000,
+            2966.95,
+            18198.412
+          ],
+          [
+            2037,
+            1300,
+            0,
+            7000,
+            2866.95,
+            21065.362
+          ],
+          [
+            2038,
+            1200,
+            0,
+            6650.0,
+            2688.6025,
+            23753.964500000002
+          ],
+          [
+            2039,
+            1100,
+            0,
+            6300.0,
+            2510.255,
+            26264.219500000003
+          ],
+          [
+            2040,
+            1000,
+            0,
+            5600.0,
+            2253.5600000000004,
+            28517.779500000004
+          ],
+          [
+            2041,
+            900,
+            0,
+            4550.0,
+            1918.5175,
+            30436.297000000006
+          ],
+          [
+            2042,
+            750,
+            0,
+            3150.0,
+            1455.1275,
+            31891.424500000005
+          ],
+          [
+            2043,
+            500,
+            0,
+            1750.0,
+            891.7375,
+            32783.162000000004
+          ],
+          [
+            2044,
+            250,
+            0,
+            700.0,
+            406.69500000000005,
+            33189.857
+          ]
+        ]
+      },
+      {
+        "branch": "Multi-indication",
+        "minimum_liquidity": 4516.085,
+        "columns": [
+          "year",
+          "non_INT_FCFF",
+          "remaining_INT_cost_MRNA",
+          "global_INT_sales",
+          "FCFF",
+          "liquidity_before_new_capital"
+        ],
+        "rows": [
+          [
+            2027,
+            -900,
+            450,
+            0,
+            -1350.0,
+            6166.0
+          ],
+          [
+            2028,
+            -450,
+            500,
+            560.0,
+            -824.644,
+            5281.356
+          ],
+          [
+            2029,
+            100,
+            550,
+            1540.0,
+            -105.27099999999996,
+            4516.085
+          ],
+          [
+            2030,
+            450,
+            500,
+            5810.0,
+            1250.5685,
+            5766.6535
+          ],
+          [
+            2031,
+            700,
+            400,
+            12250.0,
+            3042.1625000000004,
+            8808.816
+          ],
+          [
+            2032,
+            900,
+            300,
+            20860.0,
+            5269.511,
+            11078.327000000001
+          ],
+          [
+            2033,
+            1100,
+            200,
+            29400.0,
+            7481.1900000000005,
+            18559.517
+          ],
+          [
+            2034,
+            1300,
+            0,
+            36050.0,
+            9369.7925,
+            27929.3095
+          ],
+          [
+            2035,
+            1400,
+            0,
+            40250.0,
+            10409.962500000001,
+            38339.272
+          ],
+          [
+            2036,
+            1400,
+            0,
+            42000,
+            10801.7,
+            49140.971999999994
+          ],
+          [
+            2037,
+            1300,
+            0,
+            42000,
+            10701.7,
+            59842.67199999999
+          ],
+          [
+            2038,
+            1200,
+            0,
+            41650.0,
+            10523.3525,
+            70366.0245
+          ],
+          [
+            2039,
+            1100,
+            0,
+            41300.0,
+            10345.005000000001,
+            80711.0295
+          ],
+          [
+            2040,
+            1000,
+            0,
+            38850.0,
+            9696.5725,
+            90407.602
+          ],
+          [
+            2041,
+            900,
+            0,
+            36050.0,
+            8969.7925,
+            99377.3945
+          ],
+          [
+            2042,
+            750,
+            0,
+            31150.0,
+            7722.927500000001,
+            107100.322
+          ],
+          [
+            2043,
+            500,
+            0,
+            24500.0,
+            5984.325000000001,
+            113084.647
+          ],
+          [
+            2044,
+            250,
+            0,
+            16450.0,
+            3932.3325000000004,
+            117016.9795
+          ]
+        ]
+      }
+    ]
+  ],
+  "sensitivity": {
+    "no_expansion": 13.5466155292,
+    "double_expansion": 38.3268411146
+  }
+}
