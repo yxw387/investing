@@ -48,12 +48,13 @@ def curl(url: str, timeout: int = 18, user_agent: str | None = None, payload: st
         args += ["-H", "Content-Type: application/json", "-d", payload]
     completed = subprocess.run(args + [url], capture_output=True)
     raw = completed.stdout
+    if completed.returncode:
+        detail = (completed.stderr or b"curl failed").decode()[:120]
+        raise FetchError(f"curl {completed.returncode}: {detail}")
     if len(raw) < 3:
         raise FetchError((completed.stderr or b"empty response").decode()[:120])
     status = int(raw[-3:] or b"0")
     body = raw[:-3].decode("utf-8", "replace")
-    if completed.returncode and status == 0:
-        raise FetchError((completed.stderr or b"curl failed").decode()[:120])
     return status, body
 
 

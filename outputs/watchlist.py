@@ -15,7 +15,7 @@ def parse_symbol(raw: str) -> dict | None:
         code = text[:-3]
         if not code.isdigit():
             return None
-        return {"symbol": code.zfill(4) + ".HK", "market": "HK", "currency": "HKD"}
+        return {"symbol": str(int(code)).zfill(4) + ".HK", "market": "HK", "currency": "HKD"}
     if text.endswith(".SS") or text.endswith(".SZ"):
         code = text[:-3]
         if not code.isdigit():

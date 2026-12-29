@@ -48,6 +48,8 @@ class WatchlistTests(unittest.TestCase):
     def test_routes_us_hk_and_a_share_suffixes(self):
         self.assertEqual(watchlist.parse_symbol("BRK.B")["symbol"], "BRK-B")
         self.assertEqual(watchlist.parse_symbol("9988.HK"), {"symbol": "9988.HK", "market": "HK", "currency": "HKD"})
+        self.assertEqual(watchlist.parse_symbol("00700.HK")["symbol"], "0700.HK")
+        self.assertEqual(watchlist.parse_symbol("0700.HK")["symbol"], "0700.HK")
         self.assertEqual(watchlist.parse_symbol("858.SZ")["symbol"], "000858.SZ")
         self.assertEqual(watchlist.parse_symbol("600436.SS")["market"], "CN")
         self.assertIsNone(watchlist.parse_symbol("# comment"))
@@ -82,6 +84,18 @@ class FetchTests(unittest.TestCase):
         with patch.object(fetch, "curl", side_effect=responses), patch.object(fetch.time, "sleep"):
             text = fetch.fetch_text("https://stockanalysis.com/stocks/sbux/financials/", attempts=3)
         self.assertEqual(text, "x" * 200)
+
+    def test_curl_disconnect_is_not_treated_as_success(self):
+        completed = fetch.subprocess.CompletedProcess(
+            args=[],
+            returncode=18,
+            stdout=b"partial-body200",
+            stderr=b"transfer closed with outstanding read data remaining",
+        )
+        with patch.object(fetch.subprocess, "run", return_value=completed):
+            with self.assertRaises(fetch.FetchError) as raised:
+                fetch.curl("https://stockanalysis.com/stocks/sbux/financials/")
+        self.assertIn("curl 18", str(raised.exception))
 
 
 class StatementFallbackTests(unittest.TestCase):
@@ -243,6 +257,12 @@ class ConfigFileTests(unittest.TestCase):
         self.assertIn("601398.SS", reports["reports"])
         self.assertEqual(params["CN"]["currency"], "CNY")
         self.assertTrue(overrides["symbols"]["NKE"]["derive_op_from_gross_sga"])
+
+    def test_dashboard_writers_use_utf8(self):
+        source = (ROOT / "outputs" / "run.py").read_text(encoding="utf-8")
+        self.assertIn("annual.js').write_text(", source)
+        self.assertIn("encoding='utf-8'", source)
+        self.assertIn("index.html').write_text(html, encoding='utf-8')", source)
 
 
 if __name__ == "__main__":
