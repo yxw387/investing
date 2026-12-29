@@ -51,6 +51,26 @@ def screen(path,day):
     require(ranks==list(range(1,len(ranks)+1)),'ranks')
     return result
 
+def latest_records(day, root=ROOT):
+    """Replay dated decisions in order, applying only the revised tickers."""
+    batches = {}
+    for folder in ('ideas','rejected'):
+        for path in (root/folder).glob('????-??-??*.tsv'):
+            stamp, _, rev = path.stem.partition('.')
+            when = date.fromisoformat(stamp)
+            if when > day:
+                continue
+            require(path.stem == stamp or (len(rev)==2 and rev.isdigit() and int(rev)>0), path)
+            part = rows(path, '\t')
+            require(all((r['research_status']=='REJECTED')==(folder=='rejected') for r in part),path)
+            batches.setdefault((when, int(rev or 0)), []).extend(part)
+    latest = {}
+    for (when, _), records in sorted(batches.items()):
+        validate(records, when)
+        for r in records:
+            latest[r['ticker']] = r
+    return latest
+
 def run():
     p=argparse.ArgumentParser()
     p.add_argument('day',type=date.fromisoformat)
@@ -67,14 +87,11 @@ def run():
     previous=screen(args.previous,day) if args.previous else {}
     if previous:
         require(next(iter(previous.values()))['date'] < next(iter(current.values()))['date'],'snapshot order')
-    records=[]
-    for folder in ['ideas','rejected']:
-        path=ROOT/folder/f'{day}.tsv'
-        if path.exists():
-            part=rows(path,'\t')
-            require(all((r['research_status']=='REJECTED')==(folder=='rejected') for r in part),'folder')
-            records.extend(part)
-    covered=validate(records,day)
+    latest = latest_records(day)
+    records = list(latest.values())
+    covered = set(latest)
+    for r in records:
+        print(r['ticker'], r['research_status'], r['next_checkpoint'])
     require(all(t in covered for t,r in current.items() if r['alpha_rank']),'unreviewed ranked name')
     for r in records:
         t=r['ticker']

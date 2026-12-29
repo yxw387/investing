@@ -24,3 +24,13 @@ class IdeaChecks(TestCase):
                        dict(discovery_date='2027-01-01'),dict(research_status='BUY')]:
             with self.assertRaises(ValueError):
                 validate([{**row,**change}],self.day)
+
+    def test_review_preserves_first_screen(self):
+        from research.ideas.pipeline import latest_records
+        latest = latest_records(self.day)
+        self.assertEqual(len(latest), 8)
+        for ticker in ('ADBE', '605499.SS'):
+            self.assertEqual(latest[ticker]['research_status'], 'REJECTED')
+        for ticker in ('YMM', 'TCOM', 'NVR'):
+            self.assertEqual(latest[ticker]['research_status'], 'WATCH')
+        self.assertFalse(latest_records(date(2026,12,28)))
