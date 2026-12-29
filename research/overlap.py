@@ -15,7 +15,11 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
-def collect(folder, period):
+def collect(folder, period, identifiers=None):
+    extra = identifiers['rows'] if identifiers else {}
+    reverse = {ticker: code for code, ticker in extra.items()}
+    conflicts = set()
+    recovered = Counter()
     end = date.fromisoformat(period)
     if (end.month, end.day) not in ((3,31),(6,30),(9,30),(12,31)):
         raise ValueError("Expected calendar quarter end")
@@ -50,11 +54,19 @@ def collect(folder, period):
             if r['key'] in keys:
                 raise ValueError('Duplicate position: '+key)
             keys.add(r['key'])
-            if not r.get('ticker') or r.get('symbolStatus') != 'matched' or not r.get('cusip'):
-                missing += 1
-                continue
-            ticker = r['ticker'].strip().upper().replace('.', '-')
-            pair = groups[(ticker,r['cusip'])][idx]
+            code = r.get('cusip')
+            ticker = (r.get('ticker') or '').strip().upper().replace('.', '-')
+            if not ticker or r.get('symbolStatus') != 'matched' or not code:
+                if code not in extra or (ticker and ticker != extra[code]):
+                    missing += 1
+                    if code in extra:
+                        conflicts.update([ticker, extra[code]])
+                    continue
+                ticker = extra[code]
+                recovered[ticker] += 1
+            if extra.get(code, ticker) != ticker or reverse.get(ticker, code) != code:
+                conflicts.update([ticker, extra.get(code, ticker)])
+            pair = groups[(ticker,code)][idx]
             for i,k in enumerate(('previousQuantity','quantity')):
                 if type(r[k]) not in (int,float) or not 0 <= r[k] < 1e16:
                     raise ValueError('Invalid quantity: '+key)
@@ -62,15 +74,25 @@ def collect(folder, period):
     if not funds or not groups:
         raise ValueError("No comparable data")
     counts = Counter(t for t,c in groups)
+    aliases = defaultdict(set)
+    for ticker, code in groups:
+        aliases[code].add(ticker)
+    for names in aliases.values():
+        if len(names) > 1:
+            conflicts.update(names)
+    conflicts.update(t for t in counts if counts[t] > 1)
     rows = {}
     for (ticker,cusip), positions in sorted(groups.items()):
-        if counts[ticker] != 1:
+        if ticker in conflicts:
             continue
         items = [[i,old,new] for i,(old,new) in positions.items() if old or new]
         if items:
             rows[ticker] = [cusip,items]
     return dict(period=period,prior=prior,funds=funds,skipped=skipped,missing=missing,
-                ambiguous=sorted(t for t in counts if counts[t]>1),rows=rows)
+                ambiguous=sorted(conflicts), rows=rows, manager_ciks=sorted(seen),
+                mapping=dict(source=identifiers['source'], as_of=identifiers['as_of'],
+                             recovered_positions=sum(recovered[t] for t in rows))
+                if identifiers else None)
 
 
 def cross(data, screen):
@@ -102,10 +124,14 @@ def cross(data, screen):
                             both=bool(rank) and added+up >= 2))
     if len(dates)!=1 or min(dates)<date.fromisoformat(latest):
         raise ValueError('Expect one US date on or after latest filing')
+    if data.get('mapping'):
+        age = min(dates) - date.fromisoformat(data['mapping']['as_of'])
+        if not 0 <= age.days <= 10:
+            raise ValueError('Stale or future SPY holdings relative to screen')
     results.sort(key=lambda r:(not r['both'], -r['new']-r['increased'],r['symbol']))
     return dict(date=min(dates).isoformat(), period=data['period'], universe=len(seen),
                 unmatched=len(seen)-len(results), excluded=data['skipped'],
-                missing_positions=data['missing'], ambiguous=data['ambiguous'], results=results)
+                missing_positions=data['missing'], ambiguous=data['ambiguous'], mapping=data.get('mapping'), results=results)
 
 
 if __name__ == '__main__':
@@ -113,8 +139,16 @@ if __name__ == '__main__':
     p.add_argument('folder', type=Path)
     p.add_argument('--period', required=True)
     p.add_argument('--screen',type=Path,default=HERE.parent/'outputs/screen.csv')
+    p.add_argument('--spy', type=Path, help='State Street daily SPY holdings XLSX')
     args = p.parse_args()
-    data = collect(args.folder,args.period)
+    identifiers = None
+    if args.spy:
+        if __package__:
+            from .identifiers import load_spy
+        else:
+            from identifiers import load_spy
+        identifiers = load_spy(args.spy)
+    data = collect(args.folder,args.period,identifiers)
     with args.screen.open(encoding='utf-8-sig',newline='') as f:
         report = cross(data,f)
     out = HERE.parent/'work/research/overlap.json'

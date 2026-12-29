@@ -10,6 +10,7 @@ def read(f):
 def parse_args(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cached',action='store_true')
+    parser.add_argument('--fill-dcf',action='store_true',help='Fetch missing DCF statements when replaying a snapshot')
     parser.add_argument('--retry-missing',action='store_true')
     parser.add_argument('--markets',default='US,CN,HK')
     return parser.parse_args(argv)
@@ -79,6 +80,10 @@ def build(markets):
         marketrows=[x for x in data if x['market']==market]
         if marketrows and sum(x['score'] is not None for x in marketrows)<len(marketrows)*.25:raise ValueError('Low financial coverage '+market)
     data.sort(key=lambda x:(not x['selected'], -(x['score'] if x['score'] is not None else -1),x['symbol']))
+    if '--fill-dcf' in sys.argv and '--cached' in sys.argv:
+        incomplete=[r for r in data if dcf.valued(r) and any(
+            not (dcf.W/((r.get('issuer') or r['symbol'])+'-'+page)).exists() for page in dcf.pages)]
+        if incomplete: dcf.prepare(incomplete)
     dcf.enrich(data,'--cached' in sys.argv and '--retry-missing' not in sys.argv)
     alpha.enrich(data)
     annual={row['symbol']:row.get('annual') or [] for row in data}

@@ -64,6 +64,10 @@ def validate(rows, history, min_rows=470):
         if not sym or None in r or any(r.get(k) is None for k in FIELDS):
             errors.append(f"{sym}: incomplete or malformed row")
             continue
+        if r.get('pb') or r.get('bvps'):
+            pb, bvps, price = (numeric(r.get(key)) for key in ('pb', 'bvps', 'price'))
+            if None in (pb, bvps, price) or bvps <= 0 or not math.isclose(pb, price / bvps):
+                errors.append(f'{sym}: inconsistent price to book')
         if 'blue_group' in r:
             for ret,cost,diff in [('roe','ke','equity_spread'),('roic_used','wacc','spread')]:
                 a,b,c=[numeric(r.get(f)) for f in (ret,cost,diff)]
