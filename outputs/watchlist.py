@@ -7,6 +7,9 @@ from pathlib import Path
 WATCHLIST = Path(__file__).with_name("watchlist.txt")
 
 
+COVERAGE = WATCHLIST.parents[1] / "research" / "coverage" / "watchlist.txt"
+
+
 def parse_symbol(raw: str) -> dict | None:
     text = raw.split("#")[0].strip().upper()
     if not text:
@@ -29,7 +32,7 @@ def parse_symbol(raw: str) -> dict | None:
 
 
 def load(path: Path | None = None) -> list[dict]:
-    source = path or WATCHLIST
+    source = path if path is not None else (WATCHLIST if WATCHLIST.exists() else COVERAGE)
     if not source.exists():
         return []
     rows = []

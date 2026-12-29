@@ -1,10 +1,10 @@
 # SEC 公告监控
 
-在仓库根目录用 Python 3.10+ 执行。所有运行结果放在已忽略的 work/research/。不要提交自选股、联系方式或报告链接。
+在仓库根目录用 Python 3.10+ 执行。所有运行结果放在已忽略的 work/research/。公开的自选股和历史估值见[研究跟踪](coverage/README.md)。本地覆盖文件和所有凭据不提交。
 
 ## SEC 待复核清单
 
-沿用 outputs/events.py 的限速、超时和重试。配置真实的 SEC_USER_AGENT（项目名和联系邮箱）。自动读取 outputs/watchlist.txt 中的美股，并按 work/prices.json、outputs/data/sec_overrides.json 的 extra_cik、以及 SEC company_tickers.json 查找 CIK。无行情缓存或需要跟踪机构时，可在本地 work/research/companies.json 指定映射，虚构示例为 `{"EXAMPLE":123456}`。同名映射优先。缺少 primaryDocument 的旧申报会跳过。
+沿用 outputs/events.py 的限速、超时和重试。配置真实的 SEC_USER_AGENT（项目名和联系邮箱）。优先读取 outputs/watchlist.txt，缺少时读取 research/coverage/watchlist.txt 中的美股，并按 work/prices.json、outputs/data/sec_overrides.json 的 extra_cik、以及 SEC company_tickers.json 查找 CIK。无行情缓存或需要跟踪机构时，可在本地 work/research/companies.json 指定映射，虚构示例为 `{"EXAMPLE":123456}`。同名映射优先。缺少 primaryDocument 的旧申报会跳过。
 
 ```sh
 python3 research/monitor.py
