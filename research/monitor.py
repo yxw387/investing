@@ -119,7 +119,7 @@ def fetch_company_tickers():
 
 
 def load_company_tickers(cache, fetch=fetch_company_tickers):
-    if cache.exists():
+    if cache.exists() and time.time() - cache.stat().st_mtime < 86400:
         payload = json.loads(cache.read_text(encoding="utf-8"))
     else:
         payload = fetch()
@@ -139,6 +139,22 @@ def resolve_cik(symbol, prices=None, overrides=None, tickers=None):
         if 0 < cik < 10**10:
             return cik
     return None
+
+
+def resolve_companies(symbols, prices, overrides, manual, lookup):
+    companies = {s: resolve_cik(s, prices, overrides) for s in sorted(symbols)}
+    companies.update(manual)
+    missing = [s for s, cik in companies.items() if cik is None and s not in manual]
+    if missing:
+        try:
+            tickers = lookup()
+        except (OSError, ValueError, TypeError) as exc:
+            # poll() reports unresolved symbols and still processes known issuers.
+            print(f"SEC ticker lookup failed: {exc}", file=sys.stderr)
+        else:
+            for symbol in missing:
+                companies[symbol] = resolve_cik(symbol, tickers=tickers)
+    return companies
 
 
 def acknowledge(db, accession):
@@ -182,14 +198,12 @@ def main():
             prices_path = BASE / "work" / "prices.json"
             prices = {r["symbol"]: r.get("cik") for r in json.loads(prices_path.read_text())} if prices_path.exists() else {}
             overrides = load_overrides()
-            tickers = load_company_tickers(root / "company_tickers.json")
-            companies = {
-                symbol: resolve_cik(symbol, prices, overrides, tickers)
-                for symbol in sorted(watchlist.symbols("US"))
-            }
             extra = root / "companies.json"
-            if extra.exists():
-                companies.update(json.loads(extra.read_text(encoding="utf8")))
+            manual = json.loads(extra.read_text(encoding="utf8")) if extra.exists() else {}
+            companies = resolve_companies(
+                watchlist.symbols("US"), prices, overrides, manual,
+                lambda: load_company_tickers(root / "company_tickers.json"),
+            )
             fetch = events.get_submissions
         if not companies:
             raise SystemExit("No issuers. See research/README.md")

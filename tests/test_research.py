@@ -62,3 +62,17 @@ class Inbox(unittest.TestCase):
         self.assertEqual(monitor.acknowledge(self.db, "0000000001-26-000001"), 0)
         with self.assertRaises(SystemExit):
             monitor.acknowledge(self.db, "0000000001-26-000099")
+
+    def test_resolved_companies_do_not_require_ticker_service(self):
+        def unavailable():
+            self.fail("should not fetch tickers")
+        self.assertEqual(monitor.resolve_companies(["A", "B"], {"A": 1}, {}, {"B": 2}, unavailable),
+                         {"A": 1, "B": 2})
+
+    def test_lookup_outage_preserves_known_issuers(self):
+        def unavailable():
+            raise OSError("offline")
+        companies = monitor.resolve_companies(["A", "B"], {"A": 1}, {}, {}, unavailable)
+        added, errors = monitor.poll(self.db, companies, feed)
+        self.assertEqual(list(errors), ["B"])
+        self.assertEqual(self.db.execute("SELECT cik FROM baseline").fetchall(), [(1,)])
