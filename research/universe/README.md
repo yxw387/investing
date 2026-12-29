@@ -17,8 +17,10 @@
 | [views.md](views.md) | 用户观点与 AI 观点对照 |
 | [week1.md](week1.md) | 2026-12-29 起第一周任务，按潜在研究收益 / 时间成本排序 |
 | [sources.md](sources.md) | 本次盘点读过的来源，以及未能访问的来源 |
+| [runway-sprb-abvx-2026-12-29.md](runway-sprb-abvx-2026-12-29.md) | SPRB 与 ABVX 现金跑道和增发工具 |
+| [monitor-draft.md](monitor-draft.md) | 每日监控草案，待与用户定稿 |
 
-公开跟踪列表仍以 [coverage/watchlist.txt](../coverage/watchlist.txt) 为准。是否把更多名字加入每日 SEC 监控，需要用户决定。
+公开跟踪列表仍以 [coverage/watchlist.txt](../coverage/watchlist.txt) 为准。每日监控名单待与用户一起定稿。
 
 ## 分层
 
