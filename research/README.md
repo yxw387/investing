@@ -20,3 +20,5 @@ python3 research/monitor.py --list
 在根目录运行 `python3 research/overlap.py /path/to/dist/data --period YYYY-MM-DD`。输入为本人有权使用的 Whale’s Tail 数据目录及 outputs/screen.csv，日期为季度末。输出 work/research/overlap.json，失败保留前版。请将输入和生成结果保留在本地。
 
 只统计两季核验通过的 Holding / SH，合并同机构同证券记录，排除无匹配及多 CUSIP 代码。仅接收同日美股快照，日期不得早于最晚申报日。both 表示 alpha_rank 有值且至少两家机构新披露或股数增加。未匹配不表示零持仓。未全面校正拆股等事件，不适用于回测。运行仓库控制脚本 test 进行验证。
+
+每日交叉筛选及自动获取标识见 [0.3.1 运行说明](STATE.md)。

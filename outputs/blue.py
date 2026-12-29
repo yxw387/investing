@@ -10,6 +10,18 @@ def write_rows(path,data,fields):
     with path.open('w',encoding='utf-8-sig',newline='') as out:
         w=csv.DictWriter(out,fields,extrasaction='ignore');w.writeheader();w.writerows(data)
 
+def reprice_bank(bank, price):
+    # banks.py stores BVPS in listing currency. P/B and its display string
+    # must use the new close even when all statements are cached.
+    bvps = bank.get('bvps')
+    pb = price / bvps if num(bvps) and bvps > 0 else None
+    details = dict(bank.get('details', {}))
+    if pb is None:
+        details.pop('市净率', None)
+    else:
+        details['市净率'] = f'{pb:.2f} 倍'
+    return dict(bank, pb=pb, details=details)
+
 def integrate(data,hist,cached,extra=()):
     current=W/'current.csv'
     write_rows(current,data,sorted(set().union(*(r.keys() for r in data))-{'events','note','annual','parts'}))
@@ -28,7 +40,7 @@ def integrate(data,hist,cached,extra=()):
     for x in data:
         s=x['symbol'];k=costs.get(s,{})
         bank=s in banks;utility=s in stable
-        b=(banks if bank else stable).get(s,{})
+        b=reprice_bank(banks[s], x['price']) if bank else stable.get(s,{})
         if b.get('history'):
             hist[s]=b['history']
         if utility and x.get('op_margin') is None and num(b.get('op_margin')):x['op_margin']=b['op_margin']
