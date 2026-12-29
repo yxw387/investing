@@ -1,6 +1,6 @@
 # SEC 公告监控
 
-在仓库根目录用 Python 3.10+ 执行。所有运行结果放在已忽略的 work/research/。公开的自选股和历史估值见[研究跟踪](coverage/README.md)。本地覆盖文件和所有凭据不提交。
+在仓库根目录用 Python 3.10+ 执行。所有运行结果放在已忽略的 work/research/。公开的自选股和历史估值见[研究跟踪](coverage/README.md)。长期公司宇宙、观点归属和每周任务见[Investment Universe](universe/README.md)。本地覆盖文件和所有凭据不提交。
 
 ## SEC 待复核清单
 

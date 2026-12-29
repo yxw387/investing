@@ -1,0 +1,55 @@
+ticker,name,tier,depth,user_view,ai_or_machine_view,valuation_owner,last_model_date,freshness,price_2026_12_28,open_hypotheses,sources
+SLS,SELLAS Life Sciences,user_thesis,event_note,phase 3 fail and fall toward cash value around 2026Q4,cash-runway discussion only after user asked,none,2026-06,price 2026-12-28; thesis falsified 2026-11-17,9.77,Whether any remaining user thesis exists after REGAL success; BLA timing 1H 2027,T104.040; SLS 8-K 2026-11-17
+QURE,uniQure,user_thesis,event_note,FDA will approve BLA; 3-4x upside; Q3 four-year survival,later AI summaries of BLA path,none,2026-08,price 2026-12-28; PDUFA 2027-05-01,18.73,48-month cUHDRS 44% slowing was not significant (p=0.144); AdCom tentative; confirmatory screening by year-end 2026,T104.040; uniQure 2026-11-02; Lancet 2026-12-15
+SPRB,Spruce Biosciences,user_thesis,conditional_model,Q4 BLA filing; user asked 85% approval case,AI rNPV with 65% then user-specified 85%,AI model plus user probability,2026-09-05,BLA submitted 2026-12-16; price 2026-12-28,34.21,Filing acceptance; 85% still user assumption?; CMC PPQ batch,T167.131; Main.xlsx; Spruce 2026-12-16
+ABVX,Abivax,user_thesis,conditional_model,Q2 topline then buy,AI UC/CD rNPV; later fact-check of short report,AI,2026-09-05,NDA submitted 2026-12-23; price 2026-12-28,80.24,NDA acceptance; safety/malignancy interpretation; Crohn optionality,Main.xlsx; Abivax 2026-06-01 and 2026-12-23
+ANAB,AnaptysBio,user_thesis,note_only,royalty company; valuation looks unbeatable,none found,,none,note undated,unknown,Royalty durability and current valuation,Main.xlsx
+ANIP,ANI Pharmaceuticals,user_thesis,note_only,wait until cheap,none found,,none,note undated,unknown,What price counts as cheap,Main.xlsx
+ADMA,ADMA Biologics,user_note,conditional_model,plasma surplus; valuation ordinary; large buyback; look next quarter,AI plasma FCFF kept as conditional on 2026-09-13,AI,2026-09-05,model stale vs 2026-12-28,unknown,Buyback vs plasma pricing,Main.xlsx; 2026-09-13 review
+SRPT,Sarepta,user_note,conditional_model,RIP; watch 2H demand,AI product decline plus pipeline rNPV,AI,2026-09-05,price 2026-12-28,13.99,Demand after safety issues,Main.xlsx; local watchlist
+IOVA,Iovance,user_note,note_only,2H 2026 NSCLC but scaling is a problem,none found,,none,note undated,unknown,Manufacturing scale,Main.xlsx
+MU,Micron,github_coverage,cycle_model,AI/DRAM may be a bubble but near-term demand strong; direction undecided,multiple AI cycle FCFF versions; 2026-09-13 kept conditional 351.66/710.11/1402.12,AI,2026-09-12,FQ1-27 filed; price 2026-12-28 746.26; coverage note still uses 800,746.26,How long 80%+ margins last; deposit growth vs bit growth; capex cycle,coverage README; MU 10-Q 2026-12-03; T100.023
+NVDA,Nvidia,github_coverage,fcff,user asked to value with own tool; no user target,AI 39/145/250 on 2026-12-17; another AI model 76.6/308.2/789.3,AI conflicting,2026-12-17,price 2026-12-28 141.85; models not refreshed,141.85,Customer capex duration; need downcycle case; which model is canonical,T005; coverage README; audit.md
+MRNA,Moderna,github_coverage,rnpv,user asked revaluation after new data; no user target,AI 5.25/44.86/112.10 on 2026-12-18,AI,2026-12-18,price 2026-12-28 234.82; melanoma PDUFA 2027-06-28,234.82,Interim bladder signal vs formal test; cash burn; dilution; platform value,T004; coverage README; Merck/Moderna 2026-12-22
+TME,Tencent Music,user_requested,fcff,freeze revenue through 2031 as stress case,AI base 12.49 with freeze; 14.20 without,AI plus user constraint,2026-12-08,price 2026-12-28 10.33,10.33,Whether freeze remains the working case; margin path,T167.179-180
+PDD,PDD Holdings,user_requested,fcff,none recorded,AI base 143.40 on 2026-12-08,AI,2026-12-08,price 2026-12-28 89.34,89.34,Cash belonging to shareholders; Temu losses; growth after flat Q3,T167.180
+TCOM,Trip.com,user_requested,fcff,user asked commission-cut scenarios,AI base about 56.69 with commission stress tests,AI,2026-12,price 2026-12-28 42.71,42.71,Actual commission cut vs stress cases,T167
+SNDK,Sandisk,user_requested,cycle_model,listed with AI/DRAM bubble debate,AI conditional cycle FCFF; split-adjusted later,AI,2026-11-01,price 2026-12-28 87.70 after split,87.70,Cycle duration; JV capex share,T167; screen.csv
+KIOXIA,Kioxia,user_requested,cycle_model,none recorded as user conclusion,AI 2026-12-18 base 76.42 USD-equivalent post split,AI,2026-12-18,model after MU print; Tokyo quote not refreshed here,unknown,Cycle path; split and FX basis,valuation supplement
+SKHY,SK hynix,user_requested,cycle_model,none recorded,AI models existed; Sep 13 withdrew target pending rebuild,AI,2026-11-22,price stale,unknown,ADS ratio; cycle,audit.md
+GOOGL,Alphabet,user_requested,fcff,none recorded,AI base about 275 on 2026-12-08,AI,2026-12-08,price not refreshed in this pass,unknown,Search impairment,audit.md
+EWBC,East West Bancorp,user_requested,excess_return,none recorded,AI base 105.3 on 2026-12-08,AI,2026-12-08,price not refreshed,unknown,ROTCE sustainability,audit.md
+MSFT,Microsoft,historical_model,fcff,none recorded,AI base 362.5 before lease/OpenAI fixes; later screen DCF 256,AI,2026-12-08,screen 2026-12-28,463.73,Lease and OpenAI stake treatment,audit.md; dcf.csv
+UNITREE,Unitree,user_requested,earnings_model,user asked if Unitree or TSLA more expensive,AI 110bn CNY mid value; called expensive,AI,2026-12-13,price then 736 CNY,unknown,Commercial margin after scale-up,T007
+LULU,lululemon,historical_model,fcff,user asked why not LULU and Nike,AI conditional 51.96/120.34/220.96 kept 2026-09-13,AI,2026-09-06,price 2026-12-28,99.08,Americas comps and discounting,T006; 2026-09-13 review
+OABI,OmniAb,user_requested,rnpv,user asked royalty and peak-sales probability,AI 0.54/3.74/18.67,AI,2026-09-05,model stale,unknown,Partner peak sales probability,T167.132
+ORCL,Oracle,user_requested,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-12,needs rebuild,unknown,Cloud capex and convertibles,2026-09-13 review
+CRWV,CoreWeave,user_requested,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-12,needs rebuild,unknown,Funding gap and dilution,2026-09-13 review
+NBIS,Nebius,user_requested,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-12,needs rebuild,unknown,Contract ARR vs cash timing,2026-09-13 review
+INTC,Intel,watchlist,withdrawn,on local watchlist and Main.xlsx todo,Sep 13 withdrew SOTP,AI,2026-09-11,price 2026-12-28,58.44,Foundry vs products,local watchlist
+IONQ,IonQ,user_thesis,watch,user called quantum names scams,Sep 13 withdrew target,AI,2026-09-11,price 2026-12-28,29.57,Whether commercial revenue can support value,T104.042
+QBTS,D-Wave,user_thesis,watch,same quantum scam view,Sep 13 withdrew target,AI,2026-09-11,unknown,unknown,Same,T104.042
+QNT,Quantinuum,user_thesis,watch,same quantum scam view,later AI 0.89/24.68/148.51 on 2026-12-20,AI,2026-12-20,unknown,unknown,Dilution and financing gap,T104.042
+RGTI,Rigetti,user_thesis,watch,same quantum scam view,Sep 13 withdrew target,AI,2026-09-11,unknown,unknown,Same,T104.042
+QUBT,Quantum Computing Inc,user_thesis,watch,same quantum scam view,none verified,,none,unknown,unknown,Same,T104.042
+CRVS,Corvus,watchlist,screen_only,none recorded,local watchlist only,,none,price 2026-12-28,10.10,Why it is on the watchlist,ni/outputs/watchlist.txt
+HIMS,Hims & Hers,watchlist,screen_only,none recorded,local watchlist only,,none,price 2026-12-28,12.83,Why it is on the watchlist,local watchlist
+PCVX,Vaxcyte,watchlist,screen_only,none recorded,local watchlist; workbook in Downloads,,none,price 2026-12-28,44.26,Pipeline timing,local watchlist
+VRTX,Vertex,watchlist,screen_only,none recorded,local watchlist,,none,price 2026-12-28,522.51,Why tracked,local watchlist
+ABBV,AbbVie,watchlist,screen_only,none recorded,local watchlist; workbook,,none,price 2026-12-28,293.21,Patent cliff,local watchlist
+AMGN,Amgen,watchlist,screen_only,none recorded,local watchlist; workbook,,none,price 2026-12-28,474.83,Why tracked,local watchlist
+AZN,AstraZeneca,watchlist,screen_only,none recorded,local watchlist; workbook,,none,price 2026-12-28,178.18,Why tracked,local watchlist
+BMY,Bristol Myers,watchlist,machine_value60,none recorded,value60 base 60.42 on 2026-12-16,machine,2026-12-16,price 2026-12-28,56.93,Pipeline vs patent cliff,value60; local watchlist
+GILD,Gilead,watchlist,screen_only,none recorded,local watchlist; workbook,,none,price 2026-12-28,165.60,Why tracked,local watchlist
+JNJ,Johnson & Johnson,watchlist,screen_only,none recorded,local watchlist; workbook,,none,price 2026-12-28,259.13,Why tracked,local watchlist
+LLY,Eli Lilly,watchlist,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-11,price 2026-12-28,1346.24,GLP-1 duration,local watchlist
+MRK,Merck,watchlist,screen_only,none recorded,local watchlist; Keytruda partner on MRNA vaccine,,none,price 2026-12-28,138.22,Keytruda cliff,local watchlist
+AGIO,Agios,user_note,note_only,2H Tebapivat SCD P2 topline,none found,,none,note undated,unknown,Trial timing,Main.xlsx
+BHVN,Biohaven,user_note,note_only,BVH-700 Q4; BVH-1400 Q3,2025 Q2 earnings discussion,,none,note undated,unknown,Catalyst calendar,Main.xlsx
+PROK,ProKidney,user_note,note_only,P3 2027 Q2,none found,,none,note undated,unknown,Trial timing,Main.xlsx
+WSM,Williams-Sonoma,machine_note,note_only,none recorded,local notes.json 2026-12-14 tariff refund note,machine/AI,2026-12-14,price 2026-12-28,175.39,Sustainable margin ex refund,ni/outputs/notes.json
+AAPL,Apple,user_mention,machine_dcf,user said long-term bullish Apple in an options discussion,screen DCF 2026-12-28 base 131 vs price 344,machine,2026-12-28,screen stale as investment view,343.76,Whether user still wants Apple researched as a business,T104; dcf.csv
+0700.HK,Tencent,user_requested_screen,machine_dcf,user asked why Moutai Tencent Alibaba missing from screen,screen DCF 2026-12-28,machine,2026-12-28,machine only,351.8 HKD,Investment portfolio value,T006; dcf.csv
+9988.HK,Alibaba,user_requested_screen,machine_dcf,same as Tencent,screen DCF 2026-12-28,machine,2026-12-28,machine only,81.2 HKD,Cloud and investment holdings,T006; dcf.csv
+600519.SS,Kweichow Moutai,user_requested_screen,machine_dcf,same,screen DCF 2026-12-28,machine,2026-12-28,machine only,1528 CNY,Channel inventory and wholesale price,T006; dcf.csv
+YMM,Full Truck Alliance,user_requested_screen,none,user asked why Ctrip and Full Truck missing,none valued in value60 excerpt,,none,not in 2026-12-28 US screen because not in SPX,unknown,Whether to add ADR coverage,T006.017
