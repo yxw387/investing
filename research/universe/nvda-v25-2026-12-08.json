@@ -1,0 +1,181 @@
+{
+ "company": "NVDA",
+ "valuation_date": "2026-12-08",
+ "currency": "USD",
+ "units": "billions",
+ "riskfree_rate": 0.04,
+ "current_price": 130.87,
+ "base": {
+  "revenue": 361.808,
+  "cash": 41.512,
+  "cross_holdings": 61.586400000000005,
+  "debt": 32.371,
+  "shares": 24.186
+ },
+ "scenarios": [
+  {
+   "name": "Bear",
+   "forecast": {
+    "revenue_growth": [
+     0.27,
+     -0.35,
+     0.03,
+     0.1,
+     0.12,
+     0.09,
+     0.065,
+     0.05,
+     0.04,
+     0.025
+    ],
+    "ebit_margin": [
+     0.61,
+     0.32,
+     0.37,
+     0.43,
+     0.45,
+     0.41,
+     0.38,
+     0.35,
+     0.33,
+     0.32
+    ],
+    "tax_rate": [
+     0.18,
+     0.18,
+     0.18,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21
+    ],
+    "sales_to_capital": 1.2,
+    "cost_of_capital": 0.115,
+    "reinvestment_lag_years": 0,
+    "capital_release_fraction": 0.15
+   },
+   "terminal": {
+    "growth": 0.025,
+    "cost_of_capital": 0.115,
+    "return_on_invested_capital": 0.14
+   }
+  },
+  {
+   "name": "Base",
+   "forecast": {
+    "revenue_growth": [
+     0.37,
+     0.12,
+     0.07,
+     0.13,
+     0.12,
+     0.095,
+     0.075,
+     0.055,
+     0.04,
+     0.03
+    ],
+    "ebit_margin": [
+     0.62,
+     0.55,
+     0.49,
+     0.5,
+     0.5,
+     0.49,
+     0.48,
+     0.48,
+     0.48,
+     0.48
+    ],
+    "tax_rate": [
+     0.18,
+     0.18,
+     0.18,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21
+    ],
+    "sales_to_capital": 1.8,
+    "cost_of_capital": 0.1,
+    "reinvestment_lag_years": 0,
+    "capital_release_fraction": 0.15
+   },
+   "terminal": {
+    "growth": 0.03,
+    "cost_of_capital": 0.1,
+    "return_on_invested_capital": 0.23
+   }
+  },
+  {
+   "name": "Bull",
+   "forecast": {
+    "revenue_growth": [
+     0.55,
+     0.37,
+     0.26,
+     0.22,
+     0.18,
+     0.145,
+     0.11,
+     0.08,
+     0.055,
+     0.035
+    ],
+    "ebit_margin": [
+     0.66,
+     0.65,
+     0.63,
+     0.61,
+     0.6,
+     0.59,
+     0.58,
+     0.58,
+     0.57,
+     0.57
+    ],
+    "tax_rate": [
+     0.18,
+     0.18,
+     0.18,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21,
+     0.21
+    ],
+    "sales_to_capital": 2.3,
+    "cost_of_capital": 0.09,
+    "reinvestment_lag_years": 0,
+    "capital_release_fraction": 0.15
+   },
+   "terminal": {
+    "growth": 0.035,
+    "cost_of_capital": 0.09,
+    "return_on_invested_capital": 0.3
+   }
+  }
+ ],
+ "sources": [
+  {
+   "input": "\u5b63\u62a5",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx"
+  },
+  {
+   "input": "\u5e74\u62a5",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+  },
+  {
+   "input": "\u6536\u76d8\u4ef7",
+   "url": "https://stockanalysis.com/stocks/nvda/history/?period=daily"
+  }
+ ]
+}
