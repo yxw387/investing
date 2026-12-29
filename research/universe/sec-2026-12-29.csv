@@ -1,0 +1,16 @@
+ticker,scope,latest_matching_date,form,filings_since_2026_12_22,document,submissions
+MU,watchlist,2026-12-18,S-3ASR,0,https://www.sec.gov/Archives/edgar/data/723125/000110465926138624/tm2632039-1_s3asr.htm,https://data.sec.gov/submissions/CIK0000723125.json
+NVDA,watchlist,2026-12-09,10-Q,0,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm,https://data.sec.gov/submissions/CIK0001045810.json
+MRNA,watchlist,2026-11-16,8-K,0,https://www.sec.gov/Archives/edgar/data/1682852/000168285226000208/mrna-20261109.htm,https://data.sec.gov/submissions/CIK0001682852.json
+QURE,watchlist,2026-11-04,10-Q,0,https://www.sec.gov/Archives/edgar/data/1590560/000110465926122367/qure-20260930x10q.htm,https://data.sec.gov/submissions/CIK0001590560.json
+SPRB,watchlist,2026-11-09,10-Q,0,https://www.sec.gov/Archives/edgar/data/1683553/000119312526452714/sprb-20260930.htm,https://data.sec.gov/submissions/CIK0001683553.json
+ABVX,watchlist,2026-12-14,6-K,0,https://www.sec.gov/Archives/edgar/data/1956827/000195682726000031/abvx-20260930.htm,https://data.sec.gov/submissions/CIK0001956827.json
+TME,watchlist,2026-11-17,6-K,0,https://www.sec.gov/Archives/edgar/data/1744676/000095010326017589/dp256931_6k.htm,https://data.sec.gov/submissions/CIK0001744676.json
+YMM,watchlist,2026-11-19,6-K,0,https://www.sec.gov/Archives/edgar/data/1838413/000119312526468536/d149384d6k.htm,https://data.sec.gov/submissions/CIK0001838413.json
+NTES,watchlist,2026-12-23,6-K,1,https://www.sec.gov/Archives/edgar/data/1110646/000110465926140254/tm2632311d1_6k.htm,https://data.sec.gov/submissions/CIK0001110646.json
+VIPS,watchlist,2026-11-24,6-K,0,https://www.sec.gov/Archives/edgar/data/1529192/000110465926131313/tm2630463d1_6k.htm,https://data.sec.gov/submissions/CIK0001529192.json
+UBER,watchlist,2026-11-04,10-Q,0,https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm,https://data.sec.gov/submissions/CIK0001543151.json
+BABA,watchlist,2026-12-04,6-K,0,https://www.sec.gov/Archives/edgar/data/1577552/000110465926134524/tm2631280d1_6k.htm,https://data.sec.gov/submissions/CIK0001577552.json
+BIDU,watchlist,2026-12-22,6-K,1,https://www.sec.gov/Archives/edgar/data/1329099/000119312526506082/d129825d6k.htm,https://data.sec.gov/submissions/CIK0001329099.json
+TCOM,extra,2026-12-02,6-K,0,https://www.sec.gov/Archives/edgar/data/1269238/000119312526484299/d148835d6k.htm,https://data.sec.gov/submissions/CIK0001269238.json
+PDD,extra,2026-12-18,6-K,0,https://www.sec.gov/Archives/edgar/data/1737806/000110465926138825/tm2632309d1_6k.htm,https://data.sec.gov/submissions/CIK0001737806.json

@@ -1,37 +1,37 @@
 ticker,name,tier,depth,user_view,ai_or_machine_view,valuation_owner,last_model_date,freshness,price_2026_12_28,open_hypotheses,sources
 SLS,SELLAS Life Sciences,abandoned,event_note,2026-12-29 user abandoned coverage after phase 3 success falsified fail thesis,none,none,2026-06,abandoned 2026-12-29,9.77,none unless user reopens,T104.040; user 2026-12-29
 QURE,uniQure,user_thesis,event_note,FDA will approve BLA; 3-4x upside; Q3 four-year survival,later AI summaries of BLA path,none,2026-08,price 2026-12-28; PDUFA 2027-05-01,18.73,48-month cUHDRS 44% slowing was not significant (p=0.144); AdCom tentative; confirmatory screening by year-end 2026,T104.040; uniQure 2026-11-02; Lancet 2026-12-15
-SPRB,Spruce Biosciences,user_thesis,conditional_model,Q4 BLA filing; user asked 85% approval case; 2026-12-29 asked cash runway and dilution,AI rNPV with 65% then user-specified 85%; 2026-12-29 runway note,AI model plus user probability,2026-09-05,cash 2026-09-30; BLA submitted 2026-12-16; price 2026-12-28,34.21,Going-concern financing; ATM unused; runway into 2H 2027 per company,T167.131; SPRB 10-Q 2026-09-30
-ABVX,Abivax,user_thesis,conditional_model,Q2 topline then buy; 2026-12-29 asked cash runway and dilution,AI UC/CD rNPV; 2026-12-29 runway note,AI,2026-09-05,cash 2026-09-30; NDA submitted 2026-12-23; price 2026-12-28,80.24,NDA acceptance; launch spend vs Q4 2029 runway; unused ATM,Main.xlsx; ABVX 6-K 2026-12-14
+SPRB,Spruce Biosciences,user_thesis,conditional_model,Q4 BLA filing; user asked 85% approval case; 2026-12-29 asked cash runway and dilution,AI rNPV with 65% then user-specified 85%; 2026-12-29 runway note | USD 0 / 77.26 / 342.90,AI model plus user probability,2026-09-05,cash 2026-09-30; BLA submitted 2026-12-16; price 2026-12-28,34.21,Going-concern financing; ATM unused; runway into 2H 2027 per company,T167.131; SPRB 10-Q 2026-09-30; H §2–3
+ABVX,Abivax,user_thesis,conditional_model,Q2 topline then buy; 2026-12-29 asked cash runway and dilution,AI UC/CD rNPV; 2026-12-29 runway note | USD 19.78 / 86.59 / 208.31,AI,2026-09-05,cash 2026-09-30; NDA submitted 2026-12-23; price 2026-12-28,80.24,NDA acceptance; launch spend vs Q4 2029 runway; unused ATM,Main.xlsx; ABVX 6-K 2026-12-14; H §2–3
 ANAB,AnaptysBio,user_thesis,note_only,royalty company; valuation looks unbeatable,none found,,none,note undated,unknown,Royalty durability and current valuation,Main.xlsx
 ANIP,ANI Pharmaceuticals,user_thesis,note_only,wait until cheap,none found,,none,note undated,unknown,What price counts as cheap,Main.xlsx
-ADMA,ADMA Biologics,user_note,conditional_model,plasma surplus; valuation ordinary; large buyback; look next quarter,AI plasma FCFF kept as conditional on 2026-09-13,AI,2026-09-05,model stale vs 2026-12-28,unknown,Buyback vs plasma pricing,Main.xlsx; 2026-09-13 review
-SRPT,Sarepta,user_note,conditional_model,RIP; watch 2H demand,AI product decline plus pipeline rNPV,AI,2026-09-05,price 2026-12-28,13.99,Demand after safety issues,Main.xlsx; local watchlist
+ADMA,ADMA Biologics,user_note,conditional_model,plasma surplus; valuation ordinary; large buyback; look next quarter,AI plasma FCFF kept as conditional on 2026-09-13 | USD 5.44 / 13.45 / 24.87,AI,2026-09-05,model stale vs 2026-12-28,unknown,Buyback vs plasma pricing,Main.xlsx; 2026-09-13 review; H §2–3
+SRPT,Sarepta,user_note,conditional_model,RIP; watch 2H demand,AI product decline plus pipeline rNPV | USD 0.03 / 13.37 / 58.54,AI,2026-09-05,price 2026-12-28,13.99,Demand after safety issues,Main.xlsx; local watchlist; H §2–3
 IOVA,Iovance,user_note,note_only,2H 2026 NSCLC but scaling is a problem,none found,,none,note undated,unknown,Manufacturing scale,Main.xlsx
-MU,Micron,github_coverage,cycle_model,2026-07 user undecided; 2026-12-29 asked research side to judge AI/DRAM,AI 2026-12-29: observe with downcycle stress; do not capitalize peak margins,AI,2026-09-12,FQ1-27 filed; price 2026-12-28 746.26,746.26,How long 80%+ margins last; NAND vs DRAM split; capex cycle,coverage README; MU 10-Q; user 2026-12-29
-NVDA,Nvidia,github_coverage,fcff,user asked to value with own tool; no user target,AI 39/145/250 on 2026-12-17; another AI model 76.6/308.2/789.3,AI conflicting,2026-12-17,price 2026-12-28 141.85; models not refreshed,141.85,Customer capex duration; need downcycle case; which model is canonical,T005; coverage README; audit.md
+MU,Micron,github_coverage,cycle_model,2026-07 user undecided; 2026-12-29 asked research side to judge AI/DRAM,"AI 2026-12-29: observe with downcycle stress; do not capitalize peak margins | USD 423.90 / 1,088.41 / 2,479.32",AI,2026-12-18,FQ1-27 filed; price 2026-12-28 746.26 | 历史情景待复核,746.26,How long 80%+ margins last; NAND vs DRAM split; capex cycle,coverage README; MU 10-Q; user 2026-12-29; H §2–3
+NVDA,Nvidia,github_coverage,fcff,user asked to value with own tool; no user target,AI 39/145/250 on 2026-12-17; another AI model 76.6/308.2/789.3,AI conflicting,2026-12-17,price 2026-12-28 141.85; models not refreshed,141.85,Customer capex duration; need downcycle case; which model is canonical,T005; coverage README; audit.md; H §9 撤回仅限09-13旧版
 MRNA,Moderna,github_coverage,rnpv,user asked revaluation after new data; no user target,AI 5.25/44.86/112.10 on 2026-12-18,AI,2026-12-18,price 2026-12-28 234.82; melanoma PDUFA 2027-06-28,234.82,Interim bladder signal vs formal test; cash burn; dilution; platform value,T004; coverage README; Merck/Moderna 2026-12-22
-TME,Tencent Music,user_requested,fcff,2026-12-29 user confirmed freeze revenue through 2031 as working constraint,AI base 12.49 with freeze; 14.20 without,AI plus user constraint,2026-12-08,price 2026-12-28 10.33; constraint reconfirmed,10.33,Revalue under confirmed freeze; margin path,T167.179; user 2026-12-29
-PDD,PDD Holdings,user_requested,fcff,none recorded,AI base 143.40 on 2026-12-08,AI,2026-12-08,price 2026-12-28 89.34,89.34,Cash belonging to shareholders; Temu losses; growth after flat Q3,T167.180
+TME,Tencent Music,user_requested,fcff,2026-12-29 user confirmed freeze revenue through 2031 as working constraint,AI base 12.49 with freeze; 14.20 without | USD/ADS 9.10 / 12.49 / 15.37,AI plus user constraint,2026-12-08,price 2026-12-28 10.33; constraint reconfirmed,10.33,Revalue under confirmed freeze; margin path,T167.179; user 2026-12-29; H §2–3
+PDD,PDD Holdings,user_requested,fcff,none recorded,AI base 143.40 on 2026-12-08 | USD/ADS 75.93 / 142.25 / 230.36,AI,2026-12-13,price 2026-12-28 89.34 | 历史情景待复核,89.34,Cash belonging to shareholders; Temu losses; growth after flat Q3,T167.180; H §2–3; H §9 撤回仅限09-13旧版
 TCOM,Trip.com,user_requested,fcff,user asked commission-cut scenarios; 2026-12-29 asked valuation,AI FCFF 47.40 / 59.67 / 75.19; reverse implied growth about -9.3%,AI,2026-12-29,model 2026-12-29; price 2026-12-28 42.71,42.71,Whether ~23.5% normalized margin and post-rectification commission can last,T167; valuations/TCOM/2026-12-29
-SNDK,Sandisk,user_requested,cycle_model,listed with AI/DRAM bubble debate,AI conditional cycle FCFF; split-adjusted later,AI,2026-11-01,price 2026-12-28 87.70 after split,87.70,Cycle duration; JV capex share,T167; screen.csv
-KIOXIA,Kioxia,user_requested,cycle_model,none recorded as user conclusion,AI 2026-12-18 base 76.42 USD-equivalent post split,AI,2026-12-18,model after MU print; Tokyo quote not refreshed here,unknown,Cycle path; split and FX basis,valuation supplement
-SKHY,SK hynix,user_requested,cycle_model,none recorded,AI models existed; Sep 13 withdrew target pending rebuild,AI,2026-11-22,price stale,unknown,ADS ratio; cycle,audit.md
-GOOGL,Alphabet,user_requested,fcff,none recorded,AI base about 275 on 2026-12-08,AI,2026-12-08,price not refreshed in this pass,unknown,Search impairment,audit.md
-EWBC,East West Bancorp,user_requested,excess_return,none recorded,AI base 105.3 on 2026-12-08,AI,2026-12-08,price not refreshed,unknown,ROTCE sustainability,audit.md
-MSFT,Microsoft,historical_model,fcff,none recorded,AI base 362.5 before lease/OpenAI fixes; later screen DCF 256,AI,2026-12-08,screen 2026-12-28,463.73,Lease and OpenAI stake treatment,audit.md; dcf.csv
-UNITREE,Unitree,user_requested,earnings_model,user asked if Unitree or TSLA more expensive,AI 110bn CNY mid value; called expensive,AI,2026-12-13,price then 736 CNY,unknown,Commercial margin after scale-up,T007
-LULU,lululemon,historical_model,fcff,user asked why not LULU and Nike,AI conditional 51.96/120.34/220.96 kept 2026-09-13,AI,2026-09-06,price 2026-12-28,99.08,Americas comps and discounting,T006; 2026-09-13 review
-OABI,OmniAb,user_requested,rnpv,user asked royalty and peak-sales probability,AI 0.54/3.74/18.67,AI,2026-09-05,model stale,unknown,Partner peak sales probability,T167.132
-ORCL,Oracle,user_requested,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-12,needs rebuild,unknown,Cloud capex and convertibles,2026-09-13 review
-CRWV,CoreWeave,user_requested,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-12,needs rebuild,unknown,Funding gap and dilution,2026-09-13 review
-NBIS,Nebius,user_requested,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-12,needs rebuild,unknown,Contract ARR vs cash timing,2026-09-13 review
-INTC,Intel,watchlist,withdrawn,on local watchlist and Main.xlsx todo,Sep 13 withdrew SOTP,AI,2026-09-11,price 2026-12-28,58.44,Foundry vs products,local watchlist
-IONQ,IonQ,user_thesis,watch,user called quantum names scams,Sep 13 withdrew target,AI,2026-09-11,price 2026-12-28,29.57,Whether commercial revenue can support value,T104.042
-QBTS,D-Wave,user_thesis,watch,same quantum scam view,Sep 13 withdrew target,AI,2026-09-11,unknown,unknown,Same,T104.042
-QNT,Quantinuum,user_thesis,watch,same quantum scam view,later AI 0.89/24.68/148.51 on 2026-12-20,AI,2026-12-20,unknown,unknown,Dilution and financing gap,T104.042
-RGTI,Rigetti,user_thesis,watch,same quantum scam view,Sep 13 withdrew target,AI,2026-09-11,unknown,unknown,Same,T104.042
-QUBT,Quantum Computing Inc,user_thesis,watch,same quantum scam view,none verified,,none,unknown,unknown,Same,T104.042
+SNDK,Sandisk,user_requested,cycle_model,listed with AI/DRAM bubble debate,AI conditional cycle FCFF; split-adjusted later | USD 拆股后 44.77 / 140.84 / 373.60,AI,2026-11-01,price 2026-12-28 87.70 after split,87.70,Cycle duration; JV capex share,T167; screen.csv; H §2–3
+KIOXIA,Kioxia,user_requested,cycle_model,none recorded as user conclusion,AI 2026-12-18 base 76.42 USD-equivalent post split | USD 等值 拆股后 28.51 / 76.42 / 251.87,AI,2026-12-18,model after MU print; Tokyo quote not refreshed here,unknown,Cycle path; split and FX basis,valuation supplement; H §2–3; H §9 撤回仅限09-13旧版
+SKHY,SK hynix,user_requested,cycle_model,none recorded,AI models existed; Sep 13 withdrew target pending rebuild | USD/ADS 67.59 / 225.17 / 531.23,AI,2026-12-18,price stale | 历史情景待复核,unknown,ADS ratio; cycle,audit.md; H §2–3; H §9 撤回仅限09-13旧版
+GOOGL,Alphabet,user_requested,fcff,none recorded,AI base about 275 on 2026-12-08 | USD 79 / 275.43 / 481,AI,2026-12-08,price not refreshed in this pass,unknown,Search impairment,audit.md; H §2–3; H §9 撤回仅限09-13旧版
+EWBC,East West Bancorp,user_requested,excess_return,none recorded,AI base 105.3 on 2026-12-08 | USD 64.31 / 105.30 / 145.10,AI,2026-12-08,price not refreshed,unknown,ROTCE sustainability,audit.md; H §2–3
+MSFT,Microsoft,historical_model,fcff,none recorded,AI base 362.5 before lease/OpenAI fixes; later screen DCF 256,AI,2026-12-08,screen 2026-12-28,463.73,Lease and OpenAI stake treatment,audit.md; dcf.csv; H §9 撤回仅限09-13旧版
+UNITREE,Unitree,user_requested,earnings_model,user asked if Unitree or TSLA more expensive,AI 110bn CNY mid value; called expensive,AI,2026-12-13,price then 736 CNY,unknown,Commercial margin after scale-up,T007; H §9 撤回仅限09-13旧版
+LULU,lululemon,historical_model,fcff,user asked why not LULU and Nike,AI conditional 51.96/120.34/220.96 kept 2026-09-13 | USD 52 / 122 / 223,AI,2026-10-21,price 2026-12-28 | 历史情景待复核,99.08,Americas comps and discounting,T006; 2026-09-13 review; H §2–3
+OABI,OmniAb,user_requested,rnpv,user asked royalty and peak-sales probability,AI 0.54/3.74/18.67 | USD 0.54 / 3.74 / 18.67,AI,2026-09-05,model stale,unknown,Partner peak sales probability,T167.132; H §2–3
+ORCL,Oracle,user_requested,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-12,needs rebuild,unknown,Cloud capex and convertibles,2026-09-13 review; H §9 撤回仅限09-13旧版
+CRWV,CoreWeave,user_requested,withdrawn,none recorded,Sep 13 withdrew target | 旧 GPU 盈利依赖,AI,2026-09-12,needs rebuild,unknown,Funding gap and dilution,2026-09-13 review; G 12-22; H §9 撤回仅限09-13旧版
+NBIS,Nebius,user_requested,withdrawn,none recorded,Sep 13 withdrew target | 在建资产转化,AI,2026-09-12,needs rebuild,unknown,Contract ARR vs cash timing,2026-09-13 review; G 12-22; H §9 撤回仅限09-13旧版
+INTC,Intel,watchlist,withdrawn,on local watchlist and Main.xlsx todo,Sep 13 withdrew SOTP,AI,2026-09-11,price 2026-12-28,58.44,Foundry vs products,local watchlist; H §9 撤回仅限09-13旧版
+IONQ,IonQ,user_thesis,watch,user called quantum names scams,Sep 13 withdrew target,AI,2026-09-11,price 2026-12-28,29.57,Whether commercial revenue can support value,T104.042; H §9 撤回仅限09-13旧版
+QBTS,D-Wave,user_thesis,watch,same quantum scam view,Sep 13 withdrew target,AI,2026-09-11,unknown,unknown,商业合同回款与股本稀释,T104.042; H §9 撤回仅限09-13旧版
+QNT,Quantinuum,user_thesis,fcff,same quantum scam view,later AI 0.89/24.68/148.51 on 2026-12-20 | USD 0.89 / 24.68 / 148.51,AI,2026-12-20,unknown | 历史情景待复核,unknown,Dilution and financing gap,T104.042; H §2–3; H §9 撤回仅限09-13旧版
+RGTI,Rigetti,user_thesis,watch,same quantum scam view,Sep 13 withdrew target,AI,2026-09-11,unknown,unknown,商业合同回款与股本稀释,T104.042; H §9 撤回仅限09-13旧版
+QUBT,Quantum Computing Inc,user_thesis,watch,same quantum scam view,none verified,,none,unknown,unknown,商业合同回款与股本稀释,T104.042
 CRVS,Corvus,watchlist,screen_only,none recorded,local watchlist only,,none,price 2026-12-28,10.10,Why it is on the watchlist,ni/outputs/watchlist.txt
 HIMS,Hims & Hers,watchlist,screen_only,none recorded,local watchlist only,,none,price 2026-12-28,12.83,Why it is on the watchlist,local watchlist
 PCVX,Vaxcyte,watchlist,screen_only,none recorded,local watchlist; workbook in Downloads,,none,price 2026-12-28,44.26,Pipeline timing,local watchlist
@@ -42,19 +42,76 @@ AZN,AstraZeneca,watchlist,screen_only,none recorded,local watchlist; workbook,,n
 BMY,Bristol Myers,watchlist,machine_value60,none recorded,value60 base 60.42 on 2026-12-16,machine,2026-12-16,price 2026-12-28,56.93,Pipeline vs patent cliff,value60; local watchlist
 GILD,Gilead,watchlist,screen_only,none recorded,local watchlist; workbook,,none,price 2026-12-28,165.60,Why tracked,local watchlist
 JNJ,Johnson & Johnson,watchlist,screen_only,none recorded,local watchlist; workbook,,none,price 2026-12-28,259.13,Why tracked,local watchlist
-LLY,Eli Lilly,watchlist,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-11,price 2026-12-28,1346.24,GLP-1 duration,local watchlist
+LLY,Eli Lilly,watchlist,withdrawn,none recorded,Sep 13 withdrew target,AI,2026-09-11,price 2026-12-28,1346.24,GLP-1 duration,local watchlist; H §9 撤回仅限09-13旧版
 MRK,Merck,watchlist,screen_only,none recorded,local watchlist; Keytruda partner on MRNA vaccine,,none,price 2026-12-28,138.22,Keytruda cliff,local watchlist
 AGIO,Agios,user_note,note_only,2H Tebapivat SCD P2 topline,none found,,none,note undated,unknown,Trial timing,Main.xlsx
 BHVN,Biohaven,user_note,note_only,BVH-700 Q4; BVH-1400 Q3,2025 Q2 earnings discussion,,none,note undated,unknown,Catalyst calendar,Main.xlsx
 PROK,ProKidney,user_note,note_only,P3 2027 Q2,none found,,none,note undated,unknown,Trial timing,Main.xlsx
 WSM,Williams-Sonoma,machine_note,note_only,none recorded,local notes.json 2026-12-14 tariff refund note,machine/AI,2026-12-14,price 2026-12-28,175.39,Sustainable margin ex refund,ni/outputs/notes.json
-AAPL,Apple,user_mention,machine_dcf,user said long-term bullish Apple in an options discussion,screen DCF 2026-12-28 base 131 vs price 344,machine,2026-12-28,screen stale as investment view,343.76,Whether user still wants Apple researched as a business,T104; dcf.csv
+AAPL,Apple,user_mention,machine_dcf,user said long-term bullish Apple in an options discussion,screen DCF 2026-12-28 base 131 vs price 344,machine,2026-12-28,screen stale as investment view,343.76,Whether user still wants Apple researched as a business,T104; dcf.csv; H §9 撤回仅限09-13旧版
 0700.HK,Tencent,user_requested_screen,machine_dcf,user asked why Moutai Tencent Alibaba missing from screen,screen DCF 2026-12-28,machine,2026-12-28,machine only,351.8 HKD,Investment portfolio value,T006; dcf.csv
-9988.HK,Alibaba,user_requested_screen,machine_dcf,same as Tencent,screen DCF 2026-12-28,machine,2026-12-28,machine only,81.2 HKD,Cloud and investment holdings,T006; dcf.csv
-BABA,Alibaba ADR,daily_monitor,sotp,user asked BABA valuation and PDD vs BABA investment assets; 2026-12-29 added to daily monitor,AI SOTP 2026-12-29 Bear/Base/Bull 103.21 / 142.36 / 189.39; checks passed,AI,2026-12-29,price 2026-12-28 83.26,83.26,Cloud growth; labs loss reduction; investment book value,T167.082; T167.116; valuations/BABA/2026-12-29
+9988.HK,Alibaba,user_requested_screen,machine_dcf,询问筛选遗漏，未发现本人结论,screen DCF 2026-12-28,machine,2026-12-28,machine only,81.2 HKD,Cloud and investment holdings,T006; dcf.csv
+BABA,Alibaba ADR,daily_monitor,sotp,user asked BABA valuation and PDD vs BABA investment assets; 2026-12-29 added to daily monitor,AI SOTP 2026-12-29 Bear/Base/Bull 103.21 / 142.36 / 189.39; checks passed,AI,2026-12-29,price 2026-12-28 83.26,83.26,Cloud growth; labs loss reduction; investment book value,T167.082; T167.116; valuations/BABA/2026-12-29; H §9 撤回仅限09-13旧版
 600519.SS,Kweichow Moutai,user_requested_screen,machine_dcf,same,screen DCF 2026-12-28,machine,2026-12-28,machine only,1528 CNY,Channel inventory and wholesale price,T006; dcf.csv
 YMM,Full Truck Alliance,daily_monitor,fcff,user asked why Full Truck missing from screen; 2026-12-29 added to daily monitor,AI FCFF 2026-12-29 Bear/Base/Bull 9.60 / 11.35 / 13.33; checks passed,AI,2026-12-29,price 2026-12-28 8.88,8.88,Margin durability after credit-book shrink,T006.017; user 2026-12-29; valuations/YMM/2026-12-29
 NTES,NetEase ADR,daily_monitor,fcff,2026-12-29 added to daily monitor; no user conclusion found,AI FCFF 2026-12-29 Bear/Base/Bull 110.95 / 138.19 / 169.35; checks passed,AI,2026-12-29,ADR price 2026-12-28 111.00; HK 173.8 HKD,111.00,Games growth and 35% margin durability,user 2026-12-29; valuations/NTES/2026-12-29
 VIPS,Vipshop,daily_monitor,fcff,2026-12-29 added to daily monitor; no user conclusion found,AI FCFF 2026-12-29 Bear/Base/Bull 24.20 / 31.07 / 38.59; reverse growth check failed,AI,2026-12-29,price 2026-12-28 11.65,11.65,Whether ~8% GAAP margin can last; market implies ~1.1% margin,user 2026-12-29; valuations/VIPS/2026-12-29
 UBER,Uber,daily_monitor,fcff,user asked UBER valuation; 2026-12-29 added to daily monitor,AI FCFF 2026-12-29 Bear/Base/Bull 29.68 / 46.96 / 66.14; checks passed,AI,2026-12-29,price 2026-12-28 60.86,60.86,Margin path to 15% and growth after UK model change,T167.176; user 2026-12-29; valuations/UBER/2026-12-29
 BIDU,Baidu ADR,daily_monitor,fcff,2026-12-29 added to daily monitor; no user conclusion found,AI FCFF 2026-12-29 Bear/Base/Bull 86.59 / 108.01 / 128.20; reverse failed because price is below net-cash bridge,AI,2026-12-29,ADR price 2026-12-28 60.90; HK 59.45 HKD,60.90,Cash accessibility; ads decline vs cloud; iQIYI NCI,user 2026-12-29; valuations/BIDU/2026-12-29
+STX,Seagate 希捷,historical_research,historical_model,未发现本人结论,USD 117 / 343 / 919,AI,2026-10-07,历史记录，未更新报价,unknown,近线硬盘供需与周期利润率,H §2–3
+LRCX,Lam Research,historical_research,historical_model,未发现本人结论,USD 47 / 107 / 220,AI,2026-09-27,历史记录，未更新报价,unknown,刻蚀设备订单与存储资本支出,H §2–3
+YMTC,长江存储,historical_research,historical_model,未发现本人结论,CNY 11.5 / 35.4 / 84.3,AI,2026-10-11,历史记录，未更新报价,unknown,发行后股本及募资净额,H §2–3; H §9 撤回仅限09-13旧版
+2331.HK,李宁,historical_research,historical_model,未发现本人结论,HKD 12.3 / 25.7 / 40.9,AI,2026-10-04,历史记录，未更新报价,unknown,渠道库存与折扣压力,H §2–3
+1368.HK,特步,historical_research,historical_model,未发现本人结论,HKD 2.8 / 7.3 / 12.8,AI,2026-10-04,历史记录，未更新报价,unknown,渠道库存与折扣压力,H §2–3
+2020.HK,安踏体育,historical_research,historical_model,未发现本人结论,HKD 45.6 / 114.6 / 174.9,AI,2026-10-04,历史记录，未更新报价,unknown,渠道库存与折扣压力,H §2–3
+BLDR,Builders FirstSource,historical_research,historical_model,未发现本人结论,USD 0 / 59.92 / 134.70,AI,2026-11-22,历史记录，未更新报价,unknown,住宅新开工与正常利润率,H §2–3
+YUMC,百胜中国,historical_research,historical_model,未发现本人结论,USD 22.91 / 52.82 / 81.53,AI,2026-11-22,历史记录，未更新报价,unknown,开店回报与同店销售,H §2–3
+TDW,Tidewater,historical_research,historical_model,未发现本人结论,USD 12.78 / 51.20 / 96.90,AI,2026-11-22,历史记录，未更新报价,unknown,船舶日租金与维护开支,H §2–3
+VEEV,Veeva Systems,historical_research,historical_model,未发现本人结论,USD 114.35 / 192.66 / 298.92,AI,2026-11-22,历史记录，未更新报价,unknown,客户迁移及续约率,H §2–3
+CHD,Church & Dwight,historical_research,historical_model,未发现本人结论,USD 31.86 / 64.72 / 97.15,AI,2026-11-22,历史记录，未更新报价,unknown,提价与销量,H §2–3
+NKE,Nike,historical_research,historical_model,未发现本人结论,USD 9.05 / 24.79 / 45.43,AI,2026-10-04,历史记录，未更新报价,unknown,折扣与渠道修复,H §2–3
+EQR.AX,EQ Resources,historical_research,historical_model,未发现本人结论,AUD 0/0.04/0.25,AI,2026-08-09,历史记录，未更新报价,unknown,钨价、矿龄与产量,C 08-09
+AAOI,Applied Optoelectronics,historical_research,withdrawn,未发现本人结论,USD 11.58/47.76/137.59 已撤回,AI,2026-08-08,历史记录，未更新报价,unknown,客户集中及扩产效率,C 08-08; H §9 撤回仅限09-13旧版
+CHGG,Chegg,historical_research,historical_model,未发现本人结论,USD 0.10–0.30/0.72/2.69 反拆前,AI,2026-08-22,历史记录，未更新报价,unknown,转型能否覆盖重组成本,C 08-22
+BE,Bloom Energy,historical_research,withdrawn,未发现本人结论,USD 12/58/156 已撤回,AI,2026-08-25,历史记录，未更新报价,unknown,装机成本与成熟利润率,C 08-25; H §9 撤回仅限09-13旧版
+ANTHROPIC,Anthropic,historical_research,historical_model,未发现本人结论,经营价值 USD 近零/7300亿/2.04万亿，股权未定,AI,2026-10-02,历史记录，未更新报价,unknown,算力租赁与优先股条款,H §4 10-02
+BHP.AX,BHP,historical_research,historical_model,未发现本人结论,AUD 中周期 34.69–42.40,AI,2026-12-24,历史记录，未更新报价,unknown,铁矿石价格与维持资本支出,A 12-24
+CBA.AX,Commonwealth Bank,historical_research,historical_model,未发现本人结论,AUD 基准 86.31,AI,2026-12-24,历史记录，未更新报价,unknown,存款成本和长期 ROE,A 12-24
+600036.SS,招商银行,historical_research,historical_model,未发现本人结论,CNY 基准 60.26；H股 HKD 70.38,AI,2026-12-24,历史记录，未更新报价,unknown,净息差与信用成本,A 12-24
+1398.HK,工商银行,historical_research,historical_model,未发现本人结论,HKD 基准 11.25；A股 CNY 9.63,AI,2026-12-24,历史记录，未更新报价,unknown,资产质量与分红,A 12-24
+WES.AX,Wesfarmers,historical_research,historical_model,未发现本人结论,AUD 29.53/43.36/64.88,AI,2026-12-24,历史记录，未更新报价,unknown,零售利润率,A 12-24
+XYZ.AX,Block,historical_research,historical_model,未发现本人结论,AUD 39.92/96.25/173.63,AI,2026-12-24,历史记录，未更新报价,unknown,信贷损失与股权激励,A 12-24
+CUV.AX,Clinuvel,historical_research,historical_model,未发现本人结论,AUD 4.03/6.83/8.28,AI,2026-12-24,历史记录，未更新报价,unknown,核心药竞争,A 12-24
+JIN.AX,Jumbo Interactive,historical_research,historical_model,未发现本人结论,AUD 5.46/7.42/10.45,AI,2026-12-24,历史记录，未更新报价,unknown,国际并购回报,A 12-24
+JYC.AX,Joyce,historical_research,historical_model,未发现本人结论,AUD 2.73/4.34/6.38,AI,2026-12-24,历史记录，未更新报价,unknown,流动性与分红覆盖,A 12-24
+SIQ.AX,Smartgroup,historical_research,historical_model,未发现本人结论,AUD 基准 9.52,AI,2026-12-24,历史记录，未更新报价,unknown,电动车税收政策,A 12-24
+REA.AX,REA Group,historical_research,historical_model,未发现本人结论,AUD 96.97/128.48/169.30,AI,2026-12-24,历史记录，未更新报价,unknown,提价与软件资本化,A 12-24
+EDU.AX,EDU Holdings,historical_research,business_note,未发现本人结论,国际学生收入约九成,none,none,历史记录，未更新报价,unknown,毕业流失与新生签证,A 12-24
+DIGICOMM,Digicomm International,historical_research,business_note,未发现本人结论,AAOI 经销商，缺股本资料,none,none,历史记录，未更新报价,unknown,终端订单与库存,C 08-08
+TSLA,Tesla,historical_research,business_note,未发现本人结论,仅股东结构和批量测算,none,none,历史记录，未更新报价,unknown,13F 时滞与汽车现金流,C 12-14
+688521.SS,芯原股份,historical_research,business_note,未发现本人结论,定制与 IP 授权比较,none,none,历史记录，未更新报价,unknown,量产毛利和授权续约,C ARM 对比
+STRC,Strategy 优先股,historical_research,instrument,未发现本人结论,结构性收益讨论，无普通股估值,none,none,历史记录，未更新报价,unknown,派息覆盖与清偿顺序,F
+IREN,IREN,historical_research,business_note,未发现本人结论,电力与机房复用，旧估值撤回,none,none,历史记录，未更新报价,unknown,换代改造开支与电力利用率,G 12-22; H §9 撤回仅限09-13旧版
+SHAZ,SharonAI,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,预付款、合同交付与融资缺口,H §9
+603986.SS,兆易创新,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+ARM,Arm,historical_research,withdrawn,要求削减研发情景，未确认方向,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,许可费重谈与削减研发后的架构竞争,H §9
+CXMT,长鑫存储,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,上市稀释与周期毛利,H §9
+AMD,AMD,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+AVGO,Broadcom,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+CBRS,Cerebras,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+MRVL,Marvell,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+QCOM,Qualcomm,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+WDC,Western-Digital,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+TSM,TSMC,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核存储及半导体模型、股本与现金流后再启用,H §9
+BB,BlackBerry,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核互联网及软件模型、股本与现金流后再启用,H §9
+PLTR,Palantir,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核互联网及软件模型、股本与现金流后再启用,H §9
+RARE,Ultragenyx,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核生物医药模型、股本与现金流后再启用,H §9
+BCRX,BioCryst,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核生物医药模型、股本与现金流后再启用,H §9
+SPCX,SpaceX,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值；7.83 作废，54.11 仅批量,none,none,历史记录，未更新报价,unknown,复核航天模型、股本与现金流后再启用,H §9
+RKLB,Rocket-Lab,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核航天模型、股本与现金流后再启用,H §9
+9992.HK,泡泡玛特,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核其他模型、股本与现金流后再启用,H §9
+9984.T,SoftBank,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核其他模型、股本与现金流后再启用,H §9
+DELL,Dell,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核其他模型、股本与现金流后再启用,H §9
+NOK,Nokia,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核其他模型、股本与现金流后再启用,H §9
+RIVN,Rivian,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核其他模型、股本与现金流后再启用,H §9
+CATL,宁德时代,historical_research,withdrawn,未发现本人结论,09-13 已撤回，未采用旧值,none,none,历史记录，未更新报价,unknown,复核其他模型、股本与现金流后再启用,H §9

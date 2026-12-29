@@ -2,6 +2,10 @@
 
 先在标普 500、恒生指数和沪深 300 里找经营上站得住、价格上偏便宜的公司，再用反向 DCF 和同行比较判断便宜是否来自预期差。筛选结果是研究清单，不会自动变成单股估值假设或交易指令。
 
+## [00｜Chief of Staff · 投资研究工作台](research/universe/README.md)
+
+[研究台账](research/universe/universe.csv) · [本周任务与核验](research/universe/week1.md#滚动执行表) · [观点归属](research/universe/views.md) · [跟踪名单](research/coverage/watchlist.txt)
+
 ## 1. 离线试算
 
 需要 Python 3.10+，仅使用标准库。在仓库根目录运行以下命令。
@@ -62,4 +66,4 @@ python3 outputs/validate.py
 - 上游包括 SEC、Yahoo Finance、Finviz、TradingView 和 Stock Analysis。接口、覆盖范围和财报格式会变化。运行后请检查各市场实际报价日期、缺项和警告，尤其是节假日及停牌。
 - 银行监管快照、风险溢价、行业分类和 Damodaran 行业 β 需要定期人工维护。β 取 2026 年 1 月行业平均值，再按公司杠杆调整。低折现率会放大终值。估值均为研究情景，不构成交易指令。
 - 捡垃圾分数未经样本外收益回测。年度财务是可得修订数据，不能直接当作历史时点回测样本。
-- 本仓库不包含自动化调度、个人自选、笔记、历史数据缓存及生成的行情报告。澳股探索性研究未并入每日筛选。
+- 公开研究记录与跟踪名单保存在 research 目录。历史行情缓存及生成的行情报告未入库。澳股探索性研究未并入每日筛选。

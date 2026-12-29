@@ -18,7 +18,7 @@
 | [week1.md](week1.md) | 2026-12-29 起第一周任务，按潜在研究收益 / 时间成本排序 |
 | [sources.md](sources.md) | 本次盘点读过的来源，以及未能访问的来源 |
 | [runway-sprb-abvx-2026-12-29.md](runway-sprb-abvx-2026-12-29.md) | SPRB 与 ABVX 现金跑道和增发工具 |
-| [monitor-draft.md](monitor-draft.md) | 每日监控草案，待与用户定稿 |
+| [monitor-draft.md](monitor-draft.md) | 已写入跟踪列表的 13 家公司及观察条件 |
 
 公开跟踪列表仍以 [coverage/watchlist.txt](../coverage/watchlist.txt) 为准。2026-12-29 工作名单见 [monitor-draft.md](monitor-draft.md)。
 
@@ -36,3 +36,12 @@
 - Whale’s Tail 约 280 个批量初估，2026-12-08 审计结论是不能用于买卖或排序。
 - 每日筛选的机械 DCF 是研究清单，不是单股估值假设。
 - 历史估值按原日期保存。价格或财报更新后，必须重估才能比较。
+
+## 00｜Chief of Staff · 2026-12-29
+
+先看[本周执行表](week1.md#滚动执行表)，再查[台账](universe.csv)与[来源](sources.md)。116 条记录包括两地上市的阿里巴巴、单独讨论的 STRC 优先股、旧模型和浅观察记录。按 BABA 与 9988.HK 合并且剔除 STRC，得到 114 个公司研究或观察对象。SLS 已关闭。每日名单 13 家，独立于研究深度。
+
+- [历史机器筛选](screens.csv) 有 41 行 Whale’s Tail 样本及 60 行 value60，保留同一证券的不同场景。与主表有交集，不能相加。三列情景依表头顺序，破折号表示缺失。
+- [SEC 文件索引](sec-2026-12-29.csv) 包括 13 家跟踪公司及 TCOM、PDD。[模型检查与敏感性](week1.md#模型核验)记录失败和复算结果。
+- 主表三情景依次为悲观、基准、乐观。历史记录不代表通过现行九步检查。none 或 unknown 表示缺少可核实数值或日期。last_model_date 在早期笔记中可能仅指观察日期，以来源和深度为准。withdrawn 表示历史模型已撤回。
+- 维护时按证券代码更新，保留旧日期、币种、拆股口径和反证。仅将明确表态写入本人观点。监控名单单独维护，研究请求不会自动新增监控。新模型连同检查报告存入 valuations，未通过项逐项列出。
