@@ -1,0 +1,762 @@
+{
+  "record_version": "1.0.0",
+  "identity": {
+    "ticker": "BABA",
+    "market": "NYSE ADR",
+    "company": "Alibaba Group Holding Limited",
+    "currency": "USD",
+    "valuation_date": "2026-12-29",
+    "price": 83.26,
+    "price_date": "2026-12-28"
+  },
+  "tool": {
+    "name": "value_cashflows.py",
+    "version": "2.0.0"
+  },
+  "company_type": "holding",
+  "modules": [
+    "sum-of-parts"
+  ],
+  "sources": [
+    {
+      "input": "LTM revenue",
+      "value": 159383.0161665573,
+      "period": "FY2026-03-31 to LTM 2026-09-30",
+      "publication_date": "2026-11-25",
+      "url": "https://data.alibabagroup.com/ecms-files/1514386754/5448240a-cb3c-4903-89e9-6013ab725fe4/2026%20SEC%20Form%2020-F.pdf",
+      "kind": "derived"
+    },
+    {
+      "input": "cash",
+      "value": 59773.7576806061,
+      "period": "2026-09-30",
+      "publication_date": "2026-11-25",
+      "url": "https://www.alibabagroup.com/en-US/ir-financial-reports-quarterly-results",
+      "kind": "derived"
+    },
+    {
+      "input": "debt",
+      "value": 39851.01115552109,
+      "period": "2026-09-30",
+      "publication_date": "2026-11-25",
+      "url": "https://www.alibabagroup.com/en-US/ir-financial-reports-quarterly-results",
+      "kind": "derived"
+    },
+    {
+      "input": "shares",
+      "value": 2390.875,
+      "period": "quarter ended 2026-09-30",
+      "publication_date": "2026-11-25",
+      "url": "https://www.alibabagroup.com/en-US/ir-financial-reports-quarterly-results",
+      "kind": "derived"
+    },
+    {
+      "input": "investments",
+      "value": 98861.77891785481,
+      "period": "2026-09-30",
+      "publication_date": "2026-11-25",
+      "url": "https://www.alibabagroup.com/en-US/ir-financial-reports-quarterly-results",
+      "kind": "derived"
+    }
+  ],
+  "history": {
+    "period_basis": "fiscal",
+    "fiscal_year_end": "03-31",
+    "calendarized": false,
+    "source_period_labels": [
+      "FY 2026-03-31",
+      "H1 FY2027 2026-09-30",
+      "H1 FY2026 2025-09-30"
+    ],
+    "revenue": 159383.0161665573,
+    "ebit": 8064.487263616298,
+    "tax": 1451.6077074509335,
+    "cash": 59773.7576806061,
+    "debt": 39851.01115552109,
+    "shares": 2390.875
+  },
+  "assumptions": {
+    "facts": [
+      {
+        "item": "LTM revenue RMB million",
+        "value": 1068695
+      },
+      {
+        "item": "LTM GAAP operating income RMB million",
+        "value": 54074
+      },
+      {
+        "item": "H1 FY2027 commerce adjusted EBITA RMB million",
+        "value": 78600
+      },
+      {
+        "item": "H1 FY2027 cloud adjusted EBITA RMB million",
+        "value": 14466
+      },
+      {
+        "item": "H1 FY2027 labs adjusted EBITA RMB million",
+        "value": -24364
+      },
+      {
+        "item": "ADS ratio",
+        "value": "1 ADS = 8 ordinary shares"
+      }
+    ],
+    "guidance": [],
+    "assumptions": [
+      {
+        "item": "USD/CNY",
+        "value": 6.7052
+      },
+      {
+        "item": "investments carried at book",
+        "value": 98861.77891785481
+      },
+      {
+        "item": "base segment paths",
+        "value": [
+          {
+            "name": "E-commerce",
+            "revenue": 108159.58570553249,
+            "growth": [
+              0.05,
+              0.045,
+              0.04,
+              0.035,
+              0.03
+            ],
+            "margin": [
+              0.17,
+              0.175,
+              0.18,
+              0.18,
+              0.18
+            ],
+            "tax": 0.18,
+            "stc": 2.4
+          },
+          {
+            "name": "Cloud",
+            "revenue": 32264.568375018567,
+            "growth": [
+              0.28,
+              0.22,
+              0.18,
+              0.14,
+              0.1
+            ],
+            "margin": [
+              0.11,
+              0.12,
+              0.13,
+              0.14,
+              0.15
+            ],
+            "tax": 0.18,
+            "stc": 1.3
+          },
+          {
+            "name": "Labs",
+            "revenue": 2292.2263959329066,
+            "growth": [
+              0.25,
+              0.2,
+              0.16,
+              0.12,
+              0.1
+            ],
+            "margin": [
+              -1.4,
+              -0.8,
+              -0.35,
+              -0.08,
+              0.04
+            ],
+            "tax": 0.18,
+            "stc": 1.6
+          },
+          {
+            "name": "Others",
+            "revenue": 16666.63569007334,
+            "growth": [
+              0.02,
+              0.025,
+              0.03,
+              0.03,
+              0.03
+            ],
+            "margin": [
+              -0.06,
+              -0.03,
+              0.0,
+              0.02,
+              0.03
+            ],
+            "tax": 0.18,
+            "stc": 1.8
+          }
+        ]
+      },
+      {
+        "item": "WACC USD",
+        "value": 0.105
+      }
+    ]
+  },
+  "bridge_policy": {
+    "cashflow_basis": "fcff",
+    "share_basis": "basic",
+    "option_treatment": "none",
+    "lease_treatment": "rent_in_ebit",
+    "lease_adjusted_ebit": false,
+    "lease_debt": 0,
+    "sbc_treatment": "expensed",
+    "cash_in_operating_forecast": false,
+    "debt_service_in_operating_forecast": false
+  },
+  "discount": {
+    "origin": "2026-12-29",
+    "first_cashflow_time": 1,
+    "updated_for_valuation_date": true
+  },
+  "model_input": {
+    "company": "Alibaba Group Holding Limited",
+    "valuation_date": "2026-12-29",
+    "currency": "USD",
+    "units": "millions",
+    "shares": 2390.875,
+    "cashflow_basis": "fcff",
+    "scenarios": [
+      {
+        "name": "Bear",
+        "branches": [
+          {
+            "name": "Going concern SOTP",
+            "probability": 1,
+            "wacc": 0.115,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": 2657.939646361732
+              },
+              {
+                "time": 2,
+                "amount": 6714.145738373772
+              },
+              {
+                "time": 3,
+                "amount": 10224.786183715389
+              },
+              {
+                "time": 4,
+                "amount": 13648.463496876304
+              },
+              {
+                "time": 5,
+                "amount": 18327.26217672289
+              }
+            ],
+            "terminal": {
+              "next_cashflow": 16837.974470871948,
+              "growth": 0.02,
+              "discount_rate": 0.115,
+              "reinvestment_explanation": "Each part already deducts g / ROIC reinvestment from next-year NOPAT."
+            },
+            "equity_bridge": {
+              "cash": 59773.7576806061,
+              "cross_holdings": 98861.77891785481,
+              "debt": 39851.01115552109,
+              "minority_interest": 9506.651554017777,
+              "other_claims": 0,
+              "option_value": 0
+            },
+            "adjustment_explanation": "Segment FCFF is unlevered. Parent cash, investments, debt, and minority interest are bridged once after summing parts."
+          }
+        ]
+      },
+      {
+        "name": "Base",
+        "branches": [
+          {
+            "name": "Going concern SOTP",
+            "probability": 1,
+            "wacc": 0.105,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": 4812.397490687617
+              },
+              {
+                "time": 2,
+                "amount": 9126.194339331028
+              },
+              {
+                "time": 3,
+                "amount": 14358.441046321339
+              },
+              {
+                "time": 4,
+                "amount": 19184.059903281428
+              },
+              {
+                "time": 5,
+                "amount": 26075.064317515775
+              }
+            ],
+            "terminal": {
+              "next_cashflow": 23711.332221929653,
+              "growth": 0.025,
+              "discount_rate": 0.105,
+              "reinvestment_explanation": "Each part already deducts g / ROIC reinvestment from next-year NOPAT."
+            },
+            "equity_bridge": {
+              "cash": 59773.7576806061,
+              "cross_holdings": 98861.77891785481,
+              "debt": 39851.01115552109,
+              "minority_interest": 9506.651554017777,
+              "other_claims": 0,
+              "option_value": 0
+            },
+            "adjustment_explanation": "Segment FCFF is unlevered. Parent cash, investments, debt, and minority interest are bridged once after summing parts."
+          }
+        ]
+      },
+      {
+        "name": "Bull",
+        "branches": [
+          {
+            "name": "Going concern SOTP",
+            "probability": 1,
+            "wacc": 0.098,
+            "cashflows": [
+              {
+                "time": 1,
+                "amount": 6802.8031466117445
+              },
+              {
+                "time": 2,
+                "amount": 12725.868692408529
+              },
+              {
+                "time": 3,
+                "amount": 19366.731175830286
+              },
+              {
+                "time": 4,
+                "amount": 24359.6271338939
+              },
+              {
+                "time": 5,
+                "amount": 32926.230693134596
+              }
+            ],
+            "terminal": {
+              "next_cashflow": 29816.514953566228,
+              "growth": 0.03,
+              "discount_rate": 0.098,
+              "reinvestment_explanation": "Each part already deducts g / ROIC reinvestment from next-year NOPAT."
+            },
+            "equity_bridge": {
+              "cash": 59773.7576806061,
+              "cross_holdings": 98861.77891785481,
+              "debt": 39851.01115552109,
+              "minority_interest": 9506.651554017777,
+              "other_claims": 0,
+              "option_value": 0
+            },
+            "adjustment_explanation": "Segment FCFF is unlevered. Parent cash, investments, debt, and minority interest are bridged once after summing parts."
+          }
+        ]
+      }
+    ],
+    "notes": "SOTP: commerce, cloud, labs, and others valued separately, then parent cash, investments, debt, and NCI bridged once. Probability branches are not used as additive parts.",
+    "sources": [
+      {
+        "input": "LTM revenue",
+        "url": "https://www.alibabagroup.com/en-US/ir-financial-reports-quarterly-results",
+        "note": "FY2026 + H1 FY2027 - H1 FY2026, converted at 6.7052"
+      }
+    ]
+  },
+  "saved_output": {
+    "model": "Explicit cashflow / decision-tree",
+    "model_version": "2.0.0",
+    "company": "Alibaba Group Holding Limited",
+    "valuation_date": "2026-12-29",
+    "currency": "USD",
+    "units": "millions",
+    "cashflow_basis": "fcff",
+    "shares": 2390.875,
+    "sources": [
+      {
+        "input": "LTM revenue",
+        "url": "https://www.alibabagroup.com/en-US/ir-financial-reports-quarterly-results",
+        "note": "FY2026 + H1 FY2027 - H1 FY2026, converted at 6.7052"
+      }
+    ],
+    "scenario_results": [
+      {
+        "name": "Bear",
+        "branches": [
+          {
+            "name": "Going concern SOTP",
+            "probability": 1.0,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": 2657.9396463617,
+                "discount_factor": 1.115,
+                "present_value": 2383.8023734186
+              },
+              {
+                "time": 2.0,
+                "cashflow": 6714.1457383738,
+                "discount_factor": 1.243225,
+                "present_value": 5400.5877764474
+              },
+              {
+                "time": 3.0,
+                "cashflow": 10224.7861837154,
+                "discount_factor": 1.386195875,
+                "present_value": 7376.1481823161
+              },
+              {
+                "time": 4.0,
+                "cashflow": 13648.4634968763,
+                "discount_factor": 1.5456084006,
+                "present_value": 8830.4796294826
+              },
+              {
+                "time": 5.0,
+                "cashflow": 18327.2621767229,
+                "discount_factor": 1.7233533667,
+                "present_value": 10634.6513320425
+              }
+            ],
+            "terminal_present_value": 102847.0654716687,
+            "terminal_share": 0.748127006,
+            "cashflow_value": 137472.734765376,
+            "equity_bridge": {
+              "cash": 59773.7576806061,
+              "cross_holdings": 98861.7789178548,
+              "debt": 39851.0111555211,
+              "minority_interest": 9506.6515540178,
+              "other_claims": 0.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 246750.608654298,
+            "common_equity_value": 246750.608654298,
+            "value_per_share": 103.2051481798
+          }
+        ],
+        "expected_raw_equity_value": 246750.608654298,
+        "common_equity_value": 246750.608654298,
+        "value_per_share": 103.2051481798,
+        "diagnostics": [
+          "Branch probabilities are joint mutually exclusive outcomes, not independent per-drug probabilities. Cashflows must already include taxes, development costs and reinvestment.",
+          "The payoff floor is not a funding model or a guarantee of survival. Verify dated liquidity, debt maturity and new-investor claims before using the result."
+        ]
+      },
+      {
+        "name": "Base",
+        "branches": [
+          {
+            "name": "Going concern SOTP",
+            "probability": 1.0,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": 4812.3974906876,
+                "discount_factor": 1.105,
+                "present_value": 4355.110851301
+              },
+              {
+                "time": 2.0,
+                "cashflow": 9126.194339331,
+                "discount_factor": 1.221025,
+                "present_value": 7474.207603719
+              },
+              {
+                "time": 3.0,
+                "cashflow": 14358.4410463213,
+                "discount_factor": 1.349232625,
+                "present_value": 10641.9314062476
+              },
+              {
+                "time": 4.0,
+                "cashflow": 19184.0599032814,
+                "discount_factor": 1.4909020506,
+                "present_value": 12867.418013973
+              },
+              {
+                "time": 5.0,
+                "cashflow": 26075.0643175158,
+                "discount_factor": 1.6474467659,
+                "present_value": 15827.56108215
+              }
+            ],
+            "terminal_present_value": 179909.6996040981,
+            "terminal_share": 0.778573955,
+            "cashflow_value": 231075.9285614887,
+            "equity_bridge": {
+              "cash": 59773.7576806061,
+              "cross_holdings": 98861.7789178548,
+              "debt": 39851.0111555211,
+              "minority_interest": 9506.6515540178,
+              "other_claims": 0.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 340353.8024504108,
+            "common_equity_value": 340353.8024504108,
+            "value_per_share": 142.3553311865
+          }
+        ],
+        "expected_raw_equity_value": 340353.8024504108,
+        "common_equity_value": 340353.8024504108,
+        "value_per_share": 142.3553311865,
+        "diagnostics": [
+          "Branch probabilities are joint mutually exclusive outcomes, not independent per-drug probabilities. Cashflows must already include taxes, development costs and reinvestment.",
+          "The payoff floor is not a funding model or a guarantee of survival. Verify dated liquidity, debt maturity and new-investor claims before using the result."
+        ]
+      },
+      {
+        "name": "Bull",
+        "branches": [
+          {
+            "name": "Going concern SOTP",
+            "probability": 1.0,
+            "forecast": [
+              {
+                "time": 1.0,
+                "cashflow": 6802.8031466117,
+                "discount_factor": 1.098,
+                "present_value": 6195.6312810672
+              },
+              {
+                "time": 2.0,
+                "cashflow": 12725.8686924085,
+                "discount_factor": 1.205604,
+                "present_value": 10555.5959439489
+              },
+              {
+                "time": 3.0,
+                "cashflow": 19366.7311758303,
+                "discount_factor": 1.323753192,
+                "present_value": 14630.1676875052
+              },
+              {
+                "time": 4.0,
+                "cashflow": 24359.6271338939,
+                "discount_factor": 1.4534810048,
+                "present_value": 16759.5084168146
+              },
+              {
+                "time": 5.0,
+                "cashflow": 32926.2306931346,
+                "discount_factor": 1.5959221433,
+                "present_value": 20631.4768120824
+              }
+            ],
+            "terminal_present_value": 274749.0928213389,
+            "terminal_share": 0.7998018012,
+            "cashflow_value": 343521.4729627572,
+            "equity_bridge": {
+              "cash": 59773.7576806061,
+              "cross_holdings": 98861.7789178548,
+              "debt": 39851.0111555211,
+              "minority_interest": 9506.6515540178,
+              "other_claims": 0.0,
+              "option_value": 0.0
+            },
+            "raw_equity_value": 452799.3468516792,
+            "common_equity_value": 452799.3468516792,
+            "value_per_share": 189.3864576156
+          }
+        ],
+        "expected_raw_equity_value": 452799.3468516792,
+        "common_equity_value": 452799.3468516792,
+        "value_per_share": 189.3864576156,
+        "diagnostics": [
+          "Branch probabilities are joint mutually exclusive outcomes, not independent per-drug probabilities. Cashflows must already include taxes, development costs and reinvestment.",
+          "The payoff floor is not a funding model or a guarantee of survival. Verify dated liquidity, debt maturity and new-investor claims before using the result."
+        ]
+      }
+    ]
+  },
+  "sotp_detail": {
+    "Bear": {
+      "parts": [
+        {
+          "name": "E-commerce",
+          "fcff": [
+            11662.120507596459,
+            12612.481029662878,
+            13269.958648104304,
+            13732.486275631525,
+            13337.585077820388
+          ],
+          "next_cashflow": 11752.062354347525
+        },
+        {
+          "name": "Cloud",
+          "fcff": [
+            -2622.464117521509,
+            -1176.7017144642818,
+            -67.06900357252471,
+            1302.1447043604485,
+            4884.259943766525
+          ],
+          "next_cashflow": 4798.271471803835
+        },
+        {
+          "name": "Labs",
+          "fcff": [
+            -4955.793468006944,
+            -3739.6909574180063,
+            -2446.5451895108326,
+            -1192.528398568643,
+            11.401506806707133
+          ],
+          "next_cashflow": 49.75419283372152
+        },
+        {
+          "name": "Others",
+          "fcff": [
+            -1425.9232757062741,
+            -981.9426194068194,
+            -531.5582713055586,
+            -193.63908454702442,
+            94.01564832927059
+          ],
+          "next_cashflow": 237.88645188686556
+        }
+      ],
+      "summed_fcff": [
+        2657.939646361732,
+        6714.145738373772,
+        10224.786183715389,
+        13648.463496876304,
+        18327.26217672289
+      ],
+      "next_cashflow": 16837.974470871948
+    },
+    "Base": {
+      "parts": [
+        {
+          "name": "E-commerce",
+          "fcff": [
+            13701.926716141123,
+            15052.339703519332,
+            16417.61262821805,
+            17258.36472159969,
+            18050.235384183543
+          ],
+          "next_cashflow": 15759.197580545922
+        },
+        {
+          "name": "Cloud",
+          "fcff": [
+            -3263.8638816978755,
+            -2018.4745743602016,
+            -64.94155139781014,
+            2567.185260242336,
+            7736.4870180211265
+          ],
+          "next_cashflow": 7441.261038944352
+        },
+        {
+          "name": "Labs",
+          "fcff": [
+            -4369.556567247103,
+            -3094.505634509424,
+            -1695.1014197923846,
+            -636.5604390561523,
+            84.39451294644488
+          ],
+          "next_cashflow": 130.7848786509701
+        },
+        {
+          "name": "Others",
+          "fcff": [
+            -1256.1087765085274,
+            -813.1651553186791,
+            -299.1286107065146,
+            -4.9296395044441965,
+            203.9474023646635
+          ],
+          "next_cashflow": 380.0887237884108
+        }
+      ],
+      "summed_fcff": [
+        4812.397490687617,
+        9126.194339331028,
+        14358.441046321339,
+        19184.059903281428,
+        26075.064317515775
+      ],
+      "next_cashflow": 23711.332221929653
+    },
+    "Bull": {
+      "parts": [
+        {
+          "name": "E-commerce",
+          "fcff": [
+            15360.142124512968,
+            17256.541913343382,
+            19142.899833438176,
+            20166.232491200855,
+            21138.68387607292
+          ],
+          "next_cashflow": 18401.929749513907
+        },
+        {
+          "name": "Cloud",
+          "fcff": [
+            -4068.239426406094,
+            -1903.5726603336707,
+            1150.4906428446811,
+            4235.904433733049,
+            11149.784170776473
+          ],
+          "next_cashflow": 10555.86122456005
+        },
+        {
+          "name": "Labs",
+          "fcff": [
+            -3604.188915487447,
+            -2295.031002346754,
+            -938.0502350708662,
+            -211.82425041546927,
+            301.0595025083023
+          ],
+          "next_cashflow": 333.3057481989469
+        },
+        {
+          "name": "Others",
+          "fcff": [
+            -884.9106360076835,
+            -332.0695582544297,
+            11.390934618293898,
+            169.31445937546437,
+            336.70314377690715
+          ],
+          "next_cashflow": 525.4182312933267
+        }
+      ],
+      "summed_fcff": [
+        6802.8031466117445,
+        12725.868692408529,
+        19366.731175830286,
+        24359.6271338939,
+        32926.230693134596
+      ],
+      "next_cashflow": 29816.514953566228
+    }
+  },
+  "human_judgment": {
+    "key_assumptions_reviewed": false,
+    "notes": "AI computed SOTP. The user decides whether cloud growth, commerce margin, and AI lab loss reduction are credible. Investment book value is not a user-approved fair value."
+  },
+  "change_explanation": "no_previous_model",
+  "notes": "2026-09-13 withdrawn SOTP target is historical and is not a saved valuations/ record."
+}

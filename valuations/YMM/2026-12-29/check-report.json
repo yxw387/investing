@@ -1,0 +1,127 @@
+{
+  "record": "/Users/yxw/Documents/Codex/2026-12-15/ni/investing/valuations/YMM/2026-12-29/record.json",
+  "company": "Full Truck Alliance Co. Ltd.",
+  "tool": {
+    "name": "value_fcff.py",
+    "version": "2.0.0"
+  },
+  "value_per_share": 11.3473041996,
+  "passed": true,
+  "failed": [],
+  "checks": [
+    {
+      "name": "identity",
+      "passed": true,
+      "required": true,
+      "detail": "YMM NYSE ADR USD 2026-12-29"
+    },
+    {
+      "name": "tool",
+      "passed": true,
+      "required": true,
+      "detail": "value_fcff.py 2.0.0"
+    },
+    {
+      "name": "sources",
+      "passed": true,
+      "required": true,
+      "detail": "4 sourced inputs with periods"
+    },
+    {
+      "name": "history",
+      "passed": true,
+      "required": true,
+      "detail": "history identities match the model base"
+    },
+    {
+      "name": "assumptions",
+      "passed": true,
+      "required": true,
+      "detail": "facts, guidance, and assumptions are separate"
+    },
+    {
+      "name": "company_modules",
+      "passed": true,
+      "required": true,
+      "detail": "operating: fcff, reverse-dcf, scenarios"
+    },
+    {
+      "name": "fcff_consistency",
+      "passed": true,
+      "required": true,
+      "detail": "independent recomputation matches the calculator"
+    },
+    {
+      "name": "wacc_vs_growth",
+      "passed": true,
+      "required": true,
+      "detail": "terminal growth is below WACC and not above the riskfree rate"
+    },
+    {
+      "name": "gordon_applicability",
+      "passed": true,
+      "required": true,
+      "detail": "perpetuity conditions hold"
+    },
+    {
+      "name": "cash_debt_double_count",
+      "passed": true,
+      "required": true,
+      "detail": "cash and debt are counted once"
+    },
+    {
+      "name": "dilution_double_count",
+      "passed": true,
+      "required": true,
+      "detail": "basic shares with none"
+    },
+    {
+      "name": "lease_double_count",
+      "passed": true,
+      "required": true,
+      "detail": "rent stays in EBIT and lease debt is not deducted"
+    },
+    {
+      "name": "sbc_dilution",
+      "passed": true,
+      "required": true,
+      "detail": "SBC is expensed and dilution treatment is consistent"
+    },
+    {
+      "name": "fiscal_vs_calendar",
+      "passed": true,
+      "required": true,
+      "detail": "fiscal periods ending 12-31"
+    },
+    {
+      "name": "discount_timing",
+      "passed": true,
+      "required": true,
+      "detail": "cashflows discounted from 2026-12-29"
+    },
+    {
+      "name": "scenario_consistency",
+      "passed": true,
+      "required": true,
+      "detail": "scenarios are internally consistent"
+    },
+    {
+      "name": "reverse_valuation",
+      "passed": true,
+      "required": true,
+      "detail": "growth shift -0.121082 recovers 8.8800"
+    },
+    {
+      "name": "reproducible",
+      "passed": true,
+      "required": true,
+      "detail": "repeated run value_per_share 11.3473041996"
+    },
+    {
+      "name": "previous_comparison",
+      "passed": true,
+      "required": false,
+      "detail": "no_previous_model"
+    }
+  ]
+}
