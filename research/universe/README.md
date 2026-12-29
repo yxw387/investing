@@ -20,7 +20,7 @@
 | [runway-sprb-abvx-2026-12-29.md](runway-sprb-abvx-2026-12-29.md) | SPRB 与 ABVX 现金跑道和增发工具 |
 | [monitor-draft.md](monitor-draft.md) | 每日监控草案，待与用户定稿 |
 
-公开跟踪列表仍以 [coverage/watchlist.txt](../coverage/watchlist.txt) 为准。每日监控名单待与用户一起定稿。
+公开跟踪列表仍以 [coverage/watchlist.txt](../coverage/watchlist.txt) 为准。2026-12-29 工作名单见 [monitor-draft.md](monitor-draft.md)。
 
 ## 分层
 

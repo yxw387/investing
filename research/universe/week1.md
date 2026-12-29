@@ -30,6 +30,7 @@
 10. 更新优先名单 12-28 收盘价：NVDA 141.85，MRNA 234.82，TME 10.33，PDD 89.34，TCOM 42.71，SNDK 87.70，QURE 18.73，SLS 9.77，SPRB 34.21，ABVX 80.24。
 11. 记录用户 12-29 决定：放弃 SLS；TME 冻结继续；AI/DRAM 由研究侧判断；每日监控一起创建。
 12. 核对 SPRB / ABVX 现金跑道和增发工具，见 runway-sprb-abvx-2026-12-29.md。
+13. 用户加入满帮、网易、唯品会、Uber、BABA、BIDU。GitHub 跟踪列表已写入这 6 家，并保留原 3 家及 QURE、SPRB、ABVX、TME。
 
 ## 本周不做
 
