@@ -14,3 +14,9 @@ python3 research/monitor.py --list
 首次成功抓取每个 CIK 时建立基线，此后按 accession 去重。支持 8-K、10-Q、10-K、6-K、20-F、40-F、13F-HR 及 /A。只覆盖 SEC submissions 的 recent 区段，不补全历史。失败项输出到标准错误并返回非零，重跑即可；未复核清单持久化在 inbox.sqlite。阅读原件并核实影响后执行 `python3 research/monitor.py --ack 申报编号`。同一编号对应多条待复核记录时会一并标记；已经复核过的编号可以重复执行。命令单次运行，未设置云端调度，不发送消息或自动改估值。离线测试可用 --fixtures 目录，文件名为 CIK 加十位数字及 .json，状态隔离在该目录 sandbox 下。
 
 离线验证：运行 `python3 .cursor/skills/verify-investing/control-investing test`。
+
+## 0.3 · 本地 13F 与美股筛选交叉查询
+
+在根目录运行 `python3 research/overlap.py /path/to/dist/data --period YYYY-MM-DD`。输入为本人有权使用的 Whale’s Tail 数据目录及 outputs/screen.csv，日期为季度末。输出 work/research/overlap.json，失败保留前版。请将输入和生成结果保留在本地。
+
+只统计两季核验通过的 Holding / SH，合并同机构同证券记录，排除无匹配及多 CUSIP 代码。仅接收同日美股快照，日期不得早于最晚申报日。both 表示 alpha_rank 有值且至少两家机构新披露或股数增加。未匹配不表示零持仓。未全面校正拆股等事件，不适用于回测。运行仓库控制脚本 test 进行验证。
