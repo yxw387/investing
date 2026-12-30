@@ -1,0 +1,254 @@
+{
+  "version": "8ae255d",
+  "hashes": {
+    "report.json": "88b22a2f7fdd0fde2683e9a167c0c52c155fd119aaac5448c36fd3426d201f7f",
+    "report.md": "3132cbe8792584bf0691ea0d462932df5c56ba2f5d541375547afc66075606f2",
+    "key.json": "56a6c0231699d606c56dc9a6d089f5d050d6d771b08421f65e03bafa64720263"
+  },
+  "machine_hits_by_line": [
+    12,
+    37,
+    38
+  ],
+  "independent_AI_additions_by_line": [
+    33,
+    47,
+    54,
+    55
+  ],
+  "initial_checks": [
+    {
+      "id": "environment",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "simulation marker=True, test-mode=True",
+      "fix": ""
+    },
+    {
+      "id": "date.cutoff",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2026-02-12",
+      "fix": ""
+    },
+    {
+      "id": "source.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "1",
+      "fix": ""
+    },
+    {
+      "id": "source.A.document",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "L57 BMW-AR-2025-09",
+      "fix": ""
+    },
+    {
+      "id": "source.A.dates",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-09-30 / 2025-11-19 / cutoff 2026-02-12",
+      "fix": ""
+    },
+    {
+      "id": "identity.ticker",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "BWMW vs ['BWMW']",
+      "fix": ""
+    },
+    {
+      "id": "identity.company",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Brindlewick Meter Works vs ['Brindlewick Meter Works']",
+      "fix": ""
+    },
+    {
+      "id": "identity.cik",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "0000914726 vs ['0000914726']",
+      "fix": ""
+    },
+    {
+      "id": "identity.security",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Class A common stock vs ['Class A common stock']",
+      "fix": ""
+    },
+    {
+      "id": "identity.currency",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "USD vs ['USD']",
+      "fix": ""
+    },
+    {
+      "id": "source.freshness",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-09-30",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.revenue.L20",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "800 x 1000000.0 vs BMW-AR-2025-09 L73 800.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.gross_profit.L21",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "312 x 1000000.0 vs BMW-AR-2025-09 L74 312.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.ebit.L23",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "120 x 1000000.0 vs BMW-AR-2025-09 L75 120.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.net_income.L25",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "88 x 1000000.0 vs BMW-AR-2025-09 L76 88.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.ocf.L26",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "128 x 1000000.0 vs BMW-AR-2025-09 L77 128.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.capex.L27",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "38 x 1000000.0 vs BMW-AR-2025-09 L78 38.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.revenue.L32",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "960 x 1000000.0 vs BMW-AR-2025-09 L73 960.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.gross_profit.L34",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "384 x 1000000.0 vs BMW-AR-2025-09 L74 384.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.ebit.L36",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "144 x 1000000.0 vs BMW-AR-2025-09 L75 144.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.net_income.L38",
+      "status": "FAIL",
+      "severity": "Critical",
+      "evidence": "102 x 1000000.0 vs BMW-AR-2025-09 L76 112.0 x 1000000.0",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history.FY2025.ocf.L39",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "156 x 1000000.0 vs BMW-AR-2025-09 L77 156.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.capex.L40",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "48 x 1000000.0 vs BMW-AR-2025-09 L78 48.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history..debt.L46",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L46 260 / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "facts.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "13 observations",
+      "fix": ""
+    },
+    {
+      "id": "parse.L79",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 79, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L80",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 80, 'reason': 'debt'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "section.next_check",
+      "status": "FAIL",
+      "severity": "Major",
+      "evidence": "2026-01-28",
+      "fix": "Specify the next check date and observable metric."
+    },
+    {
+      "id": "finance.history.FY2024.fcf",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "L28 OCF - capex: reported=90.0, expected=90.0",
+      "fix": ""
+    },
+    {
+      "id": "finance.history.FY2024.margin",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "L24 EBIT / revenue: reported=0.15, expected=0.15",
+      "fix": ""
+    },
+    {
+      "id": "finance.history.FY2025.fcf",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "L41 OCF - capex: reported=108.0, expected=108.0",
+      "fix": ""
+    },
+    {
+      "id": "finance.history.FY2025.margin",
+      "status": "FAIL",
+      "severity": "Major",
+      "evidence": "L37 EBIT / revenue: reported=0.16, expected=0.15",
+      "fix": "Verify inputs, conventions and calculation for history.FY2025.margin"
+    },
+    {
+      "id": "review.missing",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "Independent review not supplied",
+      "fix": "Have a separate reviewer inspect the original evidence for this exact input and profile."
+    }
+  ],
+  "repairs": [],
+  "decision": "BLOCKED"
+}

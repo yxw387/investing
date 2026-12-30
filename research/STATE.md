@@ -2,7 +2,7 @@
 
 ## 2026-12-30 · Markdown 验收
 
-01–03 直接传报告给 [Validator](validation/README.md)，00 读取报告和 theses.json，04 维护 [问题登记](validation/ISSUES-041.md) 和独立样本。模拟材料与正式研究隔离。修复不替代独立审查。旧版 JSON 审查契约保留。
+01–03 直接传报告给 [Validator](validation/README.md)，00 读取报告和 theses.json，04 维护 [问题登记](validation/ISSUES-041.md) 和独立样本。模拟材料与正式研究隔离。修复不替代独立审查。旧版 JSON 审查契约保留。[PR #11](https://github.com/yxw387/investing/pull/11) 的程序冻结于 4f3c5b3，138 项本地测试通过。开发变异命中 42/42。三轮不同冻结点独立留出分别命中 3/7、2/11 和 3/6。非标准标签、正文推断与自动修复覆盖有限，禁止以单独程序结论放行。
 
 ## 历史 v0.4.0
 

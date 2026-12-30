@@ -1,0 +1,197 @@
+{
+  "version": "4f3c5b3",
+  "hashes": {
+    "report.json": "199610f2e33c42b3822948a5cabef385f06ccb2aeb5acaa46d974699cf99bc87",
+    "report.md": "073322b9895f255c054ce8fa7cf3543cbcfc6ae3d20123e759b3067d07d0741e",
+    "key.json": "ceeac22c8343ccfbad775a87ec401881090ea905288469dba663de32235a73f6"
+  },
+  "machine_hits_by_line": [
+    28,
+    40,
+    40
+  ],
+  "independent_AI_additions_by_line": [
+    18,
+    23,
+    35
+  ],
+  "initial_checks": [
+    {
+      "id": "environment",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "simulation marker=True, test-mode=True",
+      "fix": ""
+    },
+    {
+      "id": "date.cutoff",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2026-03-16",
+      "fix": ""
+    },
+    {
+      "id": "source.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "1",
+      "fix": ""
+    },
+    {
+      "id": "source.A.document",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "L44 NV-25",
+      "fix": ""
+    },
+    {
+      "id": "source.A.dates",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31 / 2026-03-16 / cutoff 2026-03-16",
+      "fix": ""
+    },
+    {
+      "id": "identity.ticker",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "NMVW vs ['NMVW']",
+      "fix": ""
+    },
+    {
+      "id": "identity.company",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Northmere Valve Works, Inc. vs ['Northmere Valve Works, Inc.']",
+      "fix": ""
+    },
+    {
+      "id": "identity.cik",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "0001984376 vs ['0001984376']",
+      "fix": ""
+    },
+    {
+      "id": "identity.security",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Class A common stock vs ['Class A common stock']",
+      "fix": ""
+    },
+    {
+      "id": "identity.currency",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "USD vs ['USD']",
+      "fix": ""
+    },
+    {
+      "id": "source.freshness",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.cash.L27",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "61 x 1000000.0 vs NV-25 L73 61.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.cash.L27",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "43 x 1000000.0 vs NV-25 L72 43.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.debt.L28",
+      "status": "FAIL",
+      "severity": "Critical",
+      "evidence": "128 x 1000000.0 vs NV-25 L73 182.0 x 1000000.0",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history.FY2024.debt.L28",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "149 x 1000000.0 vs NV-25 L72 149.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.revenue.L39",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "640 x 1000000.0 vs NV-25 L60 640.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.ebit.L39",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "82 x 1000000.0 vs NV-25 L61 82.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.net_income.L39",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "52 x 1000000.0 vs NV-25 L62 52.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.revenue.L40",
+      "status": "FAIL",
+      "severity": "Critical",
+      "evidence": "792 x 1000000.0 vs NV-25 L60 729.0 x 1000000.0",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history.FY2025.ebit.L40",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "91 x 1000000.0 vs NV-25 L61 91.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.net_income.L40",
+      "status": "FAIL",
+      "severity": "Critical",
+      "evidence": "65 x 1000000.0 vs NV-25 L62 56.0 x 1000000.0",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "facts.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "10 observations",
+      "fix": ""
+    },
+    {
+      "id": "parse.L64",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 64, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "section.next_check",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "2026-05-18",
+      "fix": ""
+    },
+    {
+      "id": "review.missing",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "Independent review not supplied",
+      "fix": "Have a separate reviewer inspect the original evidence for this exact input and profile."
+    }
+  ],
+  "repairs": [],
+  "decision": "BLOCKED"
+}
