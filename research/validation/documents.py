@@ -98,7 +98,9 @@ def inspect(text, profile, evidence, assessment, test):
     machine = outcome(checks)
     digest = sha256(json.dumps([VERSION,text,profile,evidence,test],sort_keys=True,
                                allow_nan=False).encode()).hexdigest()
-    authors = re.findall(r'(?im)^[ \t]*(?:author|作者)[ \t]*[:：][ \t]*(.*)$',re.sub(r'[*`]', '',text))
+    end = doc['sources'][0]['line']-1 if doc['sources'] else None
+    body = '\n'.join(text.splitlines()[:end])
+    authors = re.findall(r'(?im)^[ \t]*(?:author|作者)[ \t]*[:：][ \t]*(.*)$',re.sub(r'[*`]', '',body))
     author = authors[0].strip() if len(authors)==1 else ('researcher' if test and not authors else '')
     if not author:
         checks.append(check('author',None,'Missing or ambiguous author','Identify the report author.','Critical'))

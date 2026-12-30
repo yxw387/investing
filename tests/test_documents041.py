@@ -123,3 +123,14 @@ class Documents(unittest.TestCase):
             self.assertEqual(len(log),[1,3,0][i])
         self.assertEqual([c['id'] for c in r['checks'] if c['status']!='PASS'],
                          ['section.next_check','review.missing'])
+
+    def test_period_units_and_author_context(self):
+        text = (DATA/'harbor.md').read_text()
+        for sample in (text.replace('were USD 2.10','were USD 2.10m'),
+                       text.replace('FY2025','2026Q4').replace('Issuer:', 'Fiscal Period: FY2025\nIssuer:')):
+            r,_,edits = inspect(sample,'quick-screen',{},None,True)
+            self.assertEqual(r['machine_decision'],'BLOCKED')
+            self.assertFalse(edits)
+        text = text.split('\n',1)[1].replace('Issuer:', 'Author: Bob\nIssuer:')
+        r,_,_ = inspect(text,'quick-screen',{},None,False)
+        self.assertIn('author',[c['id'] for c in r['checks'] if c['status']=='UNKNOWN'])

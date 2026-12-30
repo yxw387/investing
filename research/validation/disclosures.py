@@ -4,6 +4,7 @@ from hashlib import sha256
 from math import isclose
 import re
 
+from .markdown import _period
 from .rules import url_ok
 from .schema import IDENTITY, check, day, number, present, today
 
@@ -76,6 +77,9 @@ def reconcile(doc, evidence, test):
             metric, period = c['key'], c['period']
             if metric not in OBSERVED:
                 continue
+            if metric in ('price','eps','diluted_eps') and c.get('unit'):
+                add(prefix+'.per_share_unit.L'+str(c['line']),False,c['raw'])
+                continue
             if metric == 'price':
                 quote = day(c.get('price_date',s['published_at']))
                 valid_price = bool(quote and quote <= when and 0 <= (cutoff-quote).days <= 7)
@@ -89,7 +93,7 @@ def reconcile(doc, evidence, test):
             if year and int(year[1]) > (end or when).year+1:
                 add(prefix+'.future_period.'+period,False,f'{period} vs {end} / {when}')
                 continue
-            if year and int(year[1]) > (end or when).year and not s.get('period'):
+            if year and int(year[1]) > (end or when).year and _period(s.get('period') or '')!=period:
                 add(prefix+'.unconfirmed_period.'+period,None,'Provide the fiscal-year mapping.')
                 continue
             if metric != 'shares' and c.get('currency') and c['currency']!=meta.get('currency'):
@@ -142,6 +146,9 @@ def reconcile(doc, evidence, test):
             add(name,None,f"L{c['line']} {c['raw']} / {ref} missing or ambiguous")
             continue
         units = metric in ('price','eps','diluted_eps')
+        if units and c.get('unit'):
+            add(name+'.per_share_unit',False,c['raw'])
+            continue
         same = units or c['scale']==expected['scale']
         if not units and (not c.get('unit') or not expected.get('unit')):
             add(name+'.units',None,'Scale not explicitly disclosed')
