@@ -1,0 +1,35 @@
+{
+  "digest": "0b3473337c8a367ea78bc1a365226dced1dfbc2c9e27ac641ef1ab0b137ab983",
+  "reviewer": "codex-independent040",
+  "checked_at": "2026-12-30T05:48:52.554639+00:00",
+  "sources": {
+    "q1": {
+      "status": "verified",
+      "locator": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm 第1页 Quarterly Financial Results 的 FQ1-27 GAAP 稀释每股收益行及第4页合并利润表。",
+      "evidence": "申报索引 https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/0000723125-26-000042-index.htm 确认 CIK 0000723125，2026-12-17 收件。https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm 封面列明 Nasdaq 普通股 MU。附件 99.1 首段列明 Micron Technology, Inc. 财季截至 2026-12-03，两表均报 GAAP 稀释每股收益 41.19 美元。"
+    }
+  },
+  "claims": {
+    "eps": {
+      "status": "supported",
+      "evidence": "q1 两表均列 41.19 美元/股，每股金额无需百万倍缩放。基本每股收益 41.64 美元，非 GAAP 稀释每股收益 39.93 美元，口径已区分。"
+    },
+    "cycle": {
+      "status": "supported",
+      "evidence": "q1 列出的 GAAP 稀释每股收益从上年同期 4.60、前季 32.87 变为本季 41.19 美元。其余三个财季尚无实绩，单季无法确认全年水平。"
+    }
+  },
+  "topics": {
+    "support": "q1 支持当季数值和限制外推的推论，不能据此认定利润将下降。",
+    "negatives": "q1 第4页其他非经营净收益为 14.22 亿美元，前季为净支出 0.42 亿美元，延续性需单独核实。",
+    "bias": "支持高盈利持续的证据包括前季与本季 GAAP 毛利率连续超过 86%，以及次季强劲指引。两者仍不足以覆盖全年。",
+    "cycle": "q1 的 GAAP 毛利率由去年同期 56.0% 升至 86.7%，略低于前季 86.8%。本季净资本开支 117.3 亿美元，单季不足以定位售价及投资周期峰值。",
+    "guidance": "q1 第2页对 FY27 Q2 的 GAAP 稀释每股收益指引为 43.15 ± 1.00 美元，未当作实绩。",
+    "price": "本次只核对历史收益，未提供股价及回报模型，无法评判市场隐含预期。",
+    "assumptions": "未假定扩产后仍能维持增长和高毛利率，下一季需将出货量、售价和利润率合看。",
+    "double_count": "记录未将盈利增长或竞争优势计入估值参数，无重复计价环节。",
+    "loss": "若按高毛利长期持续定价，扩产后供给过剩、价格下跌且资本支出难回收，可能造成永久损失。下一季可先查售价和毛利率。",
+    "failure": "若公司更正本季利润或稀释股数，应重新核对 EPS。次季兑现指引会增强持续性证据，仍不能证明单季足以推断全年。"
+  },
+  "issues": []
+}

@@ -1,0 +1,50 @@
+"""Validate public submission packages or summarize the local acceptance queue."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+from .schema import PROFILES, load
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--out', type=Path, default=Path('work/validation'))
+    p.add_argument('--check',type=Path,help='Root of public submissions, one directory per record')
+    args = p.parse_args()
+    if not args.check:
+        latest = {}
+        for path in args.out.glob('run-*/report.json'):
+            r = load(path)
+            row = dict(decision=r['decision'],profile=r['profile'],created_at=r['created_at'],
+                       report=str(path),open=[dict(id=x['id'],severity=x['severity'],fix=x['fix'])
+                                             for x in r['unresolved']])
+            key = (r['digest'],r['profile']) if r['digest']!='unavailable' else (str(path),r['profile'])
+            if key not in latest or row['created_at'] > latest[key]['created_at']:
+                latest[key] = row
+        print(json.dumps(sorted(latest.values(),key=lambda r:r['created_at'],reverse=True),ensure_ascii=False))
+        return 0
+    blocked = False
+    for folder in sorted(args.check.iterdir()):
+        if not folder.is_dir() or folder.is_symlink():
+            print('Expected a submission directory:',folder,file=sys.stderr)
+            blocked = True
+            continue
+        try:
+            profile = (folder/'profile.txt').read_text().strip()
+            if profile not in PROFILES or any(x.is_symlink() for x in folder.iterdir()):
+                raise ValueError('Unknown profile or symbolic link')
+        except (ValueError,OSError) as error:
+            print(folder,error,file=sys.stderr)
+            blocked = True
+            continue
+        cmd = [sys.executable,'-m','research.validation','--profile',profile,'--out',str(args.out)]
+        for option, filename in [('input','record'),('evidence','evidence'),('review','review')]:
+            cmd.extend(['--'+option,str(folder/(filename+'.json'))])
+        if subprocess.run(cmd).returncode:
+            blocked = True
+    return int(blocked)
+
+
+if __name__=='__main__':
+    sys.exit(main())

@@ -1,0 +1,19 @@
+{
+ "digest":"500fa081e129070bde902799d2e96618033cc2375f7def0d4e4ef82b92426549",
+ "reviewer":"codex-independent-check040",
+ "checked_at":"2026-12-30T05:51:13Z",
+ "sources":{"q1":{"status":"verified","locator":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm Exhibit 99.1, Diluted earnings per share, FQ1-27 GAAP 与 FQ2-27 GAAP Outlook","evidence":"同一目录 mu-20261217.htm 封面列 MU 普通股，Item 2.02 确认 2026-12-17 公布截至 12 月 3 日季度业绩。附件列 GAAP 41.19、非 GAAP 39.93 美元。公司 IR 同日新闻稿亦仅列下季指引。"}},
+ "claims":{"eps":{"status":"supported","evidence":"q1 的 FQ1-27 GAAP 稀释 EPS 为 41.19 美元，每股数据不按百万放大。"},"cycle":{"status":"contradicted","evidence":"q1 将 43.15 ± 1.00 美元明确标为 FQ2-27 GAAP 指引。公告日未来三季均未结束，无法确认其实际 EPS。"}},
+ "topics":{
+ "support":"q1 支持第一财季业绩，第二财季只有预期区间。",
+ "negatives":"q1 前瞻声明警示实际结果可能偏离指引，区间下限无保证。",
+ "bias":"看多依据是次季指引下限 42.15 高于 41.19，但不能据此排除需求转弱。",
+ "cycle":"GAAP 稀释 EPS 从上年同期 4.60、上季 32.87 升至创纪录的 41.19 美元，尚不能判断峰值。",
+ "guidance":"次季 GAAP 指引中点 43.15，非 GAAP 43.50，均待实际披露。",
+ "price":"快筛未列股价或估值，无法推断市场预期及回报。",
+ "assumptions":"竞争者扩产可能压低售价，需同时跟踪出货和毛利率才能判断盈利持续性。",
+ "double_count":"无折现模型，若把指引当作独立实绩，将重复使用同一公告支撑增长。",
+ "loss":"当季净资本开支 117.3 亿美元，若新增产能投产时价格持续回落，回报不足可能导致减值。下季可先查毛利率和现金流。",
+ "failure":"公告内容已否定确认实绩的说法。若改成预测，未来三季任一 GAAP 稀释 EPS 不高于 41.19 美元即可证伪。"},
+ "issues":[{"target":"cycle","severity":"Major","problem":"把未来三个季度的盈利写成已经公告确认的实绩。","evidence":"q1 的 FQ2-27 GAAP Outlook 仅给出 43.15 ± 1.00 美元，未列后三季实际值。","impact":"夸大盈利持续性，可能使读者把单季高盈利当作已获多季验证的常态。","fix":"删除实绩断言，仅引用第二财季指引及其口径，待后续各季财报逐季验证。"}]
+}
