@@ -75,7 +75,7 @@ def reconcile(doc, evidence, test):
                 identities[field].add(v)
         for c in s['cells']:
             metric, period = c['key'], c['period']
-            if metric not in OBSERVED and not metric.startswith('component_'):
+            if metric not in ('outstanding','net_debt') and metric not in OBSERVED and not metric.startswith('component_'):
                 continue
             if metric in ('price','eps','diluted_eps') and c.get('unit'):
                 add(prefix+'.per_share_unit.L'+str(c['line']),False,c['raw'])
@@ -133,7 +133,9 @@ def reconcile(doc, evidence, test):
         add('source.freshness', 0 <= (cutoff-last).days <= (460 if latest else 155), last)
     count = 0
     for c in doc['cells']:
-        if c['scope'] not in ('history','base','output','market') or (c['key'] not in OBSERVED and not c['key'].startswith('component_')):
+        market_input = c['scope']=='market' and c['key'] in ('outstanding','net_debt')
+        if c['scope'] not in ('history','base','output','market') or (
+                not market_input and c['key'] not in OBSERVED and not c['key'].startswith('component_')):
             continue
         count += 1
         metric = c['key']
@@ -157,7 +159,7 @@ def reconcile(doc, evidence, test):
             same &= c['currency']==expected['currency']
         ok = same and isclose(c['value'],value,rel_tol=1e-9)
         add(name,ok,f"{c['raw']} x {c['scale']} vs {ref} L{expected['line']} {value} x {expected['scale']}")
-        if same and not ok and (metric in ('price','eps','diluted_eps') or (expected.get('unit') and c.get('unit'))):
+        if not market_input and same and not ok and (metric in ('price','eps','diluted_eps') or (expected.get('unit') and c.get('unit'))):
             edits.append(dict(c, value=value, reason=name))
     add('facts.coverage', True if count else None, f'{count} observations')
     unsafe = any(c['status'] in ('UNKNOWN','FAIL') and not c['id'].startswith(('fact.','identity.')) and not c['id'].endswith('.dates')

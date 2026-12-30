@@ -235,6 +235,9 @@ def parse(text: str) -> dict:
                 cc = currency
         cc = {"€": "EUR", "£": "GBP"}.get(cc, cc)
         units = (suffix or u or unit) if key in AMOUNTS or key.startswith("component_") else (suffix or None)
+        if key in ('eps','price','per_share','fair_value','weighted_value') and u:
+            units = u
+            value = None
         if suffix in ("%", "％") and key in AMOUNTS:
             value = None
         item = dict(key=key, raw=clean, value=value, start=start, end=start+len(clean),

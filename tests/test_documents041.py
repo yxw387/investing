@@ -143,3 +143,15 @@ class Documents(unittest.TestCase):
         self.assertTrue({'finance.market.market_cap','finance.market.ev',
                          'finance.history.FY2025.fcf','finance.history.FY2025.revenue_growth',
                          'fact.history.FY2024.net_income.L27','fact.history.FY2025.gross_profit.L25'} <= failures)
+
+    def test_market_provenance_and_eps_label(self):
+        text = (DATA/'harbor.md').read_text()
+        eps = text.replace('Annual diluted earnings per share for FY2025 were USD 2.10.',
+                           'FY2025 EPS (USD million): 2.10')
+        self.assertEqual(inspect(eps,'quick-screen',{},None,True)[0]['machine_decision'],'BLOCKED')
+        market = text.replace('## Valuation','## Valuation\nShares outstanding: 100\nNet debt: 10')
+        market += '\nShares outstanding: 50\nNet debt: 15\n'
+        r,_,_ = inspect(market,'quick-screen',{},None,True)
+        for field in ('outstanding','net_debt'):
+            self.assertTrue(any(c['id'].startswith('fact.market..'+field) and c['status']!='PASS'
+                                for c in r['checks']))
