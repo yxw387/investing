@@ -61,3 +61,7 @@ MU、SNDK、KIOXIA、SK hynix、ORCL、NBIS、CRWV、NVDA、MRNA、OABI、ABVX�
 ## 12-29 晚间估值
 
 用户要求重估 TME、PDD，并增加 MRNA、TWST、TSLA。沿用 TME 2031 年前收入冻结约束。[五份估值、分支概率与反推条件](five-2026-12-29.md)均属 AI 研究输出。
+
+## 12-29 利润率专项复核
+
+[研究判断及修订模型](../reviews/2026-12-29-pdd-tme.md)更新早先估值。AI 预计 PDD 常态营业利润率 20%–23%，TME 冻结期核心营业利润率 25%–26%。新基准分别为 138.96 和 12.22 美元/ADS。用户约束未变。
