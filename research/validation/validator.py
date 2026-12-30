@@ -70,6 +70,10 @@ def inspect(record, profile, evidence, assessment, path):
             checks.extend(fn())
         except (ValueError, TypeError, AttributeError, KeyError, IndexError, ArithmeticError, RecursionError) as err:
             checks.append(check(name+'.invalid', False, type(err).__name__, 'Correct malformed input.', 'Critical'))
+    if (record.get('simulated') or evidence.get('simulated')
+            or any(s.get('simulated') or str(s.get('document_id','')).upper().startswith('SIM-')
+                   for s in items(record.get('sources')))):
+        checks.append(check('environment',False,'Simulated JSON evidence','Isolate in Markdown test mode.','Critical'))
     if not native(record):
         run('record', lambda: structured(record,profile,evidence))
     run('model', lambda: model_checks(record,profile,path,evidence))

@@ -16,6 +16,8 @@ def main():
         latest = {}
         for path in args.out.glob('run-*/report.json'):
             r = load(path)
+            if r.get('environment') == 'simulation':
+                continue
             row = dict(decision=r['decision'],profile=r['profile'],created_at=r['created_at'],
                        report=str(path),open=[dict(id=x['id'],severity=x['severity'],fix=x['fix'])
                                              for x in r['unresolved']])
@@ -39,7 +41,14 @@ def main():
             blocked = True
             continue
         cmd = [sys.executable,'-m','research.validation','--profile',profile,'--out',str(args.out)]
+        if (folder/'record.md').is_file():
+            if (folder/'record.json').exists():
+                blocked = True
+                continue
+            cmd.extend(['--input',str(folder/'record.md')])
         for option, filename in [('input','record'),('evidence','evidence'),('review','review')]:
+            if option == 'input' and '--input' in cmd:
+                continue
             cmd.extend(['--'+option,str(folder/(filename+'.json'))])
         if subprocess.run(cmd).returncode:
             blocked = True

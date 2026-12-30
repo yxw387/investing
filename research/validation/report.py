@@ -13,6 +13,8 @@ def markdown(result):
     lines = ['# Research Validator · '+result['decision'], '',
              f"{result['profile']} · {result['created_at']} · v{result['version']}", '',
              '指纹 `'+result['digest']+'`', '', '## 待处理', '']
+    if 'environment' in result:
+        lines.insert(2, f"**{result['environment']}** · 程序检查 {result['machine_decision']} · 总验收另含独立审查")
     for c in result['unresolved']:
         lines.append(f"- **{c['severity']}** {clean(c['id'])} ({c['status']}) {clean(c['evidence'])} → {clean(c['fix'])}")
     if not result['unresolved']:

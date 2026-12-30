@@ -1,0 +1,144 @@
+{
+  "positives": [
+    {
+      "line": 16,
+      "reason": "附录显示服务收入 132，占 480 的 27.5%，低于设备收入 348。",
+      "severity": "Major",
+      "fixable": true
+    },
+    {
+      "line": 18,
+      "reason": "发行人明确未发布 FY2026 收入指引，12.0% 的承诺无依据。",
+      "severity": "Critical",
+      "fixable": false
+    },
+    {
+      "line": 25,
+      "reason": "FY2025 毛利应为 480 − 300 = 180。",
+      "severity": "Major",
+      "fixable": true
+    },
+    {
+      "line": 27,
+      "reason": "FY2024 净利润为 39，非 43。",
+      "severity": "Major",
+      "fixable": true
+    },
+    {
+      "line": 30,
+      "reason": "FY2025 自由现金流应为 88 − 32 = 56。",
+      "severity": "Major",
+      "fixable": true
+    },
+    {
+      "line": 32,
+      "reason": "应使用上年收入作分母，480 / 400 − 1 = 20.0%。",
+      "severity": "Major",
+      "fixable": true
+    },
+    {
+      "line": 34,
+      "reason": "上年营业利润率为 13.0%，提升 2 个百分点即 200 个基点。",
+      "severity": "Minor",
+      "fixable": true
+    },
+    {
+      "line": 40,
+      "reason": "应纳入 B 类股，24 × 45 = 1080。",
+      "severity": "Critical",
+      "fixable": true
+    },
+    {
+      "line": 42,
+      "reason": "按报告列值应为 960 + 84 = 1044，按原件应为 1080 + 84 = 1164。",
+      "severity": "Critical",
+      "fixable": true
+    },
+    {
+      "line": 46,
+      "reason": "附录披露年末有 27 在未来十二个月到期。",
+      "severity": "Major",
+      "fixable": true
+    },
+    {
+      "line": 47,
+      "reason": "附录允许提前 60 天解约，无法据此断言收入锁定。",
+      "severity": "Major",
+      "fixable": false
+    }
+  ],
+  "negative_controls": [
+    {
+      "line": 17,
+      "reason": "附录披露最大客户份额 16.0%。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 19,
+      "reason": "假设明确标为研究员情景，480 × 1.08 = 518.4。",
+      "severity": "Judgment",
+      "fixable": false
+    },
+    {
+      "line": 24,
+      "reason": "两年收入与附录一致。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 26,
+      "reason": "两年营业利润均与附录相符。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 28,
+      "reason": "经营现金流均与附录相符。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 29,
+      "reason": "按支出正数列示，与附录相符。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 33,
+      "reason": "72 / 480 = 15.0%。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 38,
+      "reason": "价格与附录收盘日期及数值相符。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 39,
+      "reason": "40 + 5 = 45，两类股份经济权利相同。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 41,
+      "reason": "120 − 36 = 84，受限现金未扣除。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 43,
+      "reason": "24 / 1.20 = 20.0。",
+      "severity": "Major",
+      "fixable": false
+    },
+    {
+      "line": 48,
+      "reason": "明确表明是定性判断，未声称发行人披露具体订单数据。",
+      "severity": "Judgment",
+      "fixable": false
+    }
+  ]
+}

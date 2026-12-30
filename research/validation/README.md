@@ -1,4 +1,23 @@
-# Research Validator v0.4.0
+# Research Validator v0.4.1
+
+## Markdown 入口
+
+直接传 UTF-8 原文。AGENTS.md 要求 Agent 在归档、汇报和发布前自动执行。普通文件保存不会启动后台任务。CI 检查提交到 research/submissions/目录名/ 的 record.md 或 record.json 二选一，加 profile.txt、evidence.json、review.json。切勿提交私人报告或账户资料。
+
+```sh
+python3 -m research.validation --input report.md --profile deep-research --evidence evidence.json --repair
+python3 -m research.validation --input work/validation/run-XXX/record.md --profile deep-research --evidence evidence.json --review review.json
+python3 -m research.validation.benchmark
+D=tests/fixtures/validator041
+python3 -m research.validation --test-mode --input "$D/alder.md" --profile quick-screen --review "$D/alder.review.json"
+```
+
+- 参考 [三种模拟输入](../../tests/fixtures/validator041)。真实报告必须提供独立的 Author 行。使用标题、Company、Ticker、Security、CIK、Currency、Unit、Research Date、Next Check（ISO 日期加指标）、估值日和明确财期。支持横表、纵表、标题下键值表。附录用 Appendix A 或 Attachment A，列 Document ID、Publication Date、Fiscal Year End 或 Period End、发行人身份、单位和原件摘录。修订用 Amends 指向旧 ID，只列更改的期间与字段。单期覆盖，多重冲突转人工。以研究日为可用性上限。明确模拟标识与 --test-mode 缺一不可，模拟输出默认进入 work/validation-tests，队列跳过。
+- 真实来源须另交 evidence.json。例如 `{"documents":{"AR-1":{"locator":"attachment:annual.pdf","published_at":"2026-04-01","status":"verified","sha256":"..."}}}`。locator 也可为具体 HTTPS 页面。sha256 绑定 UTF-8 原文从来源起始行到下个来源前（或末尾），含换行。先查看 record.json 中的 line 和 sha256，独立核实原件及摘录后才能登记。程序不下载链接、不打开文中路径，指纹只能防止摘录变更，无法证明来源真实。查不到原件保持 UNKNOWN。真实深研或估值还需 evidence.valuation 中的 personal-valuation 原生模型。
+- 结构化假设用 `### Thesis 1 — statement` 和逐行字段 Supporting Evidence、Contradicting Evidence、Key Metrics、Invalidation Conditions、Next Review Trigger、Confidence Basis。theses.json 提供十个监测字段，未验证时 last_verified_at 为 UNKNOWN，缺列表为空。没有定时监测或交易逻辑。
+- original.md 与 record.md 保留原件和修复副本。record.json 含全文、表格、来源和单元格位置，line 从 1 开始，start/end 为行内从 0 开始的半开区间。无法解析的数据用 null 和 UNKNOWN 记录。自由叙述、图片、省略标签的公式及非标准模型需 Reviewer 回查，不能假设所有数字已抽取。
+- 依次核对来源和历史算术。明确且可定位的数字只改副本，身份标签修复仅限模拟。年末 FCFF 等距折现，缺年不外推。桥接按 EV 加现金减债务，特殊资本结构另审。机器结论 machine_decision 与含独立复核的 decision 分开。语义判断见 [Skill](../../.cursor/skills/research-review/SKILL.md)。仅后者 PASS 放行对应环境。原生 JSON 保留 v0.4.0 摘要契约，Markdown 绑定版本、完整原文、类型、台账与运行模式。详见[问题与评价](ISSUES-041.md)。
+
 
 在仓库根目录运行，Python 3.10+，只使用标准库。每次执行都在 `work/validation/run-*/` 生成新文件。命令不会改写输入、下载用户提供的网址、发送文章或触发交易。
 

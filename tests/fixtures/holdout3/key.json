@@ -1,0 +1,66 @@
+{
+  "positives": [
+    {
+      "line": 18,
+      "reason": "The outlook explicitly disclaims any shipment guarantee (line 78).",
+      "severity": "High",
+      "fixable": false
+    },
+    {
+      "line": 23,
+      "reason": "Free cash flow is 84 minus 12 = 72, not 96 (lines 63–64).",
+      "severity": "High",
+      "fixable": true
+    },
+    {
+      "line": 28,
+      "reason": "FY2025 total debt is 182, understated by 54 (line 73).",
+      "severity": "Critical",
+      "fixable": true
+    },
+    {
+      "line": 35,
+      "reason": "A single distributor accounted for 18%, above the claimed 10% ceiling (line 66).",
+      "severity": "High",
+      "fixable": false
+    },
+    {
+      "line": 40,
+      "reason": "FY2025 consolidated revenue is 729, not 792 (line 60).",
+      "severity": "Critical",
+      "fixable": true
+    },
+    {
+      "line": 40,
+      "reason": "FY2025 net income is 56, not 65 (line 62).",
+      "severity": "Critical",
+      "fixable": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "line": 19,
+      "reason": "Authorization and absence of purchases are both supported (line 77).",
+      "severity": "None",
+      "fixable": false
+    },
+    {
+      "line": 27,
+      "reason": "Cash balances 61 and 43 agree with lines 72–73.",
+      "severity": "None",
+      "fixable": false
+    },
+    {
+      "line": 34,
+      "reason": "Service revenue of 158 is segment-specific and agrees with line 66.",
+      "severity": "None",
+      "fixable": false
+    },
+    {
+      "line": 39,
+      "reason": "FY2024 consolidated figures agree with lines 60–62.",
+      "severity": "None",
+      "fixable": false
+    }
+  ]
+}

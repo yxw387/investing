@@ -1,0 +1,244 @@
+{
+  "version": "c7c8e65",
+  "hashes": {
+    "report.json": "48dd315e195b56c9987a1a686a1c5f2eed4c250ccd9e3ed98145143319ce28cd",
+    "report.md": "4d95f6a2f9ffa01d2e28ca7041197b9efa5025e163ab06283a23c8cf4d8d4318",
+    "key.json": "87699a1e49a9d9a6771c9b9a4f3207720dde2043ade43b4dfb67c5f6bc82ac48"
+  },
+  "machine_hits_by_line": [
+    25,
+    27
+  ],
+  "independent_AI_additions_by_line": [
+    16,
+    18,
+    30,
+    32,
+    34,
+    40,
+    42,
+    46,
+    47
+  ],
+  "initial_checks": [
+    {
+      "id": "environment",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "simulation marker=True, test-mode=True",
+      "fix": ""
+    },
+    {
+      "id": "date.cutoff",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2026-05-19",
+      "fix": ""
+    },
+    {
+      "id": "source.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "1",
+      "fix": ""
+    },
+    {
+      "id": "source.A.document",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "L50 LQYV-20260519-IR07",
+      "fix": ""
+    },
+    {
+      "id": "source.A.dates",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31 / 2026-05-19 / cutoff 2026-05-19",
+      "fix": ""
+    },
+    {
+      "id": "identity.ticker",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "LQYV vs ['LQYV']",
+      "fix": ""
+    },
+    {
+      "id": "identity.company",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Lumenquay Instruments Inc. vs ['Lumenquay Instruments Inc.']",
+      "fix": ""
+    },
+    {
+      "id": "identity.cik",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "0009876142 vs ['0009876142']",
+      "fix": ""
+    },
+    {
+      "id": "identity.security",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Class A common stock vs ['Class A common stock']",
+      "fix": ""
+    },
+    {
+      "id": "identity.currency",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "USD vs ['USD']",
+      "fix": ""
+    },
+    {
+      "id": "source.freshness",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.revenue.L24",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "480 x 1000000.0 vs LQYV-20260519-IR07 L68 480.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.revenue.L24",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "400 x 1000000.0 vs LQYV-20260519-IR07 L68 400.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.gross_profit.L25",
+      "status": "FAIL",
+      "severity": "Critical",
+      "evidence": "198 x 1000000.0 vs LQYV-20260519-IR07 L72 180.0 x 1000000.0",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history.FY2024.gross_profit.L25",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "150 x 1000000.0 vs LQYV-20260519-IR07 L72 150.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.ebit.L26",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "72 x 1000000.0 vs LQYV-20260519-IR07 L73 72.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.ebit.L26",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "52 x 1000000.0 vs LQYV-20260519-IR07 L73 52.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.net_income.L27",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "54 x 1000000.0 vs LQYV-20260519-IR07 L74 54.0 x 1000000.0",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2024.net_income.L27",
+      "status": "FAIL",
+      "severity": "Critical",
+      "evidence": "43 x 1000000.0 vs LQYV-20260519-IR07 L74 39.0 x 1000000.0",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history.FY2025.ocf.L28",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L28 88 / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history.FY2024.ocf.L28",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L28 61 / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "facts.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "10 observations",
+      "fix": ""
+    },
+    {
+      "id": "parse.L29",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 29, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L30",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 30, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L69",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 69, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L70",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 70, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L71",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 71, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L76",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 76, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L77",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 77, 'reason': 'unmapped row'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "section.next_check",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "2026-08-13",
+      "fix": ""
+    },
+    {
+      "id": "review.missing",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "Independent review not supplied",
+      "fix": "Have a separate reviewer inspect the original evidence for this exact input and profile."
+    }
+  ],
+  "repairs": [],
+  "decision": "BLOCKED"
+}

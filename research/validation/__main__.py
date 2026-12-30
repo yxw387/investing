@@ -31,7 +31,13 @@ def main():
     p.add_argument('--evidence',type=Path)
     p.add_argument('--out',type=Path,default=Path('work/validation'))
     p.add_argument('--repair',action='store_true',help='Apply safe edits only to a separate output copy')
+    p.add_argument('--test-mode', action='store_true', help='Explicitly simulated Markdown only')
     args = p.parse_args()
+    document = args.input.suffix.lower() in ('.md', '.markdown')
+    if args.test_mode and not document:
+        p.error('test-mode requires Markdown')
+    if args.test_mode and args.out == Path('work/validation'):
+        args.out = Path('work/validation-tests')
     root = args.out
     root.mkdir(parents=True,exist_ok=True)
     # Always create a unique bundle, including when the caller repeats --out.
@@ -39,34 +45,38 @@ def main():
     attempts, repairs = [], []
     path = args.input.resolve()
     try:
-        record = load(path)
-        evidence = load(args.evidence) if args.evidence else {}
-        assessment = load(args.review) if args.review else None
-        write(folder/'original.json',record)
-        write(folder/'evidence.json',evidence)
-        if assessment is not None:
-            write(folder/'review.json',assessment)
-        for i in range(4):
-            result = inspect(record,args.profile,evidence,assessment,path)
-            attempts.append(result)
-            if not args.repair or i == 3 or result['decision'] == 'PASS':
-                break
-            corrected, edits = repair(record,evidence)
-            if not edits:
-                break
-            record = corrected
-            repairs.append(edits)
-        write(folder/'record.json',record)
-        fresh = recheck(load(folder/'record.json'),args.profile,load(folder/'evidence.json'),
-                        load(folder/'review.json') if assessment is not None else None,path)
-        if fresh != result:
-            fresh['checks'].append(check('reverification',False,'Independent run differed',
-                                         'Inspect both results before accepting.', 'Critical'))
-            fresh['decision']='BLOCKED'
+        if document:
+            from .documents import run
+            run(args, folder, attempts, repairs)
         else:
-            fresh['checks'].append(check('reverification',True,'Fresh Python process reproduced all checks.'))
-        attempts.append(fresh)
-    except (ValueError, OSError, TypeError, AttributeError, KeyError, RecursionError,
+            record = load(path)
+            evidence = load(args.evidence) if args.evidence else {}
+            assessment = load(args.review) if args.review else None
+            write(folder/'original.json',record)
+            write(folder/'evidence.json',evidence)
+            if assessment is not None:
+                write(folder/'review.json',assessment)
+            for i in range(4):
+                result = inspect(record,args.profile,evidence,assessment,path)
+                attempts.append(result)
+                if not args.repair or i == 3 or result['decision'] == 'PASS':
+                    break
+                corrected, edits = repair(record,evidence)
+                if not edits:
+                    break
+                record = corrected
+                repairs.append(edits)
+            write(folder/'record.json',record)
+            fresh = recheck(load(folder/'record.json'),args.profile,load(folder/'evidence.json'),
+                            load(folder/'review.json') if assessment is not None else None,path)
+            if fresh != result:
+                fresh['checks'].append(check('reverification',False,'Independent run differed',
+                                             'Inspect both results before accepting.', 'Critical'))
+                fresh['decision']='BLOCKED'
+            else:
+                fresh['checks'].append(check('reverification',True,'Fresh Python process reproduced all checks.'))
+            attempts.append(fresh)
+    except (ValueError, IndexError, OSError, TypeError, AttributeError, KeyError, RecursionError,
             ArithmeticError, subprocess.SubprocessError) as exc:
         unavailable = isinstance(exc,(OSError,subprocess.SubprocessError))
         error = check('input_or_runtime',None if unavailable else False, type(exc).__name__,
@@ -77,6 +87,10 @@ def main():
                   attempts=attempts,repairs=repairs,digest=final['digest'], decision=final['decision'],
                   exit_code=CODES[final['decision']], output=str(folder),
                   unresolved=[c for c in final['checks'] if c['status'] in ('FAIL','UNKNOWN')])
+    if document:
+        bundle.update(environment='simulation' if args.test_mode else 'research',
+                      machine_decision=final.get('machine_decision','BLOCKED'))
+        write(folder/'issues.json', bundle['unresolved'])
     write(folder/'report.json',bundle)
     (folder/'report.md').write_text(markdown(bundle),encoding='utf-8')
     print(json.dumps({k:v for k,v in bundle.items() if k not in ('attempts','repairs')},ensure_ascii=False))

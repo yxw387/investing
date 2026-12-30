@@ -12,7 +12,8 @@ PROFILES = {
     'earnings-update': ('changes', 'earnings_period', 'comparison'),
     'thesis-review': ('hypotheses', 'risks', 'changes', 'previous_thesis'),
 }
-VERSION = '0.4.0'
+VERSION = '0.4.1'
+JSON_REVIEW_CONTRACT = '0.4.0'  # unchanged JSON review payload
 IDENTITY = ('ticker', 'company', 'cik', 'security', 'currency')
 AGES = {'quarter': 155, 'annual': 460, 'ttm': 155, 'ytd': 155, 'instant': 155, 'price': 7}
 
@@ -54,7 +55,7 @@ def load(path):
 
 
 def digest(record, profile, evidence):
-    raw = json.dumps([VERSION, profile, record, evidence], sort_keys=True, allow_nan=False,
+    raw = json.dumps([JSON_REVIEW_CONTRACT, profile, record, evidence], sort_keys=True, allow_nan=False,
                      ensure_ascii=False, separators=(',', ':'))
     return sha256(raw.encode()).hexdigest()
 
