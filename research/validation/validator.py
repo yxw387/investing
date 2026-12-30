@@ -41,6 +41,13 @@ def model_checks(record, profile, path, evidence):
         yield check('model.date', bool(when and record.get('as_of') == when.isoformat()), when,
                     'Use the valuation date as the research cutoff.')
     for index, s in enumerate(items(model.get('sources')),1):
+        end, published = day(s.get('period')), day(s.get('publication_date'))
+        if end:
+            valid = bool(published and end <= published)
+            if s.get('input') == 'close':
+                valid = valid and end == price
+            yield check('model.disclosure.'+str(index),valid,f'{end} vs {published}',
+                        'Check report end, disclosure and price date.', 'Critical')
         yield check('model.document.'+str(index), url_ok(s.get('url')), s.get('input'),
                     'Cite the specific disclosure instead of an index or homepage.')
     yield from valuation.validate(model, Path(path))

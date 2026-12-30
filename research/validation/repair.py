@@ -1,6 +1,6 @@
 """Deterministic edits only. Never touch free text, assumptions, models or the evidence ledger."""
 from copy import deepcopy
-from .rules import items, unique, url_ok, sec_match, valid_identity
+from .rules import items, unique, url_ok, sec_match, valid_identity, source_checks
 from .schema import native, present, number, day
 
 
@@ -39,10 +39,14 @@ def repair(record, evidence):
             continue
         if not (src.get('url') or src.get('accession')):
             continue
+        candidate = dict(ref,role=src.get('role','current'))
+        if any(c['status'] != 'PASS' for c in source_checks(candidate,ref,identity,day(out.get('as_of')),filings)):
+            continue
         for k in fields:
             if not src.get(k) and present(ref.get(k)):
                 set_field(src, k, ref[k], 'sources.'+sid, 'Verified document metadata')
         verified[sid] = ref
+    confirmed = set()
     for claim in items(out.get('claims')):
         links = claim.get('source_ids')
         if (claim.get('kind') != 'fact' or not isinstance(links,list) or len(links)!=1
@@ -55,6 +59,7 @@ def repair(record, evidence):
                 or any(claim.get(k) != ref.get(k) for k in ('period_end','basis'))
                 or any(claim.get(k) != obs.get(k) for k in ('unit','currency','scale'))):
             continue
+        confirmed.add(claim['id'])
         set_field(claim, 'value', obs['value'], 'claims.'+claim['id'], 'Exact primary metric '+str(metric))
     # Reprice only explicit ratios. Missing denominators and different units are never imputed.
     claims = items(out.get('claims'))
@@ -62,7 +67,7 @@ def repair(record, evidence):
     for c in claims:
         args = c.get('operands')
         if (c.get('kind') != 'calculation' or c.get('operator') != 'ratio' or c.get('unit') != 'ratio'
-                or not isinstance(args,list) or len(args)!=2 or not all(present(i) and i in facts for i in args)):
+                or not isinstance(args,list) or len(args)!=2 or not all(present(i) and i in facts and i in confirmed for i in args)):
             continue
         a,b = [facts[i] for i in args]
         if (all(number(x.get('value')) and len(x.get('source_ids',[])) == 1

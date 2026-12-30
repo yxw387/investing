@@ -47,7 +47,7 @@ python3 -m research.validation --input "$INPUT" --profile "$PROFILE" --evidence 
 - `claims` 是按原记录论断 ID 索引的对象。逐项填 `status`（`supported`、`contradicted`、`unknown` 或 `judgment`）和 `evidence`，说明来源 ID、证据与结论的关系。没有声明列表时填空对象。
 - 无 ID 时依原顺序使用 `s1`、`s2` 或 `c1`、`c2`。嵌入的 valuation 模型有独立来源时，给其来源 ID 加 `valuation.` 前缀，例如 `valuation.s1`。原生估值作者缺省为 `researcher`。不得漏掉引用同一 URL 的不同数据项。
 - `topics` 按上表十个键逐项填写说明文字。不能只写通过、未知或不适用。
-- `issues` 为未解决问题数组。每项给出 `target`（来源 ID、论断 ID 或主题键）、`severity`、`problem`、`evidence`、`impact`、`fix`。没有问题时填 `[]`。Critical 阻止错误结果被使用，Major 需修复实质性缺陷，Minor 记录不影响结论的小问题，Judgment 标出人的取舍、备选项和后果。contradicted 必须有同一论断 ID 的 Critical 或 Major 问题，judgment 必须有同一 ID 的 Judgment 问题。
+- `issues` 为未解决问题数组。每项给出 `target`（来源 ID、论断 ID 或主题键，重名时分别用 source.、claim.、topic. 前缀）、`severity`、`problem`、`evidence`、`impact`、`fix`。没有问题时填 `[]`。Critical 阻止错误结果被使用，Major 需修复实质性缺陷，Minor 记录不影响结论的小问题，Judgment 标出人的取舍、备选项和后果。contradicted 必须有同一论断 ID 的 Critical 或 Major 问题，judgment 必须有同一 ID 的 Judgment 问题。
 
 ## 复验
 

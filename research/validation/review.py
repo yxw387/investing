@@ -106,7 +106,9 @@ def validate(record: dict, review: dict | None, digest: str) -> list[dict]:
     if not isinstance(issues, list):
         add("issues", "FAIL", "Expected an explicit findings list")
         return checks
+    # An ID can coincide with a topic name. Permit explicit paths to remove ambiguity.
     targets = sources | claims | set(TOPICS)
+    targets |= {'claim.'+k for k in claims} | {'source.'+k for k in sources} | {'topic.'+k for k in TOPICS}
     findings = set()
     for index, issue in enumerate(issues, 1):
         key = f"issue.{index}"
@@ -115,7 +117,10 @@ def validate(record: dict, review: dict | None, digest: str) -> list[dict]:
                 or issue.get("severity") not in SEVERITIES or issue["target"] not in targets):
             add(key, "FAIL", "Incomplete finding, unknown finding target or invalid severity")
             continue
-        findings.add((issue["target"], issue["severity"]))
+        target = issue['target']
+        if target.startswith('claim.') and target[6:] in claims:
+            target = target[6:]
+        findings.add((target, issue["severity"]))
         add(key, "FAIL", "{target} — {problem} | {evidence} | {impact}".format(**issue),
             issue["severity"], issue["fix"])
 

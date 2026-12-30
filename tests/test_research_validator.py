@@ -128,3 +128,45 @@ class Acceptance(unittest.TestCase):
     def test_invalid_json_and_types(self):
         for raw in ('{','{"a":1,"a":2}','{"value":NaN}','{"identity":null}'):
             self.assertEqual(self.cli(1,raw)['decision'],'BLOCKED')
+
+    def test_public_queue_and_local_summary(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            package = root/'incoming'/'mu'
+            package.mkdir(parents=True)
+            for src, dst in [('mu','record'),('mu.evidence','evidence'),('mu.review','review')]:
+                (package/(dst+'.json')).write_bytes((EX/(src+'.json')).read_bytes())
+            (package/'profile.txt').write_text('quick-screen')
+            cmd = [sys.executable,'-m','research.validation.queue','--out',str(root/'results')]
+            scan = cmd+['--check',str(package.parent)]
+            self.assertEqual(subprocess.run(scan,capture_output=True).returncode,0)
+            (package/'record.json').write_bytes((EX/'challenge.json').read_bytes())
+            self.assertEqual(subprocess.run(scan,capture_output=True).returncode,1)
+            results = json.loads(subprocess.check_output(cmd))
+            self.assertEqual([r['decision'] for r in results],['BLOCKED','PASS'])
+
+    def test_do_not_repair_from_future_source(self):
+        self.record['claims'][0]['value']=7
+        self.record['as_of']='2026-12-16'
+        self.assertFalse(repair(self.record,self.ev)[1])
+
+    def test_other_profiles_can_clear_program_rules(self):
+        path = EX.parents[2]/'valuations/PDD/2026-12-29/record.json'
+        model = load(path)
+        ident = dict(model['identity'],cik='0001737806',security='ADS')
+        model['identity']=ident
+        self.ev['identity']=self.record['identity']=ident
+        self.record.update(as_of=ident['valuation_date'],valuation=model,risks='Demand erosion',
+                           changes='Updated margin estimate',previous_thesis='Stable pricing',
+                           hypotheses=[dict(text='Margins stabilize',evidence=['eps'],
+                                            counterevidence='Costs rose',invalidation='Losses persist')])
+        # Synthetic contract exercise. No assertion that the model supports the sample thesis.
+        src = self.record['sources'][0]
+        src.update(url='https://example.org/disclosure',accession='sample')
+        self.ev['filings'][0].update(src,origin='IR')
+        self.record['claims'].append(dict(id='a',kind='assumption',text='Stable pricing'))
+        for p in ('deep-research','initial-research','thesis-review','valuation'):
+            self.assertEqual(self.issues(p),{'review.missing'})
+        self.assertEqual(inspect(model,'valuation',self.ev,None,path)['decision'],'BLOCKED')
+        self.record['valuation']['identity']=dict(ident,security='ordinary')
+        self.assertIn('model.security',self.issues('deep-research'))
