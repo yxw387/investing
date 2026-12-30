@@ -8,7 +8,7 @@ from .markdown import _period
 from .rules import url_ok
 from .schema import IDENTITY, check, day, number, present, today
 
-OBSERVED = set('revenue gross_profit ebit net_income ocf capex cash debt assets total_assets '
+OBSERVED = set('cost_of_revenue revenue gross_profit ebit net_income ocf capex cash debt assets total_assets '
                'da nwc_change shares price eps diluted_eps'.split())
 
 
@@ -75,7 +75,7 @@ def reconcile(doc, evidence, test):
                 identities[field].add(v)
         for c in s['cells']:
             metric, period = c['key'], c['period']
-            if metric not in OBSERVED:
+            if metric not in OBSERVED and not metric.startswith('component_'):
                 continue
             if metric in ('price','eps','diluted_eps') and c.get('unit'):
                 add(prefix+'.per_share_unit.L'+str(c['line']),False,c['raw'])
@@ -133,7 +133,7 @@ def reconcile(doc, evidence, test):
         add('source.freshness', 0 <= (cutoff-last).days <= (460 if latest else 155), last)
     count = 0
     for c in doc['cells']:
-        if c['scope'] not in ('history','base','output') or c['key'] not in OBSERVED:
+        if c['scope'] not in ('history','base','output','market') or (c['key'] not in OBSERVED and not c['key'].startswith('component_')):
             continue
         count += 1
         metric = c['key']

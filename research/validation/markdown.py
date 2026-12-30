@@ -21,6 +21,9 @@ def _index(groups):
 METRICS = _index({
     "gross_margin": "毛利率", "net_debt": "净债务",
     "gross_profit": "毛利润|毛利",
+    "market_cap": "market capitalization|equity market value|市值|总市值",
+    "outstanding": "shares outstanding|ordinary shares outstanding|流通在外股数",
+    "cost_of_revenue": "cost of sales|cost of goods sold|COGS|营业成本",
     "assets": "总资产|total assets",
     "eps": "每股收益|diluted eps|diluted earnings per share",
     "pe": "市盈率|trailing P/E",
@@ -28,7 +31,7 @@ METRICS = _index({
     "ebit": "operating income|operating profit|营业利润|息税前利润",
     "margin": "operating margin|EBIT margin|营业利润率",
     "net_income": "net earnings|净利润",
-    "ocf": "operating cash flow|CFO|cash from operations|经营现金流|经营活动现金流",
+    "ocf": "operating cash flow|CFO|cash from operations|net cash provided by operating activities|cash flows from operating activities|经营现金流|经营活动现金流",
     "capex": "capital expenditure|capital expenditures|资本开支|资本支出",
     "fcf": "free cash flow|自由现金流",
     "cash": "现金|现金及等价物|cash and equivalents|cash and cash equivalents",
@@ -39,7 +42,7 @@ METRICS = _index({
     "nopat": "税后经营利润",
     "fcff": "企业自由现金流|公司自由现金流",
     "shares": "diluted shares outstanding|diluted shares|稀释股数|稀释股本|摊薄股数",
-    "price": "closing price|current price|market price|股价|当前股价|收盘价",
+    "price": "closing price|share price|current price|market price|股价|当前股价|收盘价",
     "wacc": "加权平均资本成本",
     "terminal_growth": "terminal growth rate|perpetual growth|perpetual growth rate|永续增长率|永续增长|终值增长率",
     "terminal_roic": "终值ROIC|永续ROIC",
@@ -90,7 +93,7 @@ SCALES = {"million": 1e6, "millions": 1e6, "m": 1e6, "mn": 1e6,
           "thousand": 1e3, "k": 1e3, "百万": 1e6, "亿": 1e8, "万": 1e4}
 SCALE = r"(?:millions?|billions?|thousand|mn|bn|m|b|k|百万|亿|万)"
 CCY = r"(?:USD|EUR|GBP|JPY|CNY|RMB|HKD|CAD|AUD|CHF|TWD|KRW|INR|SGD|[$€£¥])"
-AMOUNTS = set("net_debt assets gross_profit revenue ebit net_income ocf capex fcf cash debt da nwc_change nopat fcff shares pv_explicit pv_terminal ev equity".split())
+AMOUNTS = set("market_cap outstanding cost_of_revenue net_debt assets gross_profit revenue ebit net_income ocf capex fcf cash debt da nwc_change nopat fcff shares pv_explicit pv_terminal ev equity".split())
 NUMBER = re.compile(
     rf"(?P<open>\()?\s*(?P<ccy>{CCY})?\s*"
     r"(?P<n>[−+\-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+))"
@@ -122,7 +125,14 @@ def _metric(label, scope):
     if interval:
         return "growth_" + "_".join(interval.groups())
     bare = re.sub(rf"\s*[(（,]\s*(?:{CCY})?\s*(?:{SCALE}|%)?\s*[)）]?$", "", label, flags=re.I)
+    # Recognize only explicit conventions. Unknown adjustments (e.g. ex-SBC)
+    # must not silently turn into the headline metric.
+    bare = re.sub(r"\s*[(（](?:FY\d{4}(?: YoY)?|cash outlays?|positive outlays?|all classes|"
+                  r"OCF\s*[-−]\s*capex|market cap\s*\+\s*net debt|total debt\s*[-−]\s*(?:unrestricted )?cash|"
+                  r"price\s*/\s*(?:FY\d{4} )?diluted EPS)[)）]$", "", bare, flags=re.I)
     key = METRICS.get(_norm(bare))
+    if not key and re.fullmatch(r"[\w -]+ revenue",bare,re.I):
+        key = 'component_'+_norm(bare)
     if key == "revenue_growth" and scope in ("forecast", "assumption"):
         return "growth"
     return key
@@ -153,6 +163,8 @@ def _scope(title, default="history"):
     ):
         if re.search(pattern, title, re.I):
             return name
+    if re.match(r'^(?:valuation|估值)(?:$| +[|—])',title,re.I):
+        return 'market'
     return default
 
 
@@ -222,7 +234,7 @@ def parse(text: str) -> dict:
             if currency in candidates:
                 cc = currency
         cc = {"€": "EUR", "£": "GBP"}.get(cc, cc)
-        units = (suffix or u or unit) if key in AMOUNTS else (suffix or None)
+        units = (suffix or u or unit) if key in AMOUNTS or key.startswith("component_") else (suffix or None)
         if suffix in ("%", "％") and key in AMOUNTS:
             value = None
         item = dict(key=key, raw=clean, value=value, start=start, end=start+len(clean),
@@ -417,7 +429,9 @@ def parse(text: str) -> dict:
             if correction and name in ("correctedamount", "corrected", "修订后", "更正后"):
                 key, correction = correction, None
             if key:
-                cell(key, val, line.find(val, pair.start(2)), scope, _period(year[1]) if year else period, label)
+                dated = re.search(r"[(（](FY\d{4})(?: YoY)?[)）]$",label,re.I)
+                when = _period(year[1]) if year else _period(dated[1]) if dated else period
+                cell(key, val, line.find(val, pair.start(2)), scope, when, label)
     report["sources"] = [d for d in report["sources"] if d["document_id"] or d["published_at"]
                          or d["cells"] or d["url"] or d["identity"]]
     return report

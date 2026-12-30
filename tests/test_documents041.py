@@ -134,3 +134,12 @@ class Documents(unittest.TestCase):
         text = text.split('\n',1)[1].replace('Issuer:', 'Author: Bob\nIssuer:')
         r,_,_ = inspect(text,'quick-screen',{},None,False)
         self.assertIn('author',[c['id'] for c in r['checks'] if c['status']=='UNKNOWN'])
+
+    def test_second_holdout_after_reveal(self):
+        text = (DATA.parent/'holdout2/report.md').read_text()
+        r,d,_ = inspect(text,'quick-screen',{},None,True)
+        self.assertFalse(d['unknown'])
+        failures = {c['id'] for c in r['checks'] if c['status']=='FAIL'}
+        self.assertTrue({'finance.market.market_cap','finance.market.ev',
+                         'finance.history.FY2025.fcf','finance.history.FY2025.revenue_growth',
+                         'fact.history.FY2024.net_income.L27','fact.history.FY2025.gross_profit.L25'} <= failures)

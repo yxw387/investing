@@ -106,6 +106,9 @@ class _Model:
                 prefix, year, suffix = match.groups('')
                 prior = history.get(prefix+str(int(year)-1)+suffix, {})
             group = 'history.'+p if p else 'history'
+            if 'cost_of_revenue' in row:
+                self.compare(group,'gross_profit',_calc(lambda x,y:x-y,row.get('revenue'),row.get('cost_of_revenue')),
+                             'revenue - cost of revenue')
             self.cash_flow(group, row)
             self.compare(group, 'gross_margin', _ratio(row.get('gross_profit'),row.get('revenue')),
                          'gross profit / revenue', edit=True)
@@ -270,6 +273,17 @@ class _Model:
         self.compare('output', 'ev', ev, 'reported PVs sum', required=True, severity='Critical')
         self.bridge()
 
+    def market(self):
+        for period, row in self.rows['market'].items():
+            group = 'market.'+period if period else 'market'
+            if 'market_cap' in row:
+                cap = _calc(lambda p,n:p*n,row.get('price'),row.get('outstanding'))
+                self.compare(group,'market_cap',cap,'price * equivalent shares outstanding',severity='Critical')
+                self.compare(group,'ev',_calc(lambda x,y:x+y,row.get('market_cap'),row.get('net_debt')),
+                             'market cap + net debt, subject to other claims',severity='Critical')
+            elif 'ev' in row:
+                self.add(group+'.ev',None,'Missing market cap bridge')
+
     def bridge(self):
         out = self.out
         equity = _calc(lambda e, c, d: e+c-d, out.get('ev'), out.get('cash'), out.get('debt'))
@@ -288,6 +302,7 @@ def analyze(doc):
     """Return check records and proposed numeric edits in original display units."""
     m = _Model(doc)
     m.actuals()
+    m.market()
     m.segments()
     m.scenarios()
     if m.required or m.rows['forecast'] or {'wacc', 'terminal_growth'} & m.a.keys() or 'pv_explicit' in m.out:
