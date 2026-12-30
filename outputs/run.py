@@ -121,8 +121,8 @@ def build(markets):
     archive.mkdir(exist_ok=True)
     asia_dates=[r['date'] for r in ap] or [date]
     (archive/(date+'_'+str(max(asia_dates))+'.csv')).write_bytes((W/'screen.csv').read_bytes())
-    (W/'annual.js').write_text('window.ANNUAL='+json.dumps(annual,ensure_ascii=False,allow_nan=False)+';\n')
-    (W/'index.html').write_text(html)
+    (W/'annual.js').write_text('window.ANNUAL='+json.dumps(annual,ensure_ascii=False,allow_nan=False)+';\n', encoding='utf-8')
+    (W/'index.html').write_text(html, encoding='utf-8')
     for f in ['screen.csv','candidates.csv','compounders.csv','dcf.csv','捡垃圾.csv','bluechips.csv','capital.csv','index.html','annual.js']:(W/f).replace(O/f)
     print(date,note)
     for k in ['all','alpha','quality_pool','compound','cyclical','recovery','pending','eligible','watch','drop','deep','focus','cheap']:
