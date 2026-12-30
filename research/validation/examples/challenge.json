@@ -1,0 +1,47 @@
+{
+  "author": "coverage-replay",
+  "as_of": "2026-12-17",
+  "identity": {
+    "ticker": "MU",
+    "company": "Micron Technology, Inc.",
+    "cik": "0000723125",
+    "security": "common",
+    "currency": "USD"
+  },
+  "sources": [
+    {
+      "id": "q1",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+      "published_at": "2026-12-17",
+      "period_end": "2026-12-03",
+      "basis": "quarter",
+      "accession": "0000723125-26-000042"
+    }
+  ],
+  "claims": [
+    {
+      "id": "eps",
+      "kind": "fact",
+      "text": "FY27 Q1 GAAP 稀释每股收益（美元）",
+      "metric": "gaap_diluted_eps",
+      "value": 41.19,
+      "unit": "per_share",
+      "scale": 1,
+      "currency": "USD",
+      "period_end": "2026-12-03",
+      "basis": "quarter",
+      "source_ids": [
+        "q1"
+      ]
+    },
+    {
+      "id": "cycle",
+      "kind": "inference",
+      "text": "该季度公告确认未来三个季度的实际稀释每股收益都已超过本季。",
+      "source_ids": [
+        "q1"
+      ]
+    }
+  ],
+  "next_check": "用下一季 GAAP 稀释 EPS、出货量和价格核对盈利持续性。"
+}

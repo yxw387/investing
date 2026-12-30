@@ -1,4 +1,14 @@
-# 04｜投资研究基础设施 v0.3.1
+# 04｜投资研究基础设施 v0.4.0
+
+## 2026-12-30 · [Research Validator](validation/README.md)
+
+基线 ca3710d，[PR #10](https://github.com/yxw387/investing/pull/10)。六类研究、个人估值复算、独立 review、限次修复和独立进程复验已接入。00 用 python3 -m research.validation.queue 查本机待办。01–03 按 AGENTS.md 触发，04 维护规则和标注样本。公开提交包交由 [GitHub Actions](https://github.com/yxw387/investing/actions/workflows/research-validation.yml) 检查。[首轮远端验收](https://github.com/yxw387/investing/actions/runs/52690204351) 已完成，含产物上传。
+
+- 14 份估值只读复放。估值子项 9 份通过，BIDU、VIPS、TSLA、TWST 在原参数边界内反求失败，后两份自定义反求代回成功仍保留失败。BABA 缺可执行的反求驱动。YMM 现金、债务、股本三项只引用 IR 首页。旧模型缺独立复核与完整身份对照，完整验收均未放行。
+- NVDA 12 月 8 日 FCFF 重算为 44.87 / 144.96 / 419.78，与对应版本记录一致。MU 抽取单季 GAAP 稀释 EPS 及其外推边界，独立检查 SEC 原件和反例。21 个标注断言含 17 错、3 对、1 个不可获取，逐项命中。样本不代表总体错误率。
+- 下一优先级为补全历史原件定位、核对未覆盖的修订和身份，逐个复核实际使用的模型。方法和投资假设不自动改。缺原件或独立上下文时必须阻断。以下为上版运行基线，保留当日状态。
+
+## v0.3.1 · 每日交叉筛选
 
 2026-12-29 核验。代码基线 92058c1。运行事实以本机状态命令和平台记录为准。公开仓库只保存程序、研究记录和验收摘要。
 

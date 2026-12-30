@@ -1,0 +1,6 @@
+{
+  "identity":{"ticker":"MU","company":"Micron Technology, Inc.","cik":"0000723125","security":"common","currency":"USD"},
+  "filings":[
+    {"id":"q1","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm","published_at":"2026-12-17","period_end":"2026-12-03","basis":"quarter","accession":"0000723125-26-000042","status":"verified","origin":"SEC","retrieved_at":"2026-12-30","locator":"Exhibit 99.1, quarterly results table, GAAP diluted EPS","metrics":{"gaap_diluted_eps":{"value":41.19,"currency":"USD","unit":"per_share","scale":1}}}
+  ]
+}

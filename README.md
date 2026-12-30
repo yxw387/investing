@@ -6,6 +6,10 @@
 
 [研究台账](research/universe/universe.csv) · [本周任务与核验](research/universe/week1.md#滚动执行表) · [观点归属](research/universe/views.md) · [跟踪名单](research/coverage/watchlist.txt)
 
+## [研究报告自动验收 v0.4.0](research/validation/README.md)
+
+六类验收、原始证据核对、独立复核、受限自动修复及复验。用 `python3 -m research.validation.queue` 查询本机待办。
+
 ## 1. 离线试算
 
 需要 Python 3.10+，仅使用标准库。在仓库根目录运行以下命令。

@@ -77,3 +77,5 @@ Write completed models to `valuations/<ticker>/<valuation_date>/record.json` plu
 ## Human judgment
 
 After the checks, list the three to five assumptions that drive most of the range. For each one, state the evidence for and against. Ask the user whether they believe the assumption. Do not convert that judgment into a trade instruction.
+
+For research acceptance, also run the [valuation profile](../../../research/validation/README.md) and independent research-review. Keep this checker and every mandatory failure intact. A separate reverse solution cannot waive an unsuccessful required check.

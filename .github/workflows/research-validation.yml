@@ -1,0 +1,40 @@
+name: Research validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Historical replay and labelled challenges
+        run: |
+          mkdir -p work/acceptance
+          python3 -m research.validation.replay > work/acceptance/replay.json
+      - name: Validate independently reviewed MU and public submissions
+        run: |
+          python3 -m research.validation --profile quick-screen --input research/validation/examples/mu.json --evidence research/validation/examples/mu.evidence.json --review research/validation/examples/mu.review.json --out work/acceptance
+          if [ -d research/submissions ]; then
+            python3 -m research.validation.queue --check research/submissions --out work/acceptance
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-validation
+          retention-days: 14
+          path: |
+            work/acceptance/replay.json
+            work/acceptance/run-*/report.md
+            work/acceptance/run-*/report.json

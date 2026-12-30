@@ -30,3 +30,5 @@ Preconditions:
 - `alpha.enrich` writes `work/捡垃圾.csv` with fixture symbols such as `AAA`. That file is not a live market export.
 - Passing tests do not prove the dashboard downloaded current prices.
 - If the test count changes, update this file after confirming the new tests still prove the same user-facing calculations.
+
+Research Validator v0.4 adds profile, ledger, independent review, repair, replay and public submission tests. Confirm the count against the current suite. Run python3 -m research.validation.replay for labelled cases and the separate historical audit. Test success does not grant report approval.
