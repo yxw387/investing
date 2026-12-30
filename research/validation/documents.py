@@ -59,6 +59,12 @@ def structure(doc):
 def multiples(doc, checks, edits):
     pattern = r'(?i)P/E\s*=\s*([A-Z]{3})\s*(\d+(?:\.\d+)?)\s*/\s*\1\s*(\d+(?:\.\d+)?)\s*=\s*(\d+(?:\.\d+)?)x'
     limit = doc['sources'][0]['line']-1 if doc['sources'] else None
+    for c in doc['cells']:
+        if c['key']=='pe':
+            data = doc['multiple_inputs']
+            p,e = data.get('price'), data.get('eps')
+            ok = abs(c['value']-p/e)<.005 if p and e and e>0 and c['value'] is not None else None
+            checks.append(check('finance.pe.L'+str(c['line']),ok,c['raw'],'Verify price / diluted EPS.'))
     for line, raw in enumerate(doc['text'].splitlines()[:limit],1):
         m = re.search(pattern,raw)
         if not m:
@@ -66,10 +72,8 @@ def multiples(doc, checks, edits):
                 checks.append(check('finance.pe.L'+str(line),None,raw,'Supply an unambiguous P/E formula.'))
             continue
         price, eps, pe = map(float,m.groups()[1:])
-        observed = {k:{c['value'] for s in doc['sources'] for c in s['cells']
-                       if c['key']==k and day(s.get('published_at')) and day(doc['meta'].get('as_of'))
-                       and day(s['published_at']) <= day(doc['meta']['as_of'])} for k in ('price','eps')}
-        supported = (price in observed['price'] and eps in observed['eps'] and m[1]==doc['meta']['currency'])
+        observed = doc['multiple_inputs']
+        supported = (price == observed.get('price') and eps == observed.get('eps') and m[1]==doc['meta']['currency'])
         checks.append(check('multiple.inputs.L'+str(line), True if supported else None,
                             raw, 'Verify dated price, diluted EPS and currency.'))
         target = price/eps if eps>0 else None
@@ -94,8 +98,12 @@ def inspect(text, profile, evidence, assessment, test):
     machine = outcome(checks)
     digest = sha256(json.dumps([VERSION,text,profile,evidence,test],sort_keys=True,
                                allow_nan=False).encode()).hexdigest()
-    author = re.search(r'(?im)^Author:\s*(.+)$',text)
-    projection = dict(author=author[1] if author else 'researcher',as_of=doc['meta']['as_of'],
+    authors = re.findall(r'(?im)^[ \t]*(?:author|作者)[ \t]*[:：][ \t]*(.*)$',re.sub(r'[*`]', '',text))
+    author = authors[0].strip() if len(authors)==1 else ('researcher' if test and not authors else '')
+    if not author:
+        checks.append(check('author',None,'Missing or ambiguous author','Identify the report author.','Critical'))
+        machine = outcome(checks)
+    projection = dict(author=author,as_of=doc['meta']['as_of'],
                       sources=doc['sources'],claims=[dict(id=str(t['thesis_id'])) for t in doc['theses']],
                       valuation=evidence.get('valuation'))
     checks.extend(review.validate(projection,assessment,digest))
@@ -104,6 +112,8 @@ def inspect(text, profile, evidence, assessment, test):
         return result, doc, []
     if edits:
         return result,doc,edits
+    if not test and any(c['id'].startswith('identity.') and c['status']!='PASS' for c in checks):
+        return result,doc,[]
     if any(c['id'].startswith(('fact.', 'source.', 'identity.company', 'identity.ticker', 'identity.currency', 'date.')) and c['status'] in ('FAIL','UNKNOWN')
            and not c['id'].endswith('.dates') for c in checks):
         return result,doc,[]
@@ -171,12 +181,6 @@ def run(args, folder, attempts, repairs):
     write(folder/'record.json',doc)
     theses = [{k:t.get(k) or ([] if isinstance(t.get(k),list) else 'UNKNOWN') for k in FIELDS}
               for t in doc['theses']]
-    for t in theses:
-        if result['decision']!='PASS':
-            t.update(status='UNVERIFIED',last_verified_at='UNKNOWN')
-        else:
-            t.update(status='VERIFIED',last_verified_at=assessment['checked_at'])
-    write(folder/'theses.json',theses)
     script = ('from research.validation.documents import inspect; import json,sys; '
               'print(json.dumps(inspect(*json.load(sys.stdin))[0],allow_nan=False))')
     inputs = [(folder/'record.md').read_bytes().decode(),args.profile,load(folder/'evidence.json'),
@@ -189,3 +193,9 @@ def run(args, folder, attempts, repairs):
     if not same:
         fresh.update(decision='BLOCKED',machine_decision='BLOCKED')
     attempts.append(fresh)
+    for t in theses:
+        if fresh['decision']!='PASS':
+            t.update(status='UNVERIFIED',last_verified_at='UNKNOWN')
+        else:
+            t.update(status='VERIFIED',last_verified_at=assessment['checked_at'])
+    write(folder/'theses.json',theses)

@@ -19,6 +19,7 @@ def _index(groups):
 
 
 METRICS = _index({
+    "gross_margin": "毛利率", "net_debt": "净债务",
     "gross_profit": "毛利润|毛利",
     "assets": "总资产|total assets",
     "eps": "每股收益|diluted eps|diluted earnings per share",
@@ -30,7 +31,7 @@ METRICS = _index({
     "ocf": "operating cash flow|CFO|cash from operations|经营现金流|经营活动现金流",
     "capex": "capital expenditure|capital expenditures|资本开支|资本支出",
     "fcf": "free cash flow|自由现金流",
-    "cash": "现金|现金及等价物|cash and equivalents",
+    "cash": "现金|现金及等价物|cash and equivalents|cash and cash equivalents",
     "debt": "债务|有息债务|total debt",
     "da": "D&A|折旧摊销|depreciation and amortization",
     "nwc_change": "change in operating NWC|change in NWC|ΔNWC|营运资本变动",
@@ -44,7 +45,7 @@ METRICS = _index({
     "terminal_roic": "终值ROIC|永续ROIC",
     "terminal_reinvestment": "terminal reinvestment rate|永续再投资率|终值再投资率",
     "growth": "revenue CAGR|CAGR|增长率",
-    "revenue_growth": "revenue growth rate|营收增长率|收入增长率|收入增长|收入同比",
+    "revenue_growth": "revenue growth yoy|yoy revenue growth|revenue growth rate|营收增长率|收入增长率|收入增长|收入同比",
     "fcf_growth": "自由现金流增长率",
     "ebit_growth": "营业利润增长率",
     "reinvestment": "reinvestment rate|再投资率",
@@ -89,7 +90,7 @@ SCALES = {"million": 1e6, "millions": 1e6, "m": 1e6, "mn": 1e6,
           "thousand": 1e3, "k": 1e3, "百万": 1e6, "亿": 1e8, "万": 1e4}
 SCALE = r"(?:millions?|billions?|thousand|mn|bn|m|b|k|百万|亿|万)"
 CCY = r"(?:USD|EUR|GBP|JPY|CNY|RMB|HKD|CAD|AUD|CHF|TWD|KRW|INR|SGD|[$€£¥])"
-AMOUNTS = set("assets gross_profit revenue ebit net_income ocf capex fcf cash debt da nwc_change nopat fcff shares pv_explicit pv_terminal ev equity".split())
+AMOUNTS = set("net_debt assets gross_profit revenue ebit net_income ocf capex fcf cash debt da nwc_change nopat fcff shares pv_explicit pv_terminal ev equity".split())
 NUMBER = re.compile(
     rf"(?P<open>\()?\s*(?P<ccy>{CCY})?\s*"
     r"(?P<n>[−+\-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+))"
@@ -228,7 +229,9 @@ def parse(text: str) -> dict:
                     line=n, scope=section, period=when, unit=units, currency=cc or None,
                     scale=SCALES.get(units, 1))
         (source or report)["cells"].append(item)
-        if value is None:
+        if value is None and source and clean in ('—','–','-'):
+            item['status'] = 'UNKNOWN'
+        elif value is None:
             report["unknown"].append(dict(line=n, reason=key))
 
     for n, line in enumerate(lines, 1):
@@ -284,6 +287,10 @@ def parse(text: str) -> dict:
                 period = ""
             elif _period(title):
                 period = _period(title)
+            elif scope == 'history':
+                years = re.findall(r'\bFY\d{4}\b',title,re.I)
+                if len(years)==1:
+                    period = _period(years[0])
             correction = thesis = None
             claim = re.match(r"(?:thesis|核心假设|投资假设|论点)\s*([\w.]+?)\s*[:：—–-]\s*(.+)", title, re.I)
             if claim and not source:
@@ -365,6 +372,7 @@ def parse(text: str) -> dict:
                 cell("eps", eps[2], eps.start(2), "history", _period(eps[1]))
             else:
                 cell("price", close[1], close.start(1), "history", "")
+                (source or report)["cells"][-1]['price_date'] = re.search(r'\d{4}-\d{2}-\d{2}',close[0])[0]
             continue
         pair = re.match(r"^\s*(?:[-+*]\s+)?([^:：=]{1,90})[:：=](.*)$", line)
         if not pair:

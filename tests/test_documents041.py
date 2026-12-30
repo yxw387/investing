@@ -37,7 +37,7 @@ class Documents(unittest.TestCase):
                                  'quick-screen',{},None,True)[0]['machine_decision'],'BLOCKED')
 
     def test_live_proof_unavailable_tampered_and_verified(self):
-        text = self.text.split('\n',1)[1]
+        text = 'Author: Test Writer\n'+self.text.split('\n',1)[1]
         r,d,e = inspect(text,'quick-screen',{},None,False)
         self.assertEqual(r['machine_decision'],'BLOCKED')
         self.assertFalse(e)
@@ -88,3 +88,38 @@ class Documents(unittest.TestCase):
         for key in ('section.sensitivity','thesis.A.invalidation_conditions','thesis.A.confidence_basis',
                     'thesis.A.next_review_trigger','finance.output.pv_explicit'):
             self.assertIn(key,problems)
+
+    def test_independence_and_environment(self):
+        text = '**Author:** Alice\n'+self.text
+        result = inspect(text,'quick-screen',{},None,True)[0]
+        review = load(DATA/'juniper.review.json')
+        review.update(reviewer='alice',digest=result['digest'])
+        r = inspect(text,'quick-screen',{},review,True)[0]
+        self.assertIn('review.independence',[c['id'] for c in r['checks'] if c['status']=='FAIL'])
+        real = text.replace('Simulated test data.','')
+        r = inspect(real,'quick-screen',dict(simulated=True),None,False)[0]
+        self.assertIn('environment',[c['id'] for c in r['checks'] if c['status']=='FAIL'])
+
+    def test_no_foreign_or_future_repairs(self):
+        for text in (self.text.replace('FY2025','FY2099'),
+                     self.text.replace('Issuer: Juniper','Issuer: Other'),
+                     self.text.replace('Exchange symbol: JSLQ','Exchange symbol: BAD').replace('Issuer CIK: 0009900413','Issuer CIK: 123')):
+            r,_,e = inspect(text.replace('318','313',1),'quick-screen',{},None,True)
+            self.assertEqual(r['machine_decision'],'BLOCKED')
+            self.assertFalse(e)
+
+    def test_multiples_use_verified_inputs(self):
+        text = (DATA/'harbor.md').read_text().replace('15.0x','19.0x')
+        for v in (text.replace('were USD','were EUR'),text.replace('on 2026-04-14','on 2010-04-14')):
+            r,_,e = inspect(v,'quick-screen',{},None,True)
+            self.assertEqual(r['machine_decision'],'BLOCKED')
+            self.assertFalse(e)
+
+    def test_first_holdout_after_reveal(self):
+        text = (DATA.parent/'holdout1/report.md').read_text()
+        for i in range(3):
+            r,d,e = inspect(text,'quick-screen',{},None,True)
+            text,log = replace(d,e)
+            self.assertEqual(len(log),[1,3,0][i])
+        self.assertEqual([c['id'] for c in r['checks'] if c['status']!='PASS'],
+                         ['section.next_check','review.missing'])

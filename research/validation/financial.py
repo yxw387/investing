@@ -9,7 +9,7 @@ import re
 
 from .schema import check, number
 
-RATIOS = set('margin growth revenue_growth fcf_growth ebit_growth tax_rate wacc terminal_growth '
+RATIOS = set('gross_margin margin growth revenue_growth fcf_growth ebit_growth tax_rate wacc terminal_growth '
              'terminal_reinvestment terminal_roic reinvestment incremental_roic riskfree_rate '
              'share probability upside'.split())
 PER_SHARE = {'per_share', 'price', 'fair_value', 'weighted_value'}
@@ -37,6 +37,7 @@ def _ratio(a, b):
 
 class _Model:
     def __init__(self, doc):
+        self.doc = doc
         self.annual = not re.search(r'mid[- ]?year|stub period|年中折现|非整年折现', doc.get('text', ''), re.I)
         self.checks, self.edits = [], []
         self.rows = defaultdict(dict)
@@ -106,6 +107,10 @@ class _Model:
                 prior = history.get(prefix+str(int(year)-1)+suffix, {})
             group = 'history.'+p if p else 'history'
             self.cash_flow(group, row)
+            self.compare(group, 'gross_margin', _ratio(row.get('gross_profit'),row.get('revenue')),
+                         'gross profit / revenue', edit=True)
+            self.compare(group, 'net_debt', _calc(lambda d,c:d-c,row.get('debt'),row.get('cash')),
+                         'debt - cash', edit=bool(re.search('net debt equals total debt less cash',self.doc.get('text',''),re.I)))
             self.compare(group, 'margin', _ratio(row.get('ebit'), row.get('revenue')),
                          'EBIT / revenue', edit=True)
             for k in ('revenue', 'ebit', 'fcf'):

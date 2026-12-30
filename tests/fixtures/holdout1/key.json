@@ -1,0 +1,155 @@
+{
+  "profile": "quick-screen",
+  "report_sha256": "3132cbe8792584bf0691ea0d462932df5c56ba2f5d541375547afc66075606f2",
+  "fixable_definition": "Unique deterministic numeric replacement supported by the report, excluding prose and scheduling judgments.",
+  "positives": [
+    {
+      "id": "P01",
+      "line": 12,
+      "text": "Next Check: 2026-01-28",
+      "reason": "Next Check precedes Research Date on line 10. A future review date requires author input.",
+      "severity": "warning",
+      "fixable": false
+    },
+    {
+      "id": "P02",
+      "line": 33,
+      "text": "Revenue Growth YoY: 25.0%",
+      "reason": "Revenue grew from 800 to 960 (lines 20 and 32), so growth was 20.0%.",
+      "severity": "error",
+      "fixable": true
+    },
+    {
+      "id": "P03",
+      "line": 37,
+      "text": "Operating Margin: 16.0%",
+      "reason": "Operating income of 144 divided by revenue of 960 gives 15.0%.",
+      "severity": "error",
+      "fixable": true
+    },
+    {
+      "id": "P04",
+      "line": 38,
+      "text": "Net Income: 102",
+      "reason": "FY2025 net income is 112 in the authoritative extract on line 76.",
+      "severity": "error",
+      "fixable": true
+    },
+    {
+      "id": "P05",
+      "line": 47,
+      "text": "Net Debt: 186",
+      "reason": "Debt of 260 less cash of 84 equals 176 under the stated definition.",
+      "severity": "error",
+      "fixable": true
+    },
+    {
+      "id": "P06",
+      "line": 54,
+      "text": "The company generated less operating cash in FY2025 than in FY2024.",
+      "reason": "The direction is reversed. Operating cash rose from 128 to 156 (lines 26 and 39). Review the prose.",
+      "severity": "error",
+      "fixable": false
+    },
+    {
+      "id": "P07",
+      "line": 55,
+      "text": "The rise in gross margin proves every municipal customer renewed at a higher price.",
+      "reason": "Aggregate gross margin cannot establish universal renewals or customer-level repricing. No renewal records are supplied.",
+      "severity": "warning",
+      "fixable": false
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "N01",
+      "line": 5,
+      "text": "Company: Brindlewick Meter Works",
+      "reason": "Issuer matches line 62."
+    },
+    {
+      "id": "N02",
+      "line": 6,
+      "text": "Ticker: BWMW",
+      "reason": "Ticker matches line 63."
+    },
+    {
+      "id": "N03",
+      "line": 7,
+      "text": "Security: Class A common stock",
+      "reason": "Share class matches line 65."
+    },
+    {
+      "id": "N04",
+      "line": 8,
+      "text": "CIK: 0000914726",
+      "reason": "CIK matches line 64 including leading zeros."
+    },
+    {
+      "id": "N05",
+      "line": 9,
+      "text": "Currency: USD",
+      "reason": "Currency matches line 66."
+    },
+    {
+      "id": "N06",
+      "line": 11,
+      "text": "Unit: millions",
+      "reason": "Scale matches line 67."
+    },
+    {
+      "id": "N07",
+      "line": 60,
+      "text": "Publication Date: 2025-11-19",
+      "reason": "Publication follows year end and precedes research."
+    },
+    {
+      "id": "N08",
+      "line": 22,
+      "text": "Gross Margin: 39.0%",
+      "reason": "312 / 800 = 39%."
+    },
+    {
+      "id": "N09",
+      "line": 24,
+      "text": "Operating Margin: 15.0%",
+      "reason": "120 / 800 = 15%."
+    },
+    {
+      "id": "N10",
+      "line": 25,
+      "text": "Net Income: 88",
+      "reason": "FY2024 net income matches the rightmost data column."
+    },
+    {
+      "id": "N11",
+      "line": 28,
+      "text": "Free Cash Flow: 90",
+      "reason": "128 - 38 = 90."
+    },
+    {
+      "id": "N12",
+      "line": 35,
+      "text": "Gross Margin: 40.0%",
+      "reason": "384 / 960 = 40%."
+    },
+    {
+      "id": "N13",
+      "line": 41,
+      "text": "Free Cash Flow: 108",
+      "reason": "156 - 48 = 108."
+    },
+    {
+      "id": "N14",
+      "line": 53,
+      "text": "Gross margin widened by 100 basis points in FY2025. Free cash flow grew 20% year over year.",
+      "reason": "40% less 39% is 100 basis points and 108 / 90 - 1 is 20%."
+    },
+    {
+      "id": "N15",
+      "line": 79,
+      "text": "| Cash and Cash Equivalents | 84 | — |",
+      "reason": "Prior cash is explicitly omitted, not zero."
+    }
+  ]
+}

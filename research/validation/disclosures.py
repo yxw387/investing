@@ -19,7 +19,8 @@ def reconcile(doc, evidence, test):
     def add(key, ok, note, fix='Reconcile with dated primary evidence.'):
         checks.append(check(key, ok, note, fix, 'Critical'))
 
-    simulated = meta.get('simulated') or any(s.get('simulated') for s in sources)
+    simulated = (evidence.get('simulated') or any(d.get('simulated') for d in evidence.get('documents',{}).values())
+                 or meta.get('simulated') or any(s.get('simulated') for s in sources))
     add('environment', bool(simulated) == test, f'simulation marker={bool(simulated)}, test-mode={test}')
     add('date.cutoff', bool(cutoff and cutoff <= today()), meta.get('as_of'))
     if meta.get('valuation_date') or 'valuation' in doc['required']:
@@ -76,10 +77,23 @@ def reconcile(doc, evidence, test):
             if metric not in OBSERVED:
                 continue
             if metric == 'price':
-                add(prefix+'.price_date', (cutoff-when).days <= 7, when)
+                quote = day(c.get('price_date',s['published_at']))
+                valid_price = bool(quote and quote <= when and 0 <= (cutoff-quote).days <= 7)
+                add(prefix+'.price_date',valid_price,quote)
+                if not valid_price:
+                    continue
             elif not period or (not end and not parent):
                 add(prefix+'.period.'+metric, None, f"L{c['line']} {period}")
                 continue
+            year = re.match(r'(?:FY)?(\d{4})',period)
+            if year and int(year[1]) > (end or when).year+1:
+                add(prefix+'.future_period.'+period,False,f'{period} vs {end} / {when}')
+                continue
+            if year and int(year[1]) > (end or when).year and not s.get('period'):
+                add(prefix+'.unconfirmed_period.'+period,None,'Provide the fiscal-year mapping.')
+                continue
+            if metric != 'shares' and c.get('currency') and c['currency']!=meta.get('currency'):
+                add(prefix+'.currency.L'+str(c['line']),False,c['currency'])
             item = (period, metric)
             prior = ledger.get(item)
             if (parent and (not prior or prior[0] != parent)) or (prior and not parent):
@@ -94,13 +108,21 @@ def reconcile(doc, evidence, test):
         ok = actual == expected if expected and present(actual) else None
         add('identity.'+field, ok, f'{actual} vs {sorted(choices)}')
         # Only an isolated label typo with corroborating identity, never FX conversion.
-        if ok is False and test:
+        if ok is False and test and field!='company':
             edits.append(dict(field=field, before=actual, after=expected, reason='identity.'+field))
     if (sum(c['id'].startswith('identity.') and c['status']=='PASS' for c in checks) < 3
             or len(edits)>1):
         edits.clear()
+    identity_edits = edits[:]
+    mismatch = [c['id'] for c in checks if c['id'].startswith('identity.') and c['status']!='PASS']
     periods = [p for p,k in ledger if re.fullmatch(r'FY\d{4}',p)]
     latest = max(periods, default='')
+    doc['multiple_inputs'] = {}
+    for pair in [('', 'price'),(latest,'eps')]:
+        if pair in ledger and pair not in ambiguous:
+            c = ledger[pair][1]
+            if c.get('currency')==meta.get('currency'):
+                doc['multiple_inputs'][pair[1]]=c['value']
     ends = [day(s.get('period_end')) for s in available.values() if not s.get('amends') and s['cells']]
     last = max(filter(None, ends), default=None)
     if last and cutoff:
@@ -133,4 +155,12 @@ def reconcile(doc, evidence, test):
     add('facts.coverage', True if count else None, f'{count} observations')
     unsafe = any(c['status'] in ('UNKNOWN','FAIL') and not c['id'].startswith(('fact.','identity.')) and not c['id'].endswith('.dates')
                  for c in checks)
-    return checks, ([] if unsafe else edits)
+    if 'identity.company' in mismatch:
+        return checks,[]
+    if unsafe:
+        if identity_edits and all(c['status']=='PASS' or '.currency.L' in c['id'] or c['id'].startswith(('fact.', 'identity.')) for c in checks):
+            return checks, identity_edits
+        return checks, []
+    if mismatch and not (test and mismatch==['identity.security'] and not meta.get('security')):
+        return checks,identity_edits
+    return checks,edits
