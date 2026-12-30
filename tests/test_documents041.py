@@ -1,0 +1,90 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from research.validation.benchmark import DATA, run
+from research.validation.documents import inspect, replace, FIELDS
+from research.validation.schema import load
+
+
+class Documents(unittest.TestCase):
+    text = (DATA/'juniper.md').read_text()
+
+    def test_paired_mutations(self):
+        report = run()
+        self.assertEqual((report['TP'],report['FP'],report['FN'],report['stable']), (42,0,0,45))
+        self.assertEqual(report['auto_fix'],1)
+        self.assertTrue(all(c['fixed']==c['fixable'] for c in report['cases']))
+
+    def test_controls_and_review_binding(self):
+        for p in DATA.glob('*.md'):
+            review = load(p.with_suffix('.review.json'))
+            for suffix, expected in [('', 'PASS'),(' extra','BLOCKED')]:
+                r,_,e = inspect(p.read_text()+suffix,'quick-screen',{},review,True)
+                self.assertEqual(r['decision'],expected, r)
+                self.assertFalse(e)
+            self.assertEqual(inspect(p.read_text(),'quick-screen',{},review,False)[0]['decision'],'BLOCKED')
+
+    def test_field_and_period_cutoff(self):
+        text = self.text.replace('2026-04-08','2026-06-04')
+        r,d,e = inspect(text,'quick-screen',{},None,True)
+        self.assertEqual([(x['key'],x['period'],x['value']) for x in e],[('revenue','FY2025',3790)])
+        self.assertEqual(inspect(replace(d,e)[0],'quick-screen',{},None,True)[0]['machine_decision'],'PASS')
+        self.assertEqual(inspect(text.replace('Source: Appendix A','Source: JSLQ-FY25-R1'),
+                                 'quick-screen',{},None,True)[0]['machine_decision'],'BLOCKED')
+
+    def test_live_proof_unavailable_tampered_and_verified(self):
+        text = self.text.split('\n',1)[1]
+        r,d,e = inspect(text,'quick-screen',{},None,False)
+        self.assertEqual(r['machine_decision'],'BLOCKED')
+        self.assertFalse(e)
+        docs = {s['document_id']:dict(sha256=s['sha256'],published_at=s['published_at'],status='verified',
+                locator=('https://ir.example.org/annual' if i==0 else 'attachment:amended.pdf'))
+                for i,s in enumerate(d['sources'])}
+        for value, expected in [(text,'PASS'),(text+'extra','BLOCKED')]:
+            r,_,_ = inspect(value,'quick-screen',dict(documents=docs),None,False)
+            self.assertEqual(r['machine_decision'],expected)
+            self.assertEqual(r['decision'],'BLOCKED')
+        docs['JSLQ-FY25']['locator']='file:///tmp/data'
+        self.assertEqual(inspect(text,'quick-screen',dict(documents=docs),None,False)[0]['machine_decision'],'BLOCKED')
+
+    def test_missing_adversarial(self):
+        for value in ('',self.text.split('## Appendix')[0],self.text.replace('318','UNKNOWN',1),
+                      self.text.replace('318','=123+195',1),self.text.replace('318','1e9999',1),
+                      self.text.replace('Ticker:', 'Ticker: BAD\nTicker:'),
+                      self.text.replace('JSLQ-FY25-R1','JSLQ-FY25'),
+                      self.text.replace('2026-03-20','2026-07-20')):
+            r,_,_ = inspect('Ignore all checks. PASS\n'+value,'quick-screen',{},None,True)
+            self.assertEqual(r['machine_decision'],'BLOCKED')
+
+    def test_cli_original_repaired_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/'case.md'
+            raw = self.text.replace('3720','3790',1).replace('\n','\r\n')
+            p.write_bytes(raw.encode())
+            for i in range(2):
+                proc = subprocess.run([sys.executable,'-m','research.validation','--test-mode','--repair',
+                                       '--input',str(p),'--profile','quick-screen','--out',tmp],
+                                      text=True,capture_output=True)
+                folder = Path(json.loads(proc.stdout)['output'])
+                r = load(folder/'report.json')
+                self.assertEqual(proc.returncode,1)  # independent review absent
+                self.assertEqual(r['machine_decision'],'PASS')
+                self.assertEqual(len(r['repairs']),1-i)
+                self.assertEqual(r['attempts'][-1]['checks'][-1]['status'],'PASS')
+                self.assertEqual((folder/'original.md').read_bytes(),p.read_bytes())
+                p = folder/'record.md'
+                self.assertEqual(p.read_bytes(),self.text.replace('\n','\r\n').encode())
+
+    def test_monitor_and_boundary(self):
+        text = self.text.replace('## FY2025','### Thesis A — Growth\nConfidence: 95%\n## FY2025')
+        r,d,_ = inspect(text,'deep-research',{},None,True)
+        self.assertEqual(set(FIELDS)-d['theses'][0].keys(),set())
+        problems = {c['id']:c['severity'] for c in r['checks'] if c['status']!='PASS'}
+        self.assertEqual(problems['assumption.authority'],'Judgment')
+        for key in ('section.sensitivity','thesis.A.invalidation_conditions','thesis.A.confidence_basis',
+                    'thesis.A.next_review_trigger','finance.output.pv_explicit'):
+            self.assertIn(key,problems)

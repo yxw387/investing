@@ -1,4 +1,10 @@
-# 04｜投资研究基础设施 v0.4.0
+# 04｜投资研究基础设施 v0.4.1
+
+## 2026-12-30 · Markdown 验收
+
+01–03 直接传报告给 [Validator](validation/README.md)，00 读取报告和 theses.json，04 维护 [问题登记](validation/ISSUES-041.md) 和独立样本。模拟材料与正式研究隔离。修复不替代独立审查。旧版 JSON 审查契约保留。
+
+## 历史 v0.4.0
 
 ## 2026-12-30 · [Research Validator](validation/README.md)
 

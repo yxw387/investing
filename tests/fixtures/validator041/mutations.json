@@ -1,0 +1,380 @@
+[
+  {
+    "id": "harbor-01",
+    "file": "harbor.md",
+    "before": "\nTicker: HRQE",
+    "after": "\nTicker: XQZZ",
+    "category": "ticker",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-02",
+    "file": "harbor.md",
+    "before": "\nCIK: 0009900411",
+    "after": "\nCIK: 0009900499",
+    "category": "cik",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-03",
+    "file": "harbor.md",
+    "before": "\nCurrency: USD",
+    "after": "\nCurrency: GBP",
+    "category": "currency",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-04",
+    "file": "harbor.md",
+    "before": "\nSecurity: Common stock",
+    "after": "\nSecurity: Preferred shares",
+    "category": "security",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-05",
+    "file": "harbor.md",
+    "before": "\nResearch Date: 2026-04-15",
+    "after": "\nResearch Date: 2025-01-01",
+    "category": "lookahead",
+    "severity": "Critical",
+    "fixable": false
+  },
+  {
+    "id": "harbor-06",
+    "file": "harbor.md",
+    "before": "\nNext Check: 2026-05-12 (quarterly results)",
+    "after": "\nNext Check: TBD",
+    "category": "next_check",
+    "severity": "Major",
+    "fixable": false
+  },
+  {
+    "id": "harbor-07",
+    "file": "harbor.md",
+    "before": "| Revenue | 825 | 940 | 1050 |",
+    "after": "| Revenue | 852 | 940 | 1050 |",
+    "category": "financial_value",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-08",
+    "file": "harbor.md",
+    "before": "| Revenue | 825 | 940 | 1050 |",
+    "after": "| Revenue | 825 | 940 | 940 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-09",
+    "file": "harbor.md",
+    "before": "| Operating income | 85 | 99 | 124 |",
+    "after": "| Operating income | 85 | 999 | 124 |",
+    "category": "financial_value",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-10",
+    "file": "harbor.md",
+    "before": "| Net income | 52 | 68 | 84 |",
+    "after": "| Net income | 52 | 68 | -84 |",
+    "category": "sign",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-11",
+    "file": "harbor.md",
+    "before": "| Operating cash flow | 93 | 107 | 138 |",
+    "after": "| Operating cash flow | 93 | 138 | 138 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-12",
+    "file": "harbor.md",
+    "before": "| Capital expenditures | 35 | 39 | 48 |",
+    "after": "| Capital expenditures | 35 | 39 | 48000 |",
+    "category": "scale",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-13",
+    "file": "harbor.md",
+    "before": "| Free cash flow | 58 | 68 | 90 |",
+    "after": "| Free cash flow | 128 | 68 | 90 |",
+    "category": "cash_flow_math",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "harbor-14",
+    "file": "harbor.md",
+    "before": "Trailing P/E = USD 31.50 / USD 2.10 = 15.0x.",
+    "after": "Trailing P/E = USD 31.50 / USD 2.10 = 18.0x.",
+    "category": "valuation_math",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-01",
+    "file": "alder.md",
+    "before": "\nTicker: ALMS",
+    "after": "\nTicker: XQZZ",
+    "category": "ticker",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-02",
+    "file": "alder.md",
+    "before": "\nCIK: 0009900412",
+    "after": "\nCIK: 0009900499",
+    "category": "cik",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-03",
+    "file": "alder.md",
+    "before": "\nCurrency: EUR",
+    "after": "\nCurrency: GBP",
+    "category": "currency",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-04",
+    "file": "alder.md",
+    "before": "\nSecurity: Ordinary shares",
+    "after": "\nSecurity: Preferred shares",
+    "category": "security",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-05",
+    "file": "alder.md",
+    "before": "\nResearch Date: 2026-02-12",
+    "after": "\nResearch Date: 2025-01-01",
+    "category": "lookahead",
+    "severity": "Critical",
+    "fixable": false
+  },
+  {
+    "id": "alder-06",
+    "file": "alder.md",
+    "before": "\nNext Check: 2026-04-21 (interim statement)",
+    "after": "\nNext Check: TBD",
+    "category": "next_check",
+    "severity": "Major",
+    "fixable": false
+  },
+  {
+    "id": "alder-07",
+    "file": "alder.md",
+    "before": "| FY2023 | 610 | 212 | 43 | 25 | 51 | 136 |",
+    "after": "| FY2023 | 601 | 212 | 43 | 25 | 51 | 136 |",
+    "category": "financial_value",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-08",
+    "file": "alder.md",
+    "before": "| FY2023 | 610 | 212 | 43 | 25 | 51 | 136 |",
+    "after": "| FY2023 | 610 | 221 | 43 | 25 | 51 | 136 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-09",
+    "file": "alder.md",
+    "before": "| FY2024 | 648 | 221 | 37 | 19 | 46 | 152 |",
+    "after": "| FY2024 | 648 | 221 | 37 | 19 | 49 | 152 |",
+    "category": "stale_revision",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-10",
+    "file": "alder.md",
+    "before": "| FY2024 | 648 | 221 | 37 | 19 | 46 | 152 |",
+    "after": "| FY2024 | 648 | 221 | 37 | 19 | 46 | 155 |",
+    "category": "stale_revision",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-11",
+    "file": "alder.md",
+    "before": "| FY2024 | 648 | 221 | 37 | 19 | 46 | 152 |",
+    "after": "| FY2024 | 648 | 221 | 12 | 19 | 46 | 152 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-12",
+    "file": "alder.md",
+    "before": "| FY2025 | 663 | 205 | 12 | -6 | 41 | 189 |",
+    "after": "| FY2025 | 663 | 205 | 12 | 6 | 41 | 189 |",
+    "category": "sign",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-13",
+    "file": "alder.md",
+    "before": "| FY2025 | 663 | 205 | 12 | -6 | 41 | 189 |",
+    "after": "| FY2025 | 663 | 205 | 12 | -6 | 41 | 189000 |",
+    "category": "scale",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "alder-14",
+    "file": "alder.md",
+    "before": "| FY2025 | 663 | 205 | 12 | -6 | 41 | 189 |",
+    "after": "| FY2025 | 663 | 205 | 12 | -6 | 46 | 189 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-01",
+    "file": "juniper.md",
+    "before": "\nTicker: JSLQ",
+    "after": "\nTicker: XQZZ",
+    "category": "ticker",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-02",
+    "file": "juniper.md",
+    "before": "\nCIK: 0009900413",
+    "after": "\nCIK: 0009900499",
+    "category": "cik",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-03",
+    "file": "juniper.md",
+    "before": "\nCurrency: CNY",
+    "after": "\nCurrency: GBP",
+    "category": "currency",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-04",
+    "file": "juniper.md",
+    "before": "\nSecurity: Class A ordinary shares",
+    "after": "\nSecurity: Preferred shares",
+    "category": "security",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-05",
+    "file": "juniper.md",
+    "before": "\nResearch Date: 2026-05-04",
+    "after": "\nResearch Date: 2025-01-01",
+    "category": "lookahead",
+    "severity": "Critical",
+    "fixable": false
+  },
+  {
+    "id": "juniper-06",
+    "file": "juniper.md",
+    "before": "\nNext Check: 2026-08-20 (half-year results)",
+    "after": "\nNext Check: TBD",
+    "category": "next_check",
+    "severity": "Major",
+    "fixable": false
+  },
+  {
+    "id": "juniper-07",
+    "file": "juniper.md",
+    "before": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |",
+    "after": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3790 |",
+    "category": "stale_revision",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-08",
+    "file": "juniper.md",
+    "before": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3480 |",
+    "after": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-09",
+    "file": "juniper.md",
+    "before": "| Operating income | 318 |",
+    "after": "| Operating income | 381 |",
+    "category": "financial_value",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-10",
+    "file": "juniper.md",
+    "before": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3480 |\n| Operating income | 297 |\n| Net income | 196 |",
+    "after": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3480 |\n| Operating income | 297 |\n| Net income | -196 |",
+    "category": "sign",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-11",
+    "file": "juniper.md",
+    "before": "| Cash | 571 |",
+    "after": "| Cash | 542 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-12",
+    "file": "juniper.md",
+    "before": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3480 |\n| Operating income | 297 |\n| Net income | 196 |\n| Cash | 542 |\n| Total debt | 810 |",
+    "after": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3480 |\n| Operating income | 297 |\n| Net income | 196 |\n| Cash | 542 |\n| Total debt | 810000 |",
+    "category": "scale",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-13",
+    "file": "juniper.md",
+    "before": "| Total assets | 4610 |",
+    "after": "| Total assets | 4160 |",
+    "category": "financial_value",
+    "severity": "Critical",
+    "fixable": true
+  },
+  {
+    "id": "juniper-14",
+    "file": "juniper.md",
+    "before": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3480 |\n| Operating income | 297 |",
+    "after": "| Metric | Value |\n| --- | ---: |\n| Revenue | 3720 |\n| Operating income | 318 |\n| Net income | 206 |\n| Cash | 571 |\n| Total debt | 825 |\n| Total assets | 4610 |\n\n## FY2024\n\nSource: Appendix A\n\n| Metric | Value |\n| --- | ---: |\n| Revenue | 3480 |\n| Operating income | 318 |",
+    "category": "wrong_period",
+    "severity": "Critical",
+    "fixable": true
+  }
+]

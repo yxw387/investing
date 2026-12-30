@@ -23,6 +23,12 @@ jobs:
         run: |
           mkdir -p work/acceptance
           python3 -m research.validation.replay > work/acceptance/replay.json
+      - name: Markdown acceptance and mutation evidence
+        run: |
+          python3 -m research.validation.benchmark > work/acceptance/benchmark.json
+          for path in tests/fixtures/validator041/*.md; do
+            python3 -m research.validation --test-mode --profile quick-screen --input "$path" --review "${path%.md}.review.json" --out work/acceptance
+          done
       - name: Validate independently reviewed MU and public submissions
         run: |
           python3 -m research.validation --profile quick-screen --input research/validation/examples/mu.json --evidence research/validation/examples/mu.evidence.json --review research/validation/examples/mu.review.json --out work/acceptance
@@ -36,5 +42,6 @@ jobs:
           retention-days: 14
           path: |
             work/acceptance/replay.json
+            work/acceptance/benchmark.json
             work/acceptance/run-*/report.md
             work/acceptance/run-*/report.json
