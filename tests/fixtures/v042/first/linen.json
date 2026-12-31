@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "id": "environment",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "simulation marker=True, test-mode=True",
+      "fix": ""
+    },
+    {
+      "id": "date.cutoff",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2026-04-16",
+      "fix": ""
+    },
+    {
+      "id": "source.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "1",
+      "fix": ""
+    },
+    {
+      "id": "source.A.document",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "L40 annual",
+      "fix": ""
+    },
+    {
+      "id": "source.A.dates",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31 / 2026-01-26 / cutoff 2026-04-16",
+      "fix": ""
+    },
+    {
+      "id": "source.A.period.component_l1revenue",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L61 ",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "identity.ticker",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "TBTX vs ['TBTX']",
+      "fix": ""
+    },
+    {
+      "id": "identity.company",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Thornbloom Textiles Corp. vs ['Thornbloom Textiles Corp.']",
+      "fix": ""
+    },
+    {
+      "id": "identity.cik",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "9900000103 vs ['9900000103']",
+      "fix": ""
+    },
+    {
+      "id": "identity.security",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Common stock vs ['Common stock']",
+      "fix": ""
+    },
+    {
+      "id": "identity.currency",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "USD vs ['USD']",
+      "fix": ""
+    },
+    {
+      "id": "source.freshness",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31",
+      "fix": ""
+    },
+    {
+      "id": "fact.history.FY2025.ebit.L29",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L29 243 / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history.FY2025.revenue.L30",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L30 810 / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "facts.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2 observations",
+      "fix": ""
+    },
+    {
+      "id": "section.next_check",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "2026-12-31",
+      "fix": ""
+    },
+    {
+      "id": "review.missing",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "Independent review not supplied",
+      "fix": "Have a separate reviewer inspect the original evidence for this exact input and profile."
+    }
+  ],
+  "digest": "d35a8133781cb979efa0205cb7978ad0f3ef517345dfc3f6a5ce5399924f4075",
+  "repairs": []
+}

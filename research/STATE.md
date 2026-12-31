@@ -1,4 +1,12 @@
-# 04｜投资研究基础设施 v0.4.1
+# 04｜投资研究基础设施 v0.4.2
+
+## 2026-12-31 · 结构化生产与自主验收
+
+[新建研究入口](validation/STRUCTURED.md) · [01–03 生产 Skill](../.cursor/skills/structured-research/SKILL.md)。00 使用 work/validation/inbox.json 的 decisions。04 运行 python3 -m research.validation.quality。独立审查不可用时保留 REVIEW_PENDING。没有安装常驻监听或开通付费服务。
+
+本地 162 项通过，既有 138 项未新增回归。结构化 27/27 安全修复，含重大缺陷样本 0/9 错误放行。陌生 Markdown 首轮 0/2，揭晓后回归 1/2。MU 仅通过档案切片，NVDA、MRNA 缺证券类别。对模拟单句委托已实测委派和归档，不能推断所有外部原件均可自动获取。
+
+## 历史 v0.4.1
 
 ## 2026-12-30 · Markdown 验收
 

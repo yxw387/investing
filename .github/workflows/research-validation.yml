@@ -29,6 +29,10 @@ jobs:
           for path in tests/fixtures/validator041/*.md; do
             python3 -m research.validation --test-mode --profile quick-screen --input "$path" --review "${path%.md}.review.json" --out work/acceptance
           done
+      - name: Structured quality gate and isolated historical replay
+        run: |
+          python3 -m research.validation.contract > work/acceptance/schema.json
+          python3 -m research.validation.quality --out work/acceptance/structured
       - name: Validate independently reviewed MU and public submissions
         run: |
           python3 -m research.validation --profile quick-screen --input research/validation/examples/mu.json --evidence research/validation/examples/mu.evidence.json --review research/validation/examples/mu.review.json --out work/acceptance
@@ -43,5 +47,7 @@ jobs:
           path: |
             work/acceptance/replay.json
             work/acceptance/benchmark.json
+            work/acceptance/structured/quality.json
+            work/acceptance/schema.json
             work/acceptance/run-*/report.md
             work/acceptance/run-*/report.json

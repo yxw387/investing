@@ -1,0 +1,11 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Vervelight Timber Corp.
+L3  Common stock | VLTM | CIK 9900000009
+L4  Annual report issued 2026-01-31 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 580
+L7  Cost of revenue | 319
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 75
+L10  Total interest-bearing debt | 204
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.

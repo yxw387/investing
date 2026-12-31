@@ -1,0 +1,15 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Copperwren Switchgear Corp.
+L3  Common stock | CWSC | CIK 9900000006
+L4  Annual report issued 2026-03-10 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 2400
+L7  Cost of revenue | 1680
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 291
+L10  Total interest-bearing debt | 503
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.
+L12  Separate earnings release | Copperwren Switchgear Corp. | CWSC
+L13  Issued 2026-03-03 | Year ended 2025-12-31 | USD million
+L14  Net revenue | 2800
+L15  Neither publication identifies an amendment or reconciliation.

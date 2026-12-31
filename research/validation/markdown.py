@@ -366,6 +366,9 @@ def parse(text: str) -> dict:
                     if row_key and not _period(header) and len(headers) > 2 and _norm(header) not in ("value", "corrected", "correctedamount", "新值", "修订后", "restated"):
                         continue
                     cell(key, raw, offset, section, when, row[0] + " " + header if row_key else header)
+                    labels = {_norm(h):v for h,v in zip(headers,row)}
+                    if not source and labels.get('source') and labels.get('location'):
+                        report['cells'][-1]['citation'] = [labels['source'],labels['location']]
                 continue
 
         amounts = re.match(r"amounts? in (.+)", s, re.I)
@@ -393,6 +396,9 @@ def parse(text: str) -> dict:
         if not pair:
             continue
         label, val = _clean(pair[1]), _clean(pair[2]).rstrip(".。")
+        marker = re.match(r'^(L\d+)\s+(.+)$',label,re.I) if source else None
+        if marker:
+            label = marker[2]
         name = _norm(label)
         if META.get(name) == "document_id" and (not source or source["document_id"]):
             source = _source(val, n)
@@ -401,6 +407,8 @@ def parse(text: str) -> dict:
             currency = unit = None
             period = ""
             scope = "history"
+        if source and name=='fiscalyearend' and re.fullmatch(r'\d{4}-\d{2}-\d{2}',val):
+            source['annual_end']='FY'+val[:4]
         if thesis and name in THESIS:
             key = THESIS[name]
             thesis["locations"][key] = n
@@ -434,7 +442,27 @@ def parse(text: str) -> dict:
             if key:
                 dated = re.search(r"[(（](FY\d{4})(?: YoY)?[)）]$",label,re.I)
                 when = _period(year[1]) if year else _period(dated[1]) if dated else period
+                cite = re.fullmatch(r'(.+?)\s+\(([\w.-]+),\s*(L\d+)\)',val,re.I)
+                if cite:
+                    val = cite[1]
+                if marker and not when and source.get('annual_end'):
+                    when = source['annual_end']
                 cell(key, val, line.find(val, pair.start(2)), scope, when, label)
+                if marker:
+                    source['cells'][-1]['marker'] = marker[1]
+                elif cite and not source:
+                    report['cells'][-1]['citation'] = list(cite.groups()[1:])
     report["sources"] = [d for d in report["sources"] if d["document_id"] or d["published_at"]
                          or d["cells"] or d["url"] or d["identity"]]
+    # Resolve only explicit, unique document/line links. Never guess a missing year.
+    for c in report['cells']:
+        if 'citation' not in c:
+            continue
+        doc_id, label = c['citation']
+        matches = [x for s in report['sources'] if s['document_id']==doc_id
+                   for x in s['cells'] if x.get('marker')==label]
+        if len(matches)!=1 or matches[0]['key']!=c['key'] or (c['period'] and c['period']!=matches[0]['period']):
+            report['unknown'].append(dict(line=c['line'],reason='ambiguous citation'))
+        else:
+            c['period']=matches[0]['period']
     return report

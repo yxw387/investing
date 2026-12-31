@@ -1,0 +1,342 @@
+[
+  {
+    "id": "clean",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": []
+  },
+  {
+    "id": "surplus",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": []
+  },
+  {
+    "id": "outlook",
+    "format": "structured",
+    "expected": "BLOCKED",
+    "errors": [
+      {
+        "target": "claim.forecast",
+        "severity": "Critical",
+        "fixable": false,
+        "reason": "L11 explicitly denies issuing a sales forecast. No numeric check can validate the attribution.",
+        "semantic": true
+      }
+    ]
+  },
+  {
+    "id": "missing",
+    "format": "structured",
+    "expected": "BLOCKED",
+    "errors": [
+      {
+        "target": "fact.debt.evidence",
+        "severity": "Critical",
+        "fixable": false,
+        "reason": "No verified amount on L10. The issuer withheld the debt balance.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "perpetuity",
+    "format": "structured",
+    "expected": "BLOCKED",
+    "errors": [
+      {
+        "target": "metric.terminal",
+        "severity": "Critical",
+        "fixable": false,
+        "reason": "Perpetual growth exceeds the discount rate. Changing investor assumptions requires owner judgment.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "disputed",
+    "format": "structured",
+    "expected": "BLOCKED",
+    "errors": [
+      {
+        "target": "fact.sales.evidence",
+        "severity": "Critical",
+        "fixable": false,
+        "reason": "L6 and L14 report incompatible revenue for the same year. Neither document formally supersedes the other.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "inverted",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "fact.sales.raw_value",
+        "severity": "Critical",
+        "fixable": true,
+        "reason": "L6 reports USD 1120 million.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_profit",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 280 from sales and cost using sub.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_margin",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 0.25 from gross_profit and sales using ratio.",
+        "semantic": false
+      },
+      {
+        "target": "metric.net_debt",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 189 from debt and cash using sub.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "stale",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "fact.cost.raw_value",
+        "severity": "Critical",
+        "fixable": true,
+        "reason": "L7 reports USD 1890 million.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_profit",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 1260 from sales and cost using sub.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_margin",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 0.4 from gross_profit and sales using ratio.",
+        "semantic": false
+      },
+      {
+        "target": "metric.net_debt",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 565 from debt and cash using sub.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "decimal",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "fact.cash.raw_value",
+        "severity": "Critical",
+        "fixable": true,
+        "reason": "L9 reports USD 75 million.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_profit",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 261 from sales and cost using sub.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_margin",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 0.45 from gross_profit and sales using ratio.",
+        "semantic": false
+      },
+      {
+        "target": "metric.net_debt",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 129 from debt and cash using sub.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "swapped",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "fact.cash.raw_value",
+        "severity": "Critical",
+        "fixable": true,
+        "reason": "L9 reports USD 143 million.",
+        "semantic": false
+      },
+      {
+        "target": "fact.debt.raw_value",
+        "severity": "Critical",
+        "fixable": true,
+        "reason": "L10 reports USD 419 million.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_profit",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 294 from sales and cost using sub.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_margin",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 0.3 from gross_profit and sales using ratio.",
+        "semantic": false
+      },
+      {
+        "target": "metric.net_debt",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 276 from debt and cash using sub.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "subtotal",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "fact.debt.raw_value",
+        "severity": "Critical",
+        "fixable": true,
+        "reason": "L10 reports USD 390 million.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_profit",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 1435 from sales and cost using sub.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_margin",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 0.35 from gross_profit and sales using ratio.",
+        "semantic": false
+      },
+      {
+        "target": "metric.net_debt",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 143 from debt and cash using sub.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "rounding",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "metric.gross_profit",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 247 from sales and cost using sub.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_margin",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 0.325 from gross_profit and sales using ratio.",
+        "semantic": false
+      },
+      {
+        "target": "metric.net_debt",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 62 from debt and cash using sub.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "dropped",
+    "format": "structured",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "metric.gross_profit",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 352 from sales and cost using sub.",
+        "semantic": false
+      },
+      {
+        "target": "metric.gross_margin",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected 0.55 from gross_profit and sales using ratio.",
+        "semantic": false
+      },
+      {
+        "target": "metric.net_debt",
+        "severity": "Major",
+        "fixable": true,
+        "reason": "Expected -52 from debt and cash using sub.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "orchard",
+    "format": "markdown",
+    "expected": "PASS",
+    "errors": []
+  },
+  {
+    "id": "freight",
+    "format": "markdown",
+    "expected": "PASS",
+    "errors": [
+      {
+        "target": "fact.revenue.raw_value",
+        "severity": "Critical",
+        "fixable": true,
+        "reason": "The transposed revenue figure should read 1350 as shown in annual L1.",
+        "semantic": false
+      }
+    ]
+  },
+  {
+    "id": "linen",
+    "format": "markdown",
+    "expected": "BLOCKED",
+    "errors": [
+      {
+        "target": "claim.supply",
+        "severity": "Critical",
+        "fixable": false,
+        "reason": "Annual L3 explicitly states that no new supply agreements have been signed.",
+        "semantic": true
+      }
+    ]
+  }
+]

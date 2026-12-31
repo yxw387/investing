@@ -1,0 +1,63 @@
+{
+  "simulated": true,
+  "identity": {
+    "company": "Orielquay Instruments Inc.",
+    "ticker": "OQIX",
+    "security": "Common stock",
+    "currency": "USD",
+    "cik": "9900000001"
+  },
+  "documents": {
+    "annual": {
+      "id": "annual",
+      "locator": "simulated:clean.txt",
+      "period_end": "2025-12-31",
+      "published_at": "2026-02-17",
+      "simulated": true,
+      "status": "verified",
+      "sha256": "a6501f6d48ae7d217621194aeb4ef7e8fc67bf49452513ad80286c177cb3f065",
+      "facts": [
+        {
+          "id": "sales",
+          "metric": "revenue",
+          "source_id": "annual",
+          "period": "2025-12-31",
+          "currency": "USD",
+          "unit": "million",
+          "location": "L6",
+          "raw_value": 1250
+        },
+        {
+          "id": "cost",
+          "metric": "cost_of_revenue",
+          "source_id": "annual",
+          "period": "2025-12-31",
+          "currency": "USD",
+          "unit": "million",
+          "location": "L7",
+          "raw_value": 750
+        },
+        {
+          "id": "cash",
+          "metric": "cash_and_equivalents",
+          "source_id": "annual",
+          "period": "2025-12-31",
+          "currency": "USD",
+          "unit": "million",
+          "location": "L9",
+          "raw_value": 190
+        },
+        {
+          "id": "debt",
+          "metric": "interest_bearing_debt",
+          "source_id": "annual",
+          "period": "2025-12-31",
+          "currency": "USD",
+          "unit": "million",
+          "location": "L10",
+          "raw_value": 310
+        }
+      ]
+    }
+  }
+}

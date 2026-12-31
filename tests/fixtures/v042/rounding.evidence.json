@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "ticker": "HCTL",
+    "cik": "9900000012",
+    "security": "Common stock",
+    "currency": "USD",
+    "company": "Helmcrag Transport Ltd."
+  },
+  "documents": {
+    "annual": {
+      "id": "annual",
+      "locator": "simulated:rounding.txt",
+      "published_at": "2026-03-04",
+      "period_end": "2025-12-31",
+      "amends": null,
+      "status": "verified",
+      "facts": [
+        {
+          "id": "sales",
+          "metric": "revenue",
+          "source_id": "annual",
+          "raw_value": 760,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L6"
+        },
+        {
+          "id": "cost",
+          "metric": "cost_of_revenue",
+          "source_id": "annual",
+          "raw_value": 513,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L7"
+        },
+        {
+          "id": "cash",
+          "metric": "cash_and_equivalents",
+          "source_id": "annual",
+          "raw_value": 68,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L9"
+        },
+        {
+          "id": "debt",
+          "metric": "total_debt",
+          "source_id": "annual",
+          "raw_value": 130,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L10"
+        }
+      ]
+    }
+  }
+}

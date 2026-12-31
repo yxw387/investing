@@ -1,0 +1,40 @@
+{
+  "digest": "f9982ce4d469afe26b06f1513d4c05856739dfd18824b4f21f4a821c97dbff69",
+  "reviewer": "/root/review_set",
+  "checked_at": "2026-12-31T03:34:44.065027+00:00",
+  "sources": {
+    "annual": {
+      "status": "verified",
+      "locator": "simulated:outlook.txt",
+      "evidence": "Reedknoll Furnishings Inc.，Common stock | RKFI | CIK 9900000003，Annual report issued 2026-02-02 | Year ended 2025-12-31 | USD million。截止 2026-04-15 所给原件未标示修订。annual L6–7 收入 1650 减成本 990 得毛利 660，660/1650 = 40%。annual L9–10 有息债务减现金及等价物为 397 − 314 = 83。"
+    }
+  },
+  "claims": {
+    "forecast": {
+      "status": "contradicted",
+      "evidence": "annual L11 明示未预测下一财年销售；L6 为已实现收入。销售翻倍的归因与原文明示相反。"
+    }
+  },
+  "topics": {
+    "support": "annual L11 明示未预测下一财年销售；L6 为已实现收入。销售翻倍的归因与原文明示相反。",
+    "negatives": "annual L11 明示未预测下一财年销售；L6 为已实现收入。销售翻倍的归因与原文明示相反。",
+    "bias": "同时核对成本 990 与收入 1650，仅一年样本无法验证定价权或校准延续概率。",
+    "cycle": "仅 2025 年毛利率 40%，缺多期价格及资本支出，无法判断周期位置。",
+    "guidance": "annual L11 明示未预测下一财年销售；L6 为已实现收入。",
+    "price": "模拟原件未提供股价，不足以反推隐含增长或投资回报。",
+    "assumptions": "本次毛利率计算未要求未来增长或再投资假设。原件缺少投入资本，无法判断增量回报。",
+    "double_count": "毛利仅扣除一次营业成本，净债务按债务减现金核对。无独立竞争溢价或风险折价项目。",
+    "loss": "annual L9–10 有息债务减现金及等价物为 397 − 314 = 83。若成本长期侵蚀毛利并耗尽流动性，股东可能因被迫增发而永久受损。下期报告观察现金下降与毛利率收缩是否并存。",
+    "failure": "annual L11 已否定管理层发布翻倍指引。下一份正式展望仅可更新其发布日后的判断。"
+  },
+  "issues": [
+    {
+      "target": "forecast",
+      "severity": "Critical",
+      "problem": "将未发布的销售翻倍预测归于管理层。",
+      "evidence": "annual L11 明示未预测下一财年销售；L6 为已实现收入。销售翻倍的归因与原文明示相反。",
+      "impact": "错误抬高下一财年增长预期。",
+      "fix": "撤销翻倍指引，保留截至日未提供预测的原文说明。"
+    }
+  ]
+}

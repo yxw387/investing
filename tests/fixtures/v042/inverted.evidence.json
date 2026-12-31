@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "ticker": "OTBX",
+    "cik": "9900000007",
+    "security": "Common stock",
+    "currency": "USD",
+    "company": "Oakthrum Bearings Inc."
+  },
+  "documents": {
+    "annual": {
+      "id": "annual",
+      "locator": "simulated:inverted.txt",
+      "published_at": "2026-02-01",
+      "period_end": "2025-12-31",
+      "amends": null,
+      "status": "verified",
+      "facts": [
+        {
+          "id": "sales",
+          "metric": "revenue",
+          "source_id": "annual",
+          "raw_value": 1120,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L6"
+        },
+        {
+          "id": "cost",
+          "metric": "cost_of_revenue",
+          "source_id": "annual",
+          "raw_value": 840,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L7"
+        },
+        {
+          "id": "cash",
+          "metric": "cash_and_equivalents",
+          "source_id": "annual",
+          "raw_value": 94,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L9"
+        },
+        {
+          "id": "debt",
+          "metric": "total_debt",
+          "source_id": "annual",
+          "raw_value": 283,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L10"
+        }
+      ]
+    }
+  }
+}

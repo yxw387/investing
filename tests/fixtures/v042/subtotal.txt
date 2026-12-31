@@ -1,0 +1,11 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Grayfinch Assembly Inc.
+L3  Common stock | GFAY | CIK 9900000011
+L4  Annual report issued 2026-02-22 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 4100
+L7  Cost of revenue | 2665
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 247
+L10  Total interest-bearing debt | 390
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.

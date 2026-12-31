@@ -1,0 +1,125 @@
+{
+  "checks": [
+    {
+      "id": "environment",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "simulation marker=True, test-mode=True",
+      "fix": ""
+    },
+    {
+      "id": "date.cutoff",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2026-04-16",
+      "fix": ""
+    },
+    {
+      "id": "source.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "1",
+      "fix": ""
+    },
+    {
+      "id": "source.A.document",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "L29 annual",
+      "fix": ""
+    },
+    {
+      "id": "source.A.dates",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31 / 2026-02-21 / cutoff 2026-04-16",
+      "fix": ""
+    },
+    {
+      "id": "source.A.period.component_l1revenue",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L50 ",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "identity.ticker",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "CGSR vs ['CGSR']",
+      "fix": ""
+    },
+    {
+      "id": "identity.company",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Cidergrove Sorting Inc. vs ['Cidergrove Sorting Inc.']",
+      "fix": ""
+    },
+    {
+      "id": "identity.cik",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "9900000101 vs ['9900000101']",
+      "fix": ""
+    },
+    {
+      "id": "identity.security",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Common stock vs ['Common stock']",
+      "fix": ""
+    },
+    {
+      "id": "identity.currency",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "USD vs ['USD']",
+      "fix": ""
+    },
+    {
+      "id": "source.freshness",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31",
+      "fix": ""
+    },
+    {
+      "id": "fact.history..revenue.L18",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L18 640 / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history..ebit.L19",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L19 128 / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "facts.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2 observations",
+      "fix": ""
+    },
+    {
+      "id": "section.next_check",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "2026-12-31",
+      "fix": ""
+    },
+    {
+      "id": "review.missing",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "Independent review not supplied",
+      "fix": "Have a separate reviewer inspect the original evidence for this exact input and profile."
+    }
+  ],
+  "digest": "4fba1a4efc7c13939e16919a3bed5f29733bc655d1eff62674bef48dcda772de",
+  "repairs": []
+}

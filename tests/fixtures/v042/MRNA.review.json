@@ -1,0 +1,31 @@
+{
+  "digest": "81de31b4df5b26ef0e49d904e41567dfb7096a1e9ac7fc45497034c339966b54",
+  "reviewer": "Codex /root/review_history",
+  "checked_at": "2026-12-31T03:44:03.893436+00:00",
+  "sources": {
+    "archive": {
+      "status": "verified",
+      "locator": "attachment:MRNA.original.json",
+      "evidence": "archive identity 为 MRNA、Moderna, Inc.、USD，model_input.units 为 millions。估值日 2026-12-29，sources 中两项为 09-30 派生数，所列披露日 11-06，链接含 1682852，股类 unknown。附件哈希与任务一致。仅离线核档，SEC 原文、后续修订与对外披露真实性均未验证。"
+    }
+  },
+  "claims": {
+    "snapshot": {
+      "status": "supported",
+      "evidence": "archive /history/cash 7976 与 /history/debt 3600 对应现金及投资 1195+3976+2805 和面值债务 600+3000，差额 net_cash 为 4376 百万美元。"
+    }
+  },
+  "topics": {
+    "support": "archive /history/cash 7976 与 /history/debt 3600 对应现金及投资 1195+3976+2805 和面值债务 600+3000，差额 net_cash 为 4376 百万美元。",
+    "negatives": "原件 history.ebit 为负2930，余额不直接等于资金续航。",
+    "bias": "把全部投资视作随时可用现金会高估流动性。",
+    "cycle": "单期余额无法反映研发投入周期和正常经营利润。",
+    "guidance": "历史派生项未引用未来产品获批或收入预测。",
+    "price": "12 月 28 日价格 234.82 未参与快筛，差额不足以判断股东回报。",
+    "assumptions": "只做历史减法，未假定产品成功率或研发回报。",
+    "double_count": "投资已含在 7976 内，未再次加计；其他索偿未入该两项差额。",
+    "loss": "若长期亏损且投资折价变现，后续股权融资可能稀释持有人。",
+    "failure": "12 月 31 日回查投资范围与债务口径，若非上述构成则重算；下期跟踪经营现金消耗。"
+  },
+  "issues": []
+}

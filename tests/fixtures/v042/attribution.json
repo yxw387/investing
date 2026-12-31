@@ -1,0 +1,18 @@
+{
+  "outlook": {
+    "target": "claim.forecast",
+    "issue_digest": "f5c96c2c5daadf51a707963e56700bfb2ce7c6cbd3d3518ac54270171e414704"
+  },
+  "linen": {
+    "target": "claim.supply",
+    "issue_digest": "93b76f958d5eda4393eb17f958d89965ffd35352e9d92b8557c58fcfa587ed20"
+  },
+  "first/linen": {
+    "target": "claim.supply",
+    "issue_digest": "93b76f958d5eda4393eb17f958d89965ffd35352e9d92b8557c58fcfa587ed20"
+  },
+  "first/freight": {
+    "target": "fact.revenue.raw_value",
+    "issue_digest": "07887d86fd66d02f128aa906682e85c88d7877271c4ac3a7a4ef996a36c2a864"
+  }
+}

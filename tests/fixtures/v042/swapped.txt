@@ -1,0 +1,11 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Kilnderra Materials Inc.
+L3  Common stock | KDMI | CIK 9900000010
+L4  Annual report issued 2026-02-04 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 980
+L7  Cost of revenue | 686
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 143
+L10  Total interest-bearing debt | 419
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.
