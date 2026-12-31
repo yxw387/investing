@@ -1,0 +1,11 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Helmcrag Transport Ltd.
+L3  Common stock | HCTL | CIK 9900000012
+L4  Annual report issued 2026-03-04 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 760
+L7  Cost of revenue | 513
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 68
+L10  Total interest-bearing debt | 130
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.

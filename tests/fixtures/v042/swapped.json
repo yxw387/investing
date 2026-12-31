@@ -1,0 +1,125 @@
+{
+  "research_id": "swapped",
+  "schema_version": "0.4.2",
+  "author": "Synthetic Analyst",
+  "company": "Kilnderra Materials Inc.",
+  "security_identity": {
+    "ticker": "KDMI",
+    "cik": "9900000010",
+    "security": "Common stock",
+    "currency": "USD",
+    "company": "Kilnderra Materials Inc."
+  },
+  "research_type": "quick-screen",
+  "information_cutoff": "2026-04-15",
+  "research_date": "2026-04-16",
+  "sources": [
+    {
+      "id": "annual",
+      "locator": "simulated:swapped.txt",
+      "published_at": "2026-02-04",
+      "period_end": "2025-12-31",
+      "amends": null
+    }
+  ],
+  "financial_facts": [
+    {
+      "id": "sales",
+      "metric": "revenue",
+      "source_id": "annual",
+      "raw_value": 980,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L6"
+    },
+    {
+      "id": "cost",
+      "metric": "cost_of_revenue",
+      "source_id": "annual",
+      "raw_value": 686,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L7"
+    },
+    {
+      "id": "cash",
+      "metric": "cash_and_equivalents",
+      "source_id": "annual",
+      "raw_value": 419,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L9"
+    },
+    {
+      "id": "debt",
+      "metric": "total_debt",
+      "source_id": "annual",
+      "raw_value": 143,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L10"
+    }
+  ],
+  "calculated_metrics": [
+    {
+      "id": "gross_profit",
+      "op": "sub",
+      "inputs": [
+        "sales",
+        "cost"
+      ],
+      "value": 276
+    },
+    {
+      "id": "gross_margin",
+      "op": "ratio",
+      "inputs": [
+        "gross_profit",
+        "sales"
+      ],
+      "value": 0.7
+    },
+    {
+      "id": "net_debt",
+      "op": "sub",
+      "inputs": [
+        "debt",
+        "cash"
+      ],
+      "value": 294
+    }
+  ],
+  "assumptions": [],
+  "claims": [
+    {
+      "id": "margin_read",
+      "kind": "fact",
+      "statement": "Gross profit was USD {{gross_profit}} million on revenue of USD {{sales}} million.",
+      "refs": [
+        "gross_profit",
+        "sales"
+      ]
+    }
+  ],
+  "investment_theses": [],
+  "counter_evidence": [],
+  "invalidation_conditions": [],
+  "valuation_reference": null,
+  "risks": [
+    "Rising input costs could compress gross margin."
+  ],
+  "catalysts": [],
+  "monitoring_requirements": [
+    {
+      "metric": "gross_margin",
+      "next_review": "2026-12-31"
+    }
+  ],
+  "unresolved_questions": [],
+  "human_decisions": [],
+  "validation_status": "DRAFT"
+}

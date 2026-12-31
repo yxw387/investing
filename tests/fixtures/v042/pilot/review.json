@@ -1,0 +1,43 @@
+{
+  "digest": "085febae4f5f81706368ff8e69a2b363ef7b2cbe4b7b05e5bcd4caa2ecf8c465",
+  "reviewer": "/root/pilot01/independent",
+  "checked_at": "2026-12-31T03:49:33+00:00",
+  "sources": {
+    "annual": {
+      "status": "verified",
+      "locator": "simulated:clean.txt",
+      "evidence": "原件 SHA-256 与任务及证据一致。L1–4 标明模拟发行人 Orielquay Instruments Inc.，普通股 OQIX，CIK 9900000001。2025-12-31 年结，单位百万美元，2026-02-17 发布，恰为信息截止日。指定材料未含修订件。"
+    }
+  },
+  "claims": {
+    "reported": {
+      "status": "supported",
+      "evidence": "annual L5–7 合并净营收 sales 1250、收入成本 cost 750 百万美元。gross_profit = 1250 − 750 = 500 百万美元，gross_margin = 500 / 1250 = 0.4。此处净收入按 net revenue 理解。"
+    },
+    "leverage": {
+      "status": "supported",
+      "evidence": "annual L8–10 年末计息债务 debt 310 减现金及等价物 cash 190，net_debt 为 120 百万美元。"
+    },
+    "outlook": {
+      "status": "supported",
+      "evidence": "annual L11 明确称公司未对下一财年销售额作预测，与事实陈述一致。"
+    },
+    "screen": {
+      "status": "supported",
+      "evidence": "annual L5–11 支持有限的 AI 推断。毛利 500 百万美元尚需支付经营费用，净债务 120 百万美元为期末余额。缺少现金流、资本开支、股价及股数，足以说明为何现有证据只支持跟进，未替所有者下达交易决定。"
+    }
+  },
+  "topics": {
+    "support": "annual L6–10 的单年样本支持毛利和期末净债务计算。cash_check 仅主张跟进，未据此预测现金转化率或赋予未经校准的概率。",
+    "negatives": "annual L9–10 的现金低于计息债务 120 百万美元，L11 未给销售预测。记录已列明偿债证据不足，未遗漏摘录内相反披露。",
+    "bias": "仅看毛利会忽略现金消耗，仅看净债务也不能断定违约。应比对经营现金流、资本开支与到期安排，记录已将这些列为待查事项。",
+    "cycle": "annual L4–10 只覆盖一年，无价格与资本开支序列，无法识别周期高点或正常利润，筛选未外推 40% 毛利率。",
+    "guidance": "annual L6 为已实现销售收入。L11 无次年销售预测，不能解作零增长。记录没有混用。",
+    "price": "摘录无股价和股数，无法反推市场预期或估计股东回报。筛选未给估值或目标价。",
+    "assumptions": "cash_check 只以正毛利为继续核查的条件，没有假定增速、竞争优势期限、再投资回报或稳态利润率。",
+    "double_count": "毛利率来自同一笔毛利，记录未把二者当成两份独立证据。净债务仅扣一次现金，无估值参数叠加。",
+    "loss": "若经营现金流持续不足以覆盖资本开支和到期债务，且续借失败，低价增发可能永久摊薄权益。最早可在下一次现金流和借款到期披露核查缺口。",
+    "failure": "cash_check 最易误把毛利视为可用现金。下一份年报核查经营现金流、毛利和净债务，若全年毛利≤0，原跟进理由失效。2027-03-31 为跟踪计划日期。"
+  },
+  "issues": []
+}

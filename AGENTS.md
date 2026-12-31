@@ -6,6 +6,14 @@ Verification of calculators, tests, and the dashboard follows `.cursor/skills/ve
 
 Do not treat a narrative valuation as complete until the personal-valuation checks pass or each failed check is reported with evidence.
 
-## Research acceptance
+## Structured research v0.4.2
+
+For **every new** company screen, including “研究一下某家公司是否值得进一步投资”, automatically follow [structured-research](.cursor/skills/structured-research/SKILL.md) through collection, structured authoring, repair, independent review and final verification. No extra user reminder is needed. Explicitly delegate each pending review to an independent, fresh-context subagent using research-review when available. Never sign your own review. Otherwise leave REVIEW_PENDING and the resumable task. Read [contract and commands](research/validation/STRUCTURED.md).
+
+- 00 reads the current work/validation/inbox.json decisions only. Keep technical backlog with agents.
+- 01 uses quick-screen, 02 uses valuation or thesis-review, 03 uses initial-research, deep-research or earnings-update. Only current PASS archives may be used. Do not trade or publish.
+- 04 runs python3 -m research.validation.quality and regression tests and preserves evidence. Keep simulations and private work separate.
+
+## Existing Markdown and legacy JSON acceptance
 
 For new screens, research, valuation, earnings or thesis updates and pre-publication review, follow [Research Validator](research/validation/README.md). Trigger automatically before archiving, presenting to the owner or publishing. Accept Markdown directly (.md) or the existing JSON record. Keep a separate verified evidence ledger. For Markdown check record.md against original.md, reconcile prose with corrected tables and report theses.json to 00. Require the personal-valuation model on real valuations. Never use --test-mode for research or promote simulation results. UNKNOWN remains unresolved. Run `python3 -m research.validation --input FILE --profile PROFILE --evidence EVIDENCE --repair`. Have a separate reviewer use [.cursor/skills/research-review/SKILL.md](.cursor/skills/research-review/SKILL.md) on the resulting record and primary documents. Rerun the complete command with --review REVIEW. Re-review changed inputs, at most three repair rounds total. Preserve failed evidence and report the actual decision and audit path. Never accept missing evidence, self-review, an unreviewed draft or a successful test suite as report approval. Only PASS clears this gate. Do not edit historical originals, owner assumptions or decisions. Private material and output remain outside Git.

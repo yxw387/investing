@@ -1,0 +1,31 @@
+{
+  "digest": "b86d5e83a4eac6e1e86c901e4e108b0ff4078da37bf4141f87eadcfee760a6e1",
+  "reviewer": "Codex /root/review_history",
+  "checked_at": "2026-12-31T03:44:03.892721+00:00",
+  "sources": {
+    "archive": {
+      "status": "verified",
+      "locator": "attachment:MU.original.json",
+      "evidence": "MU 0000723125 普通股。archive /sources/0 记录 2026-12-17 发布，季末 12-03；/claims/0 为 FY27 Q1 GAAP 稀释 EPS，美元每股，倍率 1。附件哈希与任务一致。仅离线核档，SEC 原文、后续修订与对外披露真实性均未验证。"
+    }
+  },
+  "claims": {
+    "snapshot": {
+      "status": "supported",
+      "evidence": "archive /claims/0/value 为 41.19，eps 唯一引用与单季事实一致，未年化。"
+    }
+  },
+  "topics": {
+    "support": "archive /claims/0/value 为 41.19，eps 唯一引用与单季事实一致，未年化。",
+    "negatives": "第二条原论断明确单季不能证明全年盈利。",
+    "bias": "单取盈利季度会忽略价格下行时的经营杠杆。",
+    "cycle": "没有跨周期销量和均价序列，不能估算正常利润。",
+    "guidance": "q1 在档案中标为季度实绩，未引用管理层预测。",
+    "price": "无股价或收益目标，不能从 EPS 直接判断便宜。",
+    "assumptions": "此处没有外推增长率或新增产能回报。",
+    "double_count": "单一稀释口径，无多次股本调整或估值溢价。",
+    "loss": "若价格下跌而扩产支出刚性，现金回收可能长期不足。",
+    "failure": "12 月 31 日回查原披露，若稀释 EPS 不等于 41.19 或口径不同即撤回；下季另看出货量和价格。"
+  },
+  "issues": []
+}

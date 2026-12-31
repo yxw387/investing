@@ -2,7 +2,7 @@
 
 先在标普 500、恒生指数和沪深 300 里找经营上站得住、价格上偏便宜的公司，再用反向 DCF 和同行比较判断便宜是否来自预期差。筛选结果是研究清单，不会自动变成单股估值假设或交易指令。
 
-[Research Validator v0.4.1](research/validation/README.md) 可直接验收 Markdown 或 JSON，按字段复核修订和估值，并输出假设监测接口。
+[新研究生产与自动验收 v0.4.2](research/validation/STRUCTURED.md) · [历史输入 v0.4.1](research/validation/README.md) 可直接验收 Markdown 或 JSON，按字段复核修订和估值，并输出假设监测接口。
 
 ## [00｜Chief of Staff · 投资研究工作台](research/universe/README.md)
 

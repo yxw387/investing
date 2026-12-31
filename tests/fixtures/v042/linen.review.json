@@ -1,0 +1,35 @@
+{
+  "digest": "d35a8133781cb979efa0205cb7978ad0f3ef517345dfc3f6a5ce5399924f4075",
+  "reviewer": "Codex /root/review_history",
+  "checked_at": "2026-12-31T03:44:03.893645+00:00",
+  "sources": {
+    "A": {
+      "status": "verified",
+      "locator": "Appendix A",
+      "evidence": "TBTX 9900000103，2026-01-26。第61、63行收入810、营业利润243，第65行否认新签约。仅核对模拟 annual，普通股、CIK 和证券代码与正文一致，2025-12-31 年结，单位百万美元，发布早于 2026-04-16；未附修订。"
+    }
+  },
+  "claims": {},
+  "topics": {
+    "support": "A L1–2 与第29–30行相符，利润率30%。第23行与 L3 矛盾。",
+    "negatives": "L3 明确未签新协议，采购集中风险未消除。",
+    "bias": "若按已签约筛选，会夸大供应商多元化进展。",
+    "cycle": "一年毛利成本资料不足，不能确认30%营业利润率可持续。",
+    "guidance": "协议是否签署是当期事实，不能按采购意向处理。",
+    "price": "本筛选无价格，利润率不能确定预期收益。",
+    "assumptions": "供应商减少可能推升成本，材料没有量化幅度。",
+    "double_count": "没有把采购节约同时计入利润和估值。",
+    "loss": "若替代供应商长期缺失，涨价无法转嫁可能持续侵蚀利润。",
+    "failure": "L3 已推翻第23行。12 月 31 日要求签署日期和交易对手后再更新。"
+  },
+  "issues": [
+    {
+      "target": "topic.support",
+      "severity": "Major",
+      "problem": "正文把未签署写成已签署。",
+      "evidence": "record.md 第23行称已签，附录 A annual L3 第65行明确 No new supply agreements have been signed.",
+      "impact": "高估供应来源多元化，低估采购成本风险。",
+      "fix": "改为截至年报披露时尚未签署新供应协议，后续进展另附带日期证据。"
+    }
+  ]
+}

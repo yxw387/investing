@@ -1,0 +1,31 @@
+{
+  "digest": "582c907f855d59a97db45d1cb3f2d9a6b49d38d66c028f1b858bab07fd17246d",
+  "reviewer": "/root/review_set",
+  "checked_at": "2026-12-31T03:34:44.066436+00:00",
+  "sources": {
+    "annual": {
+      "status": "verified",
+      "locator": "simulated:surplus.txt",
+      "evidence": "Fenmarsh Cartography Corp.，Common stock | FMCP | CIK 9900000002，Annual report issued 2026-03-01 | Year ended 2025-12-31 | USD million。截止 2026-04-15 所给原件未标示修订。annual L6–7 收入 920 减成本 345 得毛利 575，575/920 = 62.5%。annual L9–10 有息债务减现金及等价物为 87 − 254 = -167。"
+    }
+  },
+  "claims": {
+    "liquidity": {
+      "status": "supported",
+      "evidence": "annual L9–10 有息债务减现金及等价物为 87 − 254 = -167。净债务为负，对应期末净现金 167 百万美元。"
+    }
+  },
+  "topics": {
+    "support": "annual L9–10 有息债务减现金及等价物为 87 − 254 = -167。净债务为负，对应期末净现金 167 百万美元。",
+    "negatives": "成本占收入 37.5%，成本上涨而售价不变会压低毛利率。没有下一年销量证据。",
+    "bias": "同时核对成本 345 与收入 920，仅一年样本无法验证定价权或校准延续概率。",
+    "cycle": "仅 2025 年毛利率 62.5%，缺多期价格及资本支出，无法判断周期位置。",
+    "guidance": "annual L11 明示未预测下一财年销售；L6 为已实现收入。",
+    "price": "模拟原件未提供股价，不足以反推隐含增长或投资回报。",
+    "assumptions": "本次毛利率计算未要求未来增长或再投资假设。原件缺少投入资本，无法判断增量回报。",
+    "double_count": "毛利仅扣除一次营业成本，净债务按债务减现金核对。无独立竞争溢价或风险折价项目。",
+    "loss": "annual L9–10 有息债务减现金及等价物为 87 − 254 = -167。若成本长期侵蚀毛利并耗尽流动性，股东可能因被迫增发而永久受损。下期报告观察现金下降与毛利率收缩是否并存。",
+    "failure": "若修订后现金不超过有息债务，则期末净现金判断失效。下份资产负债表复查现金与借款差额。"
+  },
+  "issues": []
+}

@@ -1,0 +1,11 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Oakthrum Bearings Inc.
+L3  Common stock | OTBX | CIK 9900000007
+L4  Annual report issued 2026-02-01 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 1120
+L7  Cost of revenue | 840
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 94
+L10  Total interest-bearing debt | 283
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.

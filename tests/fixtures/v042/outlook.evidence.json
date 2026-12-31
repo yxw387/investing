@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "ticker": "RKFI",
+    "cik": "9900000003",
+    "security": "Common stock",
+    "currency": "USD",
+    "company": "Reedknoll Furnishings Inc."
+  },
+  "documents": {
+    "annual": {
+      "id": "annual",
+      "locator": "simulated:outlook.txt",
+      "published_at": "2026-02-02",
+      "period_end": "2025-12-31",
+      "amends": null,
+      "status": "verified",
+      "facts": [
+        {
+          "id": "sales",
+          "metric": "revenue",
+          "source_id": "annual",
+          "raw_value": 1650,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L6"
+        },
+        {
+          "id": "cost",
+          "metric": "cost_of_revenue",
+          "source_id": "annual",
+          "raw_value": 990,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L7"
+        },
+        {
+          "id": "cash",
+          "metric": "cash_and_equivalents",
+          "source_id": "annual",
+          "raw_value": 314,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L9"
+        },
+        {
+          "id": "debt",
+          "metric": "total_debt",
+          "source_id": "annual",
+          "raw_value": 397,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L10"
+        }
+      ]
+    }
+  }
+}

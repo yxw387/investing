@@ -11,7 +11,21 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out', type=Path, default=Path('work/validation'))
     p.add_argument('--check',type=Path,help='Root of public submissions, one directory per record')
+    p.add_argument('--decisions',action='store_true',help='Owner-only decisions from latest structured runs')
     args = p.parse_args()
+    if args.decisions:
+        latest = {}
+        for path in args.out.glob('run-*/report.json'):
+            r = load(path)
+            if r.get('environment')!='research' or not r.get('research_id'):
+                continue
+            key = r['research_id']
+            if key not in latest or latest[key][0]<r['created_at']:
+                latest[key] = (r['created_at'],path.parent,r['decision'])
+        rows = [item for _,folder,status in latest.values() if status=='HUMAN REVIEW'
+                for item in json.loads((folder/'decisions.json').read_text())]
+        print(json.dumps(rows,ensure_ascii=False))
+        return 0
     if not args.check:
         latest = {}
         for path in args.out.glob('run-*/report.json'):

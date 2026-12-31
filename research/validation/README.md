@@ -1,4 +1,8 @@
-# Research Validator v0.4.1
+# Research Validator v0.4.2
+
+新研究使用 [结构化记录与独立复核](STRUCTURED.md)。下文保留历史 JSON 和 Markdown 契约及其退出码。
+
+## v0.4.1 兼容入口
 
 ## Markdown 入口
 

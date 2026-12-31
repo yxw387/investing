@@ -1,0 +1,61 @@
+{
+  "identity": {
+    "ticker": "LWPK",
+    "cik": "9900000005",
+    "security": "Common stock",
+    "currency": "USD",
+    "company": "Lumenwrack Packaging Inc."
+  },
+  "documents": {
+    "annual": {
+      "id": "annual",
+      "locator": "simulated:perpetuity.txt",
+      "published_at": "2026-02-25",
+      "period_end": "2025-12-31",
+      "amends": null,
+      "status": "verified",
+      "facts": [
+        {
+          "id": "sales",
+          "metric": "revenue",
+          "source_id": "annual",
+          "raw_value": 1720,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L6"
+        },
+        {
+          "id": "cost",
+          "metric": "cost_of_revenue",
+          "source_id": "annual",
+          "raw_value": 1290,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L7"
+        },
+        {
+          "id": "cash",
+          "metric": "cash_and_equivalents",
+          "source_id": "annual",
+          "raw_value": 144,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L9"
+        },
+        {
+          "id": "debt",
+          "metric": "total_debt",
+          "source_id": "annual",
+          "raw_value": 326,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L10"
+        }
+      ]
+    }
+  }
+}

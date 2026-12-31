@@ -1,0 +1,81 @@
+{
+  "identity": {
+    "ticker": "CWSC",
+    "cik": "9900000006",
+    "security": "Common stock",
+    "currency": "USD",
+    "company": "Copperwren Switchgear Corp."
+  },
+  "documents": {
+    "annual": {
+      "id": "annual",
+      "locator": "simulated:disputed.txt",
+      "published_at": "2026-03-10",
+      "period_end": "2025-12-31",
+      "amends": null,
+      "status": "verified",
+      "facts": [
+        {
+          "id": "sales",
+          "metric": "revenue",
+          "source_id": "annual",
+          "raw_value": 2400,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L6"
+        },
+        {
+          "id": "cost",
+          "metric": "cost_of_revenue",
+          "source_id": "annual",
+          "raw_value": 1680,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L7"
+        },
+        {
+          "id": "cash",
+          "metric": "cash_and_equivalents",
+          "source_id": "annual",
+          "raw_value": 291,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L9"
+        },
+        {
+          "id": "debt",
+          "metric": "total_debt",
+          "source_id": "annual",
+          "raw_value": 503,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L10"
+        }
+      ]
+    },
+    "release": {
+      "id": "release",
+      "locator": "simulated:disputed.txt",
+      "published_at": "2026-03-03",
+      "period_end": "2025-12-31",
+      "amends": null,
+      "status": "verified",
+      "facts": [
+        {
+          "id": "sales",
+          "metric": "revenue",
+          "source_id": "release",
+          "raw_value": 2800,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "location": "L14"
+        }
+      ]
+    }
+  }
+}

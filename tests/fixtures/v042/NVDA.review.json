@@ -1,0 +1,31 @@
+{
+  "digest": "41698be3b417cba3d8276b25c66d195197ea12ff2b83950176462f1abc3d01e8",
+  "reviewer": "Codex /root/review_history",
+  "checked_at": "2026-12-31T03:44:03.893180+00:00",
+  "sources": {
+    "archive": {
+      "status": "verified",
+      "locator": "attachment:NVDA.original.json",
+      "evidence": "archive company NVDA，units billions，USD；2026-12-08 是 valuation_date，不能据此确认财报期末或公开发布日期。年报链接路径含 1045810，股类 unknown。附件哈希与任务一致。仅离线核档，SEC 原文、后续修订与对外披露真实性均未验证。"
+    }
+  },
+  "claims": {
+    "snapshot": {
+      "status": "supported",
+      "evidence": "archive /base/cash 41.512 减 /base/debt 32.371 等于 9.141 十亿美元，cash、debt、net_cash 引用方向正确。"
+    }
+  },
+  "topics": {
+    "support": "archive /base/cash 41.512 减 /base/debt 32.371 等于 9.141 十亿美元，cash、debt、net_cash 引用方向正确。",
+    "negatives": "原件另列 cross_holdings 61.5864，差额不代表全部非经营性资产。",
+    "bias": "只看正净现金会漏掉客户信用敞口和投资减值。",
+    "cycle": "Bear 第二年收入增长为负35%，属情景，单一存量无法确定正常利润。",
+    "guidance": "未把模型情景当作公司指引或实际数据。",
+    "price": "原件价格 130.87 未进入快筛，无从推导隐含增长或回报。",
+    "assumptions": "差额计算无增长或资本效率假设，未审外部情景定价。",
+    "double_count": "只扣一次 debt，未把交叉持股重复并入现金。",
+    "loss": "若融资回收失利并持续发生坏账，净现金缓冲可能耗尽。",
+    "failure": "12 月 31 日核对模型版本和两项余额，若单位或任一输入不同则撤回差额，另查报表日期。"
+  },
+  "issues": []
+}

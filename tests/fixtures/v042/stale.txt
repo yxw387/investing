@@ -1,0 +1,11 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Snowlark Glassworks Ltd.
+L3  Common stock | SLGW | CIK 9900000008
+L4  Annual report issued 2026-03-17 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 3150
+L7  Cost of revenue | 1890
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 306
+L10  Total interest-bearing debt | 871
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.

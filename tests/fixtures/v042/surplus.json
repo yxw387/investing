@@ -1,0 +1,126 @@
+{
+  "research_id": "surplus",
+  "schema_version": "0.4.2",
+  "author": "Synthetic Analyst",
+  "company": "Fenmarsh Cartography Corp.",
+  "security_identity": {
+    "ticker": "FMCP",
+    "cik": "9900000002",
+    "security": "Common stock",
+    "currency": "USD",
+    "company": "Fenmarsh Cartography Corp."
+  },
+  "research_type": "quick-screen",
+  "information_cutoff": "2026-04-15",
+  "research_date": "2026-04-16",
+  "sources": [
+    {
+      "id": "annual",
+      "locator": "simulated:surplus.txt",
+      "published_at": "2026-03-01",
+      "period_end": "2025-12-31",
+      "amends": null
+    }
+  ],
+  "financial_facts": [
+    {
+      "id": "sales",
+      "metric": "revenue",
+      "source_id": "annual",
+      "raw_value": 920,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L6"
+    },
+    {
+      "id": "cost",
+      "metric": "cost_of_revenue",
+      "source_id": "annual",
+      "raw_value": 345,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L7"
+    },
+    {
+      "id": "cash",
+      "metric": "cash_and_equivalents",
+      "source_id": "annual",
+      "raw_value": 254,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L9"
+    },
+    {
+      "id": "debt",
+      "metric": "total_debt",
+      "source_id": "annual",
+      "raw_value": 87,
+      "currency": "USD",
+      "unit": "million",
+      "period": "2025-12-31",
+      "location": "L10"
+    }
+  ],
+  "calculated_metrics": [
+    {
+      "id": "gross_profit",
+      "op": "sub",
+      "inputs": [
+        "sales",
+        "cost"
+      ],
+      "value": 575
+    },
+    {
+      "id": "gross_margin",
+      "op": "ratio",
+      "inputs": [
+        "gross_profit",
+        "sales"
+      ],
+      "value": 0.625
+    },
+    {
+      "id": "net_debt",
+      "op": "sub",
+      "inputs": [
+        "debt",
+        "cash"
+      ],
+      "value": -167
+    }
+  ],
+  "assumptions": [],
+  "claims": [
+    {
+      "id": "liquidity",
+      "kind": "fact",
+      "statement": "Cash exceeded borrowings, leaving net debt of USD {{net_debt}} million.",
+      "refs": [
+        "cash",
+        "debt",
+        "net_debt"
+      ]
+    }
+  ],
+  "investment_theses": [],
+  "counter_evidence": [],
+  "invalidation_conditions": [],
+  "valuation_reference": null,
+  "risks": [
+    "Rising input costs could compress gross margin."
+  ],
+  "catalysts": [],
+  "monitoring_requirements": [
+    {
+      "metric": "gross_margin",
+      "next_review": "2026-12-31"
+    }
+  ],
+  "unresolved_questions": [],
+  "human_decisions": [],
+  "validation_status": "DRAFT"
+}

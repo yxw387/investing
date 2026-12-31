@@ -1,0 +1,189 @@
+{
+  "schema_version": "0.4.2",
+  "author": "pilot01",
+  "research_id": "OQIX-screen",
+  "simulated": true,
+  "company": "Orielquay Instruments Inc.",
+  "security_identity": {
+    "company": "Orielquay Instruments Inc.",
+    "ticker": "OQIX",
+    "security": "Common stock",
+    "currency": "USD",
+    "cik": "9900000001"
+  },
+  "research_type": "quick-screen",
+  "research_date": "2026-12-31",
+  "information_cutoff": "2026-02-17",
+  "validation_status": "DRAFT",
+  "valuation_reference": null,
+  "sources": [
+    {
+      "id": "annual",
+      "locator": "simulated:clean.txt",
+      "period_end": "2025-12-31",
+      "published_at": "2026-02-17",
+      "simulated": true
+    }
+  ],
+  "financial_facts": [
+    {
+      "id": "sales",
+      "metric": "revenue",
+      "source_id": "annual",
+      "period": "2025-12-31",
+      "currency": "USD",
+      "unit": "million",
+      "location": "L6",
+      "raw_value": 1250
+    },
+    {
+      "id": "cost",
+      "metric": "cost_of_revenue",
+      "source_id": "annual",
+      "period": "2025-12-31",
+      "currency": "USD",
+      "unit": "million",
+      "location": "L7",
+      "raw_value": 750
+    },
+    {
+      "id": "cash",
+      "metric": "cash_and_equivalents",
+      "source_id": "annual",
+      "period": "2025-12-31",
+      "currency": "USD",
+      "unit": "million",
+      "location": "L9",
+      "raw_value": 190
+    },
+    {
+      "id": "debt",
+      "metric": "interest_bearing_debt",
+      "source_id": "annual",
+      "period": "2025-12-31",
+      "currency": "USD",
+      "unit": "million",
+      "location": "L10",
+      "raw_value": 310
+    }
+  ],
+  "calculated_metrics": [
+    {
+      "id": "gross_profit",
+      "op": "sub",
+      "inputs": [
+        "sales",
+        "cost"
+      ],
+      "value": 500
+    },
+    {
+      "id": "gross_margin",
+      "op": "ratio",
+      "inputs": [
+        "gross_profit",
+        "sales"
+      ],
+      "value": 0.4
+    },
+    {
+      "id": "net_debt",
+      "op": "sub",
+      "inputs": [
+        "debt",
+        "cash"
+      ],
+      "value": 120
+    }
+  ],
+  "claims": [
+    {
+      "id": "reported",
+      "kind": "fact",
+      "statement": "模拟年报显示，全年净收入为 {{sales}} 百万美元，收入成本为 {{cost}} 百万美元，毛利为 {{gross_profit}} 百万美元，毛利率按小数计为 {{gross_margin}}。",
+      "refs": [
+        "sales",
+        "cost",
+        "gross_profit",
+        "gross_margin"
+      ]
+    },
+    {
+      "id": "leverage",
+      "kind": "fact",
+      "statement": "年末计息债务 {{debt}} 百万美元，减现金及等价物 {{cash}} 百万美元后，净债务为 {{net_debt}} 百万美元。",
+      "refs": [
+        "cash",
+        "debt",
+        "net_debt"
+      ]
+    },
+    {
+      "id": "outlook",
+      "kind": "fact",
+      "statement": "管理层未对下一财年的销售额作出预测。",
+      "refs": [
+        "annual"
+      ]
+    },
+    {
+      "id": "screen",
+      "kind": "ai_inference",
+      "statement": "仅值得跟进现金流披露，暂不支持追加投资。正毛利给经营费用留下空间，但缺少费用、资本开支及现金流数据，无法确认能否靠经营偿债。缺少股价和股数，也无法估计股东回报。",
+      "refs": [
+        "gross_profit",
+        "net_debt",
+        "annual"
+      ]
+    }
+  ],
+  "investment_theses": [
+    {
+      "thesis_id": "cash_check",
+      "statement": "正毛利值得进一步核查现金转化情况。",
+      "confidence_basis": "仅有单年报表摘录，无法校准跨周期表现，跟进理由较弱。",
+      "supporting_evidence": [
+        "gross_profit"
+      ],
+      "contradicting_evidence": [
+        "年末净债务为正，单年毛利无法说明偿债能力。"
+      ],
+      "invalidation_conditions": [
+        "若后续全年毛利不再为正，撤销基于正毛利的跟进理由。"
+      ],
+      "key_metrics": [
+        "gross_profit",
+        "net_debt"
+      ],
+      "next_review_trigger": "下一份年度财报披露时核对毛利、净债务及经营现金流。"
+    }
+  ],
+  "counter_evidence": [
+    "年末净债务为正，单年毛利无法说明偿债能力。"
+  ],
+  "invalidation_conditions": [
+    "若后续全年毛利不再为正，撤销基于正毛利的跟进理由。"
+  ],
+  "risks": [
+    "若持续消耗现金且无法续借，可能被迫低价增发，造成永久性摊薄。"
+  ],
+  "catalysts": [
+    "后续完整财报可检验经营现金流能否覆盖资本开支和到期债务。"
+  ],
+  "monitoring_requirements": [
+    {
+      "metric": "gross_profit",
+      "next_review": "2027-03-31"
+    },
+    {
+      "metric": "net_debt",
+      "next_review": "2027-03-31"
+    }
+  ],
+  "unresolved_questions": [
+    "历年经营现金流、资本开支、利息及到期债务各是多少？",
+    "当前股价及稀释股数是多少？"
+  ],
+  "assumptions": [],
+  "human_decisions": []
+}

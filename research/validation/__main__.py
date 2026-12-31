@@ -26,16 +26,23 @@ def recheck(record, profile, evidence, assessment, path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input',required=True,type=Path)
-    p.add_argument('--profile',required=True,choices=PROFILES)
+    p.add_argument('--profile',choices=PROFILES)
     p.add_argument('--review',type=Path)
     p.add_argument('--evidence',type=Path)
     p.add_argument('--out',type=Path,default=Path('work/validation'))
     p.add_argument('--repair',action='store_true',help='Apply safe edits only to a separate output copy')
-    p.add_argument('--test-mode', action='store_true', help='Explicitly simulated Markdown only')
+    p.add_argument('--test-mode', action='store_true', help='Explicit simulation only')
     args = p.parse_args()
     document = args.input.suffix.lower() in ('.md', '.markdown')
-    if args.test_mode and not document:
-        p.error('test-mode requires Markdown')
+    if not args.profile:
+        if document:
+            p.error('Markdown requires --profile')
+        try:
+            args.profile = load(args.input).get('research_type')
+        except (ValueError,OSError):
+            args.profile = None
+        if args.profile not in PROFILES:
+            p.error('Provide --profile or a valid research_type')
     if args.test_mode and args.out == Path('work/validation'):
         args.out = Path('work/validation-tests')
     root = args.out
@@ -50,6 +57,15 @@ def main():
             run(args, folder, attempts, repairs)
         else:
             record = load(path)
+            if 'schema_version' in record or 'financial_facts' in record:
+                from .workflow import run
+                if not args.evidence:
+                    candidate = path.with_suffix('.evidence.json')
+                    args.evidence = candidate if candidate.exists() else path.parent/'evidence.json'
+                args.repair = True
+                return run(args,folder,record)
+            if args.test_mode:
+                raise ValueError('Legacy JSON cannot use test mode')
             evidence = load(args.evidence) if args.evidence else {}
             assessment = load(args.review) if args.review else None
             write(folder/'original.json',record)

@@ -1,0 +1,153 @@
+{
+  "checks": [
+    {
+      "id": "environment",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "simulation marker=True, test-mode=True",
+      "fix": ""
+    },
+    {
+      "id": "date.cutoff",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2026-04-16",
+      "fix": ""
+    },
+    {
+      "id": "source.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "1",
+      "fix": ""
+    },
+    {
+      "id": "source.A.document",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "L25 annual",
+      "fix": ""
+    },
+    {
+      "id": "source.A.dates",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31 / 2026-03-09 / cutoff 2026-04-16",
+      "fix": ""
+    },
+    {
+      "id": "source.A.period.component_l1revenue",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L46 ",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "identity.ticker",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "CBLG vs ['CBLG']",
+      "fix": ""
+    },
+    {
+      "id": "identity.company",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Covebeam Logistics Ltd. vs ['Covebeam Logistics Ltd.']",
+      "fix": ""
+    },
+    {
+      "id": "identity.cik",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "9900000102 vs ['9900000102']",
+      "fix": ""
+    },
+    {
+      "id": "identity.security",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "Common stock vs ['Common stock']",
+      "fix": ""
+    },
+    {
+      "id": "identity.currency",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "USD vs ['USD']",
+      "fix": ""
+    },
+    {
+      "id": "source.freshness",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2025-12-31",
+      "fix": ""
+    },
+    {
+      "id": "fact.history..revenue.L22",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L22 1530 (annual, L1) / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "fact.history..ebit.L23",
+      "status": "UNKNOWN",
+      "severity": "Critical",
+      "evidence": "L23 162 (annual, L2) / None missing or ambiguous",
+      "fix": "Reconcile with dated primary evidence."
+    },
+    {
+      "id": "facts.coverage",
+      "status": "PASS",
+      "severity": "Critical",
+      "evidence": "2 observations",
+      "fix": ""
+    },
+    {
+      "id": "parse.L22",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 22, 'reason': 'revenue'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "parse.L23",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "{'line': 23, 'reason': 'ebit'}",
+      "fix": "Supply unambiguous labelled data."
+    },
+    {
+      "id": "section.next_check",
+      "status": "PASS",
+      "severity": "Major",
+      "evidence": "2026-12-31",
+      "fix": ""
+    },
+    {
+      "id": "finance.history.revenue.input",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "L22: unresolved number or scale",
+      "fix": "Verify inputs, conventions and calculation for history.revenue.input"
+    },
+    {
+      "id": "finance.history.ebit.input",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "L23: unresolved number or scale",
+      "fix": "Verify inputs, conventions and calculation for history.ebit.input"
+    },
+    {
+      "id": "review.missing",
+      "status": "UNKNOWN",
+      "severity": "Major",
+      "evidence": "Independent review not supplied",
+      "fix": "Have a separate reviewer inspect the original evidence for this exact input and profile."
+    }
+  ],
+  "digest": "706614de671c34052d74f37883f0de6140cfc8c6db6e1af3693f48d77d957442",
+  "repairs": []
+}

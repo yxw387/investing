@@ -1,0 +1,11 @@
+L1  SIMULATION | Fictional issuer and financial statements | No real securities
+L2  Bayshade Pottery Corp.
+L3  Common stock | BSPY | CIK 9900000013
+L4  Annual report issued 2026-03-18 | Year ended 2025-12-31 | USD million
+L5  Consolidated income statement
+L6  Net revenue | 640
+L7  Cost of revenue | 288
+L8  Consolidated balance sheet at 2025-12-31
+L9  Cash and cash equivalents | 106
+L10  Total interest-bearing debt | 54
+L11  Management commentary | The company has made no sales forecast for the next fiscal year.
