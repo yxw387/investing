@@ -46,12 +46,22 @@ def connect(path):
       PRIMARY KEY(id,version),UNIQUE(id,stamp));
     CREATE TABLE IF NOT EXISTS evidence(id TEXT PRIMARY KEY,event TEXT,observed TEXT,data TEXT);
     CREATE TABLE IF NOT EXISTS history(seq INTEGER PRIMARY KEY,tid TEXT,version INTEGER,eid TEXT,
-      at TEXT,status TEXT,data TEXT,UNIQUE(tid,version,eid,status));
+      at TEXT,status TEXT,data TEXT);
     CREATE TABLE IF NOT EXISTS checks(issuer TEXT,source TEXT,at TEXT,ok INTEGER,message TEXT,
       PRIMARY KEY(issuer,source,at));
     CREATE TABLE IF NOT EXISTS alerts(id TEXT PRIMARY KEY,at TEXT,data TEXT);
     CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,data TEXT);
     """)
+    # Earlier databases deduplicated distinct reviews of the same primary source.
+    # Only input ingestion and completed jobs are idempotence boundaries.
+    with db:
+        db.execute('BEGIN IMMEDIATE')
+        if any(r['origin']=='u' for r in db.execute("PRAGMA index_list('history')")):
+            db.execute('ALTER TABLE history RENAME TO history_v1')
+            db.execute("""CREATE TABLE history(seq INTEGER PRIMARY KEY,tid TEXT,version INTEGER,
+                         eid TEXT,at TEXT,status TEXT,data TEXT)""")
+            db.execute('INSERT INTO history SELECT * FROM history_v1')
+            db.execute('DROP TABLE history_v1')
     return db
 
 

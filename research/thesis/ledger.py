@@ -74,7 +74,7 @@ def transition(db,x,e,status,reason,review=None):
         raise ValueError(status)
     log=dict(before=x['current_status'],after=status,evidence=e['evidence_id'],reason=reason,
              at=now(),impact=e.get('impact',UNKNOWN),parameters=x['valuation_dependencies'],review=review)
-    db.execute('INSERT OR IGNORE INTO history(tid,version,eid,at,status,data) VALUES(?,?,?,?,?,?)',
+    db.execute('INSERT INTO history(tid,version,eid,at,status,data) VALUES(?,?,?,?,?,?)',
                (x['thesis_id'],x['thesis_version'],e['evidence_id'],log['at'],status,dump(log)))
 
 

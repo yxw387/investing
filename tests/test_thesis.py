@@ -164,6 +164,7 @@ class Thesis(unittest.TestCase):
         self.resolve_fixture(self.rows('jobs')[0],'UNKNOWN',self.rows('evidence')[-1]['evidence_id'])
         self.assertEqual(self.rows('jobs')[0]['status'],'PASS')
         self.assertEqual(current(self.db)[self.t]['current_status'],'UNKNOWN')
+        self.assertEqual(self.rows('history')[-1]['review'],'test')
 
     def test_no_partner_approval_or_joint_bypass(self):
         e=dict(self.event,issuer='MRK',original_url='https://www.merck.com/news')
@@ -173,3 +174,15 @@ class Thesis(unittest.TestCase):
         ingest(self.db,dict(self.event,event_id='later',direction='support'))
         self.assertRaises(ValueError,self.resolve_fixture,self.rows('jobs')[-1],'SUPPORTED',self.rows('evidence')[-1]['evidence_id'])
         self.assertTrue(all(j['status']=='REVIEW_PENDING' for j in self.rows('jobs')))
+
+    def test_repeat_review_of_retained_field(self):
+        event=dict(self.event,direction='support')
+        ingest(self.db,event)
+        primary=self.rows('evidence')[0]['evidence_id']
+        self.resolve_fixture(self.rows('jobs')[0],'SUPPORTED',primary)
+        ingest(self.db,dict(event,document_version='2',supersedes=primary,fields={'b':4},replaces=['b']))
+        j=self.rows('jobs')[0]
+        self.resolve_fixture(j,'SUPPORTED',primary)
+        self.resolve_fixture(j,'SUPPORTED',primary)
+        self.assertEqual(current(self.db)[self.t]['current_status'],'SUPPORTED')
+        self.assertEqual([r['review'] for r in self.rows('history')],[None,'test',None,'test'])
