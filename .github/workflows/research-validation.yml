@@ -25,6 +25,10 @@ jobs:
           python3 -m research.watchlist --sync --state-dir work/ci-watch
           python3 -m research.watchlist --refresh --offline --state-dir work/ci-watch
           python3 -m research.watchlist --status --state-dir work/ci-watch > work/acceptance-watch.json
+      - name: Thesis monitor offline acceptance
+        run: |
+          python3 -m research.thesis --home work/ci-thesis --cycles 2 --interval 1
+          python3 -m research.thesis.benchmark > work/thesis-benchmark.json
       - name: Historical replay and labelled challenges
         run: |
           mkdir -p work/acceptance
@@ -51,6 +55,7 @@ jobs:
           name: research-validation
           retention-days: 14
           path: |
+            work/thesis-benchmark.json
             work/acceptance-watch.json
             work/acceptance/replay.json
             work/acceptance/benchmark.json

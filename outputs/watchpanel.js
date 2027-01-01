@@ -58,7 +58,7 @@ function valuationWatchlist(data) {
   <select aria-label="排序"><option value="">复核优先</option><option value="discount">折价率 ↓</option><option value="upside">潜在回报 ↓</option>
   <option value="distance">距离最近</option><option value="date">估值最新</option></select></div>
   <p class="hint">● 当前价　<span class="pos">▬ Bear / Base / Bull</span>　<span class="warn">▴ 研究线</span>　·　— 数据不足或不适用　·　MODEL_ONLY 仅模型检查通过</p>
-  <div class="scroll"><table><thead><tr>${'公司 当前价格 估值区间 Bear Base Bull 折价率 潜在回报 下一研究线 距触发 估值日期 状态'.split(' ').map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table><thead><tr>${'公司 当前价格 估值区间 Bear Base Bull 折价率 潜在回报 下一研究线 距触发 估值日期 状态 假设复核'.split(' ').map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody></tbody></table></div>
   <dialog><button id="close">关闭</button><article></article></dialog></section>`
   const $=s=>root.querySelector(s)
   function range(c,width=150){
@@ -109,6 +109,32 @@ function valuationWatchlist(data) {
       ${c.last_review?field('最近研究复核',c.reviewed_at+' · '+c.last_review)+field('验证节点',c.review_trigger)+field('复核指标',c.follow_up):''}
       <h3>复核记录</h3>${c.tasks.map(t=>field(t.day,t.priority+' · '+t.action+' · '+t.status)).join('')||'—'}
       <p>${c.references.map(repo).join('<br>')}<br>${repo('research/universe/universe.csv')} ${c.idea!=='UNKNOWN'?repo(c.idea):''}</p>${field('研究来源',c.ledger)}`
+    { const m=c.monitor
+    if(m){
+      const changes=m.theses.flatMap(x=>x.review_history.map(h=>h.at.slice(0,10)+' · '+x.thesis_id+' · '+h.before+' → '+h.after+' · '+h.reason))
+      $('article').insertAdjacentHTML('afterbegin',`
+        <h3>投资假设 · ${esc(c.ticker)}　${esc(m.priority)}</h3>
+        ${field('核心及用户假设',m.count+' 条 · 削弱 '+(m.health.WEAKENED||0)+' · 挑战 '+(m.health.CHALLENGED||0)+' · 失效 '+(m.health.INVALIDATED||0))}
+        ${field('上次验证',m.verified)}
+        ${m.theses.map(x=>'<details><summary>'+esc(x.ownership+' · '+x.current_status+' · '+x.original_statement)+'</summary>'+
+          field('来源',x.source_research_id)+field('指标',x.key_metrics)+field('反证编号',x.contradicting_evidence)+
+          field('失效条件',x.invalidation_conditions)+field('估值影响',x.valuation_dependencies)+'</details>').join('')||field('待提取',m.focus)}
+        ${field('本轮变化',changes.length?changes:'尚无状态变更记录')}
+        <h3>证据时间线</h3><label>按观察日回看有效证据 <input type="date" id="asof"></label>
+        <div id="timeline"></div><h3>下一验证节点</h3>
+        ${m.schedule.map(a=>field(({confirmed:'确定节点',estimated:'预计窗口',event:'事件驱动',unknown:'待核'})[a.kind],a.day+' · '+a.label)).join('')}
+        <hr>`)
+      const timeline=()=>{
+        const day=$('#asof').value||'9999-12-31'
+        $('#timeline').innerHTML=m.events.filter(e=>e.observed_at.slice(0,10)<=day && e.publication_date<=day).map(e=>
+          '<p><a target="_blank" rel="noopener" href="'+esc(e.original_url)+'">'+esc(e.publication_date)+'</a> · '+
+          esc((e.historical?'历史回放':'监测')+' · '+e.verification_status+' · '+e.evidence_direction+' · '+e.related_theses.join(' / '))+'</p>'+
+          field('原件',e.factual_summary)+field('依据',e.reason)+field('其他解释',e.alternative)+field('估值影响',e.impact)).join('')||'当时没有可见证据'
+      }
+      $('#asof').oninput=timeline
+      timeline()
+    }
+    }
     $('dialog').showModal()
     $('dialog').scrollTop=0
   }
@@ -127,8 +153,9 @@ function valuationWatchlist(data) {
       ${(v.values||[null,null,null]).map(n=>'<td>'+fmt(n)+'</td>').join('')}
       <td class="${m.discount>0?'pos':''}">${pct(m.discount)}</td><td>${pct(m.upside)}</td><td>${fmt(m.target)}</td>
       <td>${pct(m.distance)}</td><td>${esc(v.date||'—')}</td><td>${esc(c.trigger)} · ${esc(c.zone==='UNKNOWN'?c.status:c.zone)}
-      <small>${esc(v.validation||c.research)}　${esc(c.tasks.at(-1)?.status||'')}</small></td></tr>`
-    }).join('')||'<tr><td colspan="12">无匹配公司</td></tr>'
+      <small>${esc(v.validation||c.research)}　${esc(c.tasks.at(-1)?.status||'')}</small></td>
+      <td>${c.monitor?esc(c.monitor.count+' 条 · '+c.monitor.priority)+'<small>'+esc(Object.entries(c.monitor.health).map(([k,n])=>k+' '+n).join(' · ')||'待提取')+'</small>':'—'}</td></tr>`
+    }).join('')||'<tr><td colspan="13">无匹配公司</td></tr>'
     $('tbody').onclick=e=>{const row=e.target.closest('tr[data-i]');if(row)detail(rows[row.dataset.i])}
   }
   root.addEventListener('input',render)
