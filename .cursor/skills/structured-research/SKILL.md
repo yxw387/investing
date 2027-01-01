@@ -11,3 +11,5 @@ description: 01–03 接到公司研究、是否值得跟进、盈利更新或�
 4. 当 task 非空，主动启动真实独立 Subagent，使用空白上下文，交给它 research-review Skill 和该任务文件的绝对路径。要求它先查原件并独立复算，按契约写入任务所在目录的 independent.json。不得提供真值、作者的自评或预写结论。等待完成，再次执行相同 inbox 命令。禁止作者代签。环境不支持委派时保留 REVIEW_PENDING 和任务路径，不将其交给投资者代审。
 5. 每次根据 issues.json 处理 Critical 和 Major。明确的计算或原件问题由程序或研究 Agent 修复，语义问题回查原件并据证据修订。变动后必须重新委派。累计最多三轮修复，包括程序已执行的轮次。无新证据时停止并保留 BLOCKED。Minor 留档。Judgment 必须提供完整决策条目。
 6. 仅从当前索引里 PASS 条目的 archive 交付。向 00 提供 decisions 和原件路径，明确证据日期、未决问题与复核范围。历史快照不能作为今天的投资建议。未知、外部服务失败、审查资源不足均不能跳过。
+
+正式估值入档后自动运行 [valuation-watchlist](../valuation-watchlist/SKILL.md)。价格任务的研究编号与归档约束见 [price-triggered-review](../price-triggered-review/SKILL.md)。

@@ -17,7 +17,7 @@ LAST=NOW.date()-dt.timedelta(days=int(NOW.hour<16 or NOW.hour==16 and NOW.minute
 while LAST.weekday()>=5:
     LAST-=dt.timedelta(days=1)
 UNIVERSE='https://en.wikipedia.org/wiki/List_of_S%26P_500_companies'
-URL='https://query1.finance.yahoo.com/v8/finance/chart/{}?range=2y&interval=1d'
+URL='https://query1.finance.yahoo.com/v8/finance/chart/{}?range=2y&interval=1d&events=splits'
 
 def save(path,body):
     tmp=path.with_suffix(path.suffix+'.tmp')
@@ -113,7 +113,14 @@ def main():
     def fetch(stock):
         s=stock['symbol']
         try:
-            return get(URL.format(s),folder/(s+'.json'),lambda body:prices(stock,body))
+            path=folder/(s+'.json')
+            marker=path.with_suffix('.splits')
+            fresh=not path.exists() or '--refresh' in sys.argv
+            result=get(URL.format(s),path,lambda body:prices(stock,body))
+            if fresh:
+                import hashlib
+                save(marker,hashlib.sha256(path.read_bytes()).hexdigest())
+            return result
         except Exception as e:
             return dict(symbol=s,error=str(e))
     with ThreadPoolExecutor(6) as pool: results=list(pool.map(fetch,stocks))

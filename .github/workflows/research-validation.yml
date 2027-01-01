@@ -19,6 +19,12 @@ jobs:
           python-version: '3.12'
       - name: Regression tests
         run: python3 -m unittest discover -s tests -v
+      - name: Watchlist import and offline refresh
+        run: |
+          node --check outputs/watchpanel.js
+          python3 -m research.watchlist --sync --state-dir work/ci-watch
+          python3 -m research.watchlist --refresh --offline --state-dir work/ci-watch
+          python3 -m research.watchlist --status --state-dir work/ci-watch > work/acceptance-watch.json
       - name: Historical replay and labelled challenges
         run: |
           mkdir -p work/acceptance
@@ -45,6 +51,7 @@ jobs:
           name: research-validation
           retention-days: 14
           path: |
+            work/acceptance-watch.json
             work/acceptance/replay.json
             work/acceptance/benchmark.json
             work/acceptance/structured/quality.json
