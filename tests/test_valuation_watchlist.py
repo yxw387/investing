@@ -140,8 +140,12 @@ class Watchlist(unittest.TestCase):
             p.write_bytes(original.read_bytes())
             report=dict(attempts=[dict(originals=dict(old=sha256(p.read_bytes()).hexdigest()))])
             fact=dict(metric='close_price',period=task['day'],currency='USD',unit='per_share',raw_value=29)
-            record=dict(sources=[dict(id='old',locator='attachment:prior.json')],financial_facts=[fact])
+            identity=dict(ticker='UBER',security='Common stock',currency='USD',cik='0001543151')
+            record=dict(security_identity=identity,sources=[dict(id='old',locator='attachment:prior.json')],financial_facts=[fact])
             bind_trigger(task,record,report,p.parent)
+            for k,x in [('cik','0001737806'),('security','ADS'),('ticker','PDD')]:
+                with self.assertRaises(ValueError):
+                    bind_trigger(task,dict(record,security_identity=dict(identity,**{k:x})),report,p.parent)
             for key,value in [('period','2026-12-30'),('currency','HKD'),('raw_value',30),('unit','million')]:
                 with self.assertRaises(ValueError):
                     bind_trigger(task,dict(record,financial_facts=[dict(fact,**{key:value})]),report,p.parent)
@@ -163,6 +167,45 @@ class Watchlist(unittest.TestCase):
         self.assertEqual(result['review_trigger'],'filing')
         self.assertEqual(result['follow_up'],task['follow_up'])
         self.assertNotIn('private',json.dumps(result))
+
+    def test_after_close_valuation(self):
+        q=dict(symbol='UBER',price=29,date='2026-12-31',currency='USD',exchange='NYQ',market='US',source='test')
+        self.model['date']='2027-01-01'
+        update(self.company,q,q['date'],self.state,self.policy,'2027-01-01')
+        self.assertEqual(self.company['trigger'],'等待估值后收盘')
+        self.assertEqual(self.company['metrics']['age'],0)
+        self.assertFalse(self.state.get('tasks'))
+        self.model['date']='2027-01-02'
+        update(self.company,q,q['date'],self.state,self.policy,'2027-01-01')
+        self.assertEqual(self.company['status'],'REVALUATION REQUIRED')
+
+    def test_stale_package(self):
+        from research.validation.inbox import digest
+        task,=self.tick(29)
+        key='watch-'+task['id']
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/'validation'
+            out.mkdir()
+            src=Path(d)/'inbox'/key
+            src.mkdir(parents=True)
+            index={'packages':{key:{'stamp':digest(src)}}}
+            (out/'inbox.json').write_text(json.dumps(index))
+            (src/'record.json').write_text('{}')
+            with self.assertRaisesRegex(ValueError,'Submission changed'):
+                review_result(task,out)
+            self.assertEqual(task['status'],'RESEARCH_PENDING')
+
+    def test_embedded_model_review_ids(self):
+        from research.validation.workflow import task
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)
+            ledger=p/'evidence.json'
+            ledger.write_text(json.dumps({'valuation':{'sources':[{'url':'a'},{'id':'rate'}]}}))
+            args=SimpleNamespace(input=p/'record.json',evidence=ledger,profile='deep-research',out=p,test_mode=False)
+            record=dict(author='analyst',sources=[dict(id='quarter')],claims=[])
+            job=task(p,args,record,dict(digest='a',originals={}),p)
+            self.assertEqual(job['source_ids'],['quarter','valuation.s1','valuation.rate'])
 
     def test_no_reviewer(self):
         task,=self.tick(29)

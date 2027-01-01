@@ -7,6 +7,7 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from research.validation.record import fingerprint
+from research.validation.inbox import digest as submission_digest
 from .catalog import catalog, listing, read, ROOT, UNKNOWN, POLICY, inbox
 from .engine import update, notification, days
 from .filings import start, reprice
@@ -56,7 +57,18 @@ def bind_trigger(task,record,report,submission):
     raw=path.read_bytes()
     if not expected or sha256(raw).hexdigest()!=expected or fingerprint(json.loads(raw))!=task['model']:
         raise ValueError('Trigger model digest mismatch')
+    identity=record['security_identity']
+    issuer=task.get('issuer',{})
+    if issuer.get('cik') not in (None,UNKNOWN) and str(identity['cik']).zfill(10)!=str(issuer['cik']).zfill(10):
+        raise ValueError('Trigger issuer mismatch')
+    def share_class(value):
+        label=value.lower().strip()
+        return 'ads' if label in ('ads','adr','american depositary shares','american depositary receipts') else label
+    if issuer.get('security') not in (None,UNKNOWN) and share_class(identity['security'])!=share_class(issuer['security']):
+        raise ValueError('Trigger security mismatch')
     q=task['quote']
+    if identity['ticker']!=task['ticker'] or identity['currency']!=q['currency']:
+        raise ValueError('Trigger listing mismatch')
     if not any(f['metric']=='close_price' and f['period']==q['date'] and f['currency']==q['currency']
                and f['unit']=='per_share' and f['raw_value']==q['price'] for f in record['financial_facts']):
         raise ValueError('Missing original trigger close')
@@ -67,6 +79,9 @@ def review_result(task,folder,extra=()):
     index=read(folder/'inbox.json')
     key='watch-'+task['id']
     entry=index['packages'][key]
+    submission=folder.parent/'inbox'/key
+    if submission.is_symlink() or submission_digest(submission)!=entry['stamp']:
+        raise ValueError('Submission changed. Revalidate before resolving.')
     out=Path(entry['output'])
     record=read(out/'original.json')
     result=read(out/'report.json')
@@ -83,9 +98,13 @@ def review_result(task,folder,extra=()):
                 or (task['level']==3 and (not archive['valuation_reference'] or
                     archive['valuation_reference']==task['model'] or archive['valuation_reference'] not in accepted))):
             raise ValueError('Review depth or revised model missing')
-        bind_trigger(task,archive,result,folder.parent/'inbox'/key)
+        current=catalog(extra,validation=folder)[0][task['ticker']]['versions']
+        prior=next((v for v in current if v['id']==task['model']),None)
+        if not prior:
+            raise ValueError('Missing trigger model')
+        task.setdefault('issuer',{k:prior[k] for k in ('cik','security','exchange')})
+        bind_trigger(task,archive,result,submission)
         if task['level']==3:
-            current=catalog(extra,validation=folder)[0][task['ticker']]['versions']
             if (current[-1]['id']!=archive['valuation_reference'] or current[-1]['failures']
                     or current[-1]['date']<task['day'] or task['model'] not in {v['id'] for v in current}):
                 raise ValueError('Missing model history')
@@ -115,7 +134,7 @@ def refresh(state,companies,quotes,policy,now,live=False):
             c.update(quote=None,lines=[],metrics={},series={},trigger='标识待核',zone=UNKNOWN)
             continue
         day=session(v['market'],now)
-        update(c,quotes.get(requested(c,policy)['symbol'],{}),day,state,policy)
+        update(c,quotes.get(requested(c,policy)['symbol'],{}),day,state,policy,now.date().isoformat())
         health=state.setdefault('health',{}).setdefault(t,{})
         if not c['quote']:
             since=health.setdefault('missing',day)

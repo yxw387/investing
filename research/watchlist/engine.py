@@ -90,7 +90,7 @@ def usable(v):
     return not v['failures'] and all(map(positive,(b,m,h))) and b<=m<=h
 
 
-def update(c,q,day,state,policy=POLICY):
+def update(c,q,day,state,policy=POLICY,as_of=None):
     t=c['ticker']
     v=listing(c)
     opt=policy['overrides'].get(t,{})
@@ -109,7 +109,7 @@ def update(c,q,day,state,policy=POLICY):
         c['trigger']='行情不可用'
     if not c['versions']:
         return
-    age=days(day,v['date'])
+    age=days(as_of or day,v['date'])
     c['metrics']['age']=age
     previous=None
     for item in c['versions']:
@@ -146,6 +146,10 @@ def update(c,q,day,state,policy=POLICY):
     c['zone']=min(inside,key=lambda x:x[0])[2] if inside else ('接近估值' if p<=base*1.2 else '正常观察')
     if inside:
         c['trigger']='区间内'
+    if day<v['date']:
+        # Display today's valuation against the last close without replaying a prior session.
+        c['trigger']='等待估值后收盘'
+        return
     key=fingerprint(v['id'],lines,v['symbol'],v['currency'])
     prior_lines=memory.get('lines',{})
     prior_depth=sum(not x['armed'] for x in prior_lines.values())
@@ -163,6 +167,7 @@ def update(c,q,day,state,policy=POLICY):
         return
     c['trigger']='新触发'
     tasks[uid]=dict(id=uid,ticker=t,day=day,reason=why,hits=hit,priority=priority,action=action,
+        issuer={k:v[k] for k in ('cik','security','exchange')},
         level=LEVELS[priority],status='RESEARCH_PENDING',model=v['id'],path=v['path'],line=limit,
         quote=c['quote'],metrics=c['metrics'],research_price=v['price'],valuation_date=v['date'],
         base=base,rule=source,checks=['身份、收盘、模型检查及区间计算'],evidence=[q.get('source'),v['path']],
