@@ -75,3 +75,7 @@ python3 outputs/validate.py
 - 公开研究记录与跟踪名单保存在 research 目录。历史行情缓存及生成的行情报告未入库。澳股探索性研究未并入每日筛选。
 
 [04｜基础设施状态、运行命令与路线图](research/STATE.md)
+
+### 估值跟踪池 v0.4.3
+
+在既有选股页点击“估值跟踪池”。运行 `python3 -m research.watchlist --status` 查看覆盖和队列，`python3 -m research.watchlist --history UBER` 查看版本。见[导入、收盘刷新、价格线和到价复核](research/watchlist/README.md)。

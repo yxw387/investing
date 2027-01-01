@@ -12,7 +12,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'work/history042'
+# Keep prior immutable replays when the mutable universe ledger changes.
+OUT = ROOT / 'work/history042' / sha256((ROOT / 'research/universe/universe.csv').read_bytes()).hexdigest()[:16]
 CUTOFF = '2026-12-29'
 FILES = {
     'MU.original.json': 'research/validation/examples/mu.json',
