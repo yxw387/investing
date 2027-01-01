@@ -21,3 +21,7 @@ For new screens, research, valuation, earnings or thesis updates and pre-publica
 ## Valuation Watchlist v0.4.3
 
 After saving a personal valuation or rebuilding the screening dashboard, automatically run [valuation-watchlist](.cursor/skills/valuation-watchlist/SKILL.md) in the production checkout. Preserve all versions. 01 imports research, 02 and 03 use [price-triggered-review](.cursor/skills/price-triggered-review/SKILL.md) for pending events and delegate independent research-review. 00 reads only validated judgment items. 04 verifies timestamps, duplicate suppression, UI, tests and scheduled runs. Never infer trade authorization from price alerts.
+
+## Thesis Monitor v0.5
+
+After every new validated archive or valuation, 01–03 run [thesis-extraction](.cursor/skills/thesis-extraction/SKILL.md). For disclosures and linked price triggers use [thesis-review](.cursor/skills/thesis-review/SKILL.md) and delegate independent fresh-context review. 00 consumes only validated decisions in work/thesis/queue.json. 04 owns [CLI, evidence, tests and deployment](research/thesis/README.md). Keep reminders disabled. Never upload local snapshots.

@@ -232,6 +232,10 @@ def main():
         payload=public(state)
         if args.site and (state.get('synced') or not payload['updated']):
             p.error('--refresh required before deployment')
+        monitor=ROOT/'work/thesis/snapshot.json'
+        if args.site and folder==ROOT/'work/watchlist' and monitor.exists():
+            from research.thesis.__main__ import attach
+            attach(payload,read(monitor)['companies'])
         for site in args.site:
             embed(site,payload)
         if args.resolve or args.refresh:
