@@ -113,7 +113,7 @@ def update(c,q,day,state,policy=POLICY,as_of=None):
     c['metrics']['age']=age
     previous=None
     for item in c['versions']:
-        same=(previous and item['security']!=UNKNOWN and
+        same=(previous and item['security']!=UNKNOWN and item['cik'] not in (None,UNKNOWN,'') and
               share_class(item['security'])==share_class(previous['security']) and
               all(item[k]==previous[k] for k in ('currency','symbol','exchange','cik')) and
               not opt.get('corporate_action_pending') and not opt.get('conversion') and

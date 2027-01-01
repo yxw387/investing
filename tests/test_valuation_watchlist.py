@@ -175,6 +175,9 @@ class Watchlist(unittest.TestCase):
             previous['security']=alias
             self.tick(49)
             self.assertEqual(self.company['metrics']['value_change'],0)
+        with patch.dict(previous,cik='UNKNOWN'), patch.dict(self.model,cik='UNKNOWN'):
+            self.tick(49)
+            self.assertIsNone(self.company['metrics']['value_change'])
         self.tick(49,splits=['2026-12-29'])
         self.assertIsNone(self.company['metrics']['value_change'])
         for key,value in [('security','common'),('cik','123'),('exchange','HKEX'),('currency','HKD')]:
