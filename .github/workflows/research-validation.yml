@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Codex skill sources and project links
+        run: python3 scripts/investing_skills.py check --offline
       - name: Regression tests
         run: python3 -m unittest discover -s tests -v
       - name: Watchlist import and offline refresh

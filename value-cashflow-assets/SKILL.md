@@ -5,6 +5,8 @@ description: Research, model, audit, and explain intrinsic valuations for compan
 
 # Value Cashflow Assets
 
+Resolve this SKILL.md through symlinks first. From its real containing directory go up 1 level(s) to the investing repository. Run the documented commands relative to that root, even when invoked elsewhere. Resolve caller inputs against the original working directory first. Check Python 3.10+, the named scripts and requested inputs before running. If missing, report the dependency and restore the checkout or rerun its skills installer. Never substitute a different project or write outside the requested scope.
+
 Produce an auditable valuation in which the story, operating assumptions, cashflows, discount rates, terminal economics, and claim-level value all reconcile.
 
 Version 2.0.0, audited 2026-09-12. This is an original implementation informed by
