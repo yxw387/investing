@@ -14,6 +14,11 @@ def scan(db,companies,tickers,since=None,fetch=monitor.events.get_submissions,pr
         cik='0000310158' if ticker=='MRK' else companies[ticker]['cik']
         last=db.execute("SELECT max(at) FROM checks WHERE issuer=? AND source='SEC' AND ok=1",(ticker,)).fetchone()[0]
         start=since or (str(date.fromisoformat(last[:10])-timedelta(days=2)) if last else now()[:10])
+        recovery=db.execute('SELECT start FROM recovery WHERE issuer=?',(ticker,)).fetchone()
+        if recovery:
+            start=min(start,recovery[0])
+        with db:
+            db.execute('INSERT OR REPLACE INTO recovery VALUES(?,?)',(ticker,start))
         stamp=now()
         def checked(value):
             data=fetch(value)
@@ -41,5 +46,6 @@ def scan(db,companies,tickers,since=None,fetch=monitor.events.get_submissions,pr
                 if ticker=='MRK':
                     e['related_theses']=[]
                 count+=bool(ingest(db,e,prices))
+            db.execute('DELETE FROM recovery WHERE issuer=?',(ticker,))
             db.execute('INSERT INTO checks VALUES(?,?,?,?,?)',(ticker,'SEC',stamp,1,str(count)))
     sec.close()

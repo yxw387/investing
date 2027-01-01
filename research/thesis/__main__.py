@@ -31,19 +31,28 @@ def calendar(t,c,events):
                 raise ValueError('Invalid event type')
             if a['kind'] in ('confirmed','estimated'):
                 date.fromisoformat(a['day'])
-            items.append(dict(a,source=e['evidence_id']))
+            items.append(dict(a,source=e['evidence_id'],historical=e.get('historical',False)))
     return items
 
 
 def snapshot(db,companies,prices,at):
     registry=current(db,at)
     active=effective(db,at)
+    timeline=[json.loads(row[0]) for row in db.execute('SELECT data FROM evidence WHERE observed<=? ORDER BY observed DESC',(at,))]
+    for e in timeline:
+        if e['evidence_id'] not in active:
+            e['ended']=next((rev['observed_at'] for rev in reversed(timeline) if rev.get('supersedes')==e['evidence_id']
+                             and e['evidence_id'] not in effective(db,rev['observed_at'])),e['observed_at'])
     jobs={j['id']:j for j in (json.loads(r[0]) for r in db.execute('SELECT data FROM jobs'))}
     for p in prices:
         if p['status']=='PASS':
             continue
         if p['id'] in jobs:
-            jobs[p['id']]['price_status']=p['status']
+            job=jobs[p['id']]
+            job['price_status']=p['status']
+            job['priority']=min(job['priority'],p['priority'])
+            if job['status']=='PASS':
+                job.update(fundamental_status='PASS',status=p['status'])
         else:
             jobs[p['id']]=dict(id=p['id'],ticker=p['ticker'],priority=p['priority'],status=p['status'],causes=['price'])
     view={}
@@ -53,7 +62,7 @@ def snapshot(db,companies,prices,at):
                       for k in e['related_theses'])],key=lambda e:e['publication_date'],reverse=True)
         for x in theses:
             for e in events:
-                if x['thesis_id'] in e['related_theses'] and e['verification_status']=='verified' and e['source_type'] in ('SEC','IR','FDA','TRIAL'):
+                if e['issuer']==t and x['thesis_id'] in e['related_theses'] and e['verification_status']=='verified' and e['source_type'] in ('SEC','IR','FDA','TRIAL'):
                     if e['evidence_direction'] in ('weaken','challenge','invalidate'):
                         x['contradicting_evidence'].append(e['evidence_id'])
                     elif e['evidence_direction']=='support':
@@ -65,7 +74,7 @@ def snapshot(db,companies,prices,at):
             for d in x.get('deadlines',[]):
                 schedule.append(dict(kind='confirmed',day=d['next_review'],label='内部复核 '+d['metric'],source=x['thesis_id']))
         for a in schedule:
-            if a['kind'] in ('confirmed','estimated') and a['day']<=at[:10]:
+            if not a.get('historical') and a['kind'] in ('confirmed','estimated') and a['day']<=at[:10]:
                 key=fingerprint(t,a['day'],a['source'])
                 job=jobs.setdefault(key,dict(id=key,ticker=t,priority='P2',status='REVIEW_PENDING',causes=[]))
                 if a not in job['causes']:
@@ -75,6 +84,7 @@ def snapshot(db,companies,prices,at):
         view[t]=dict(health=dict(counts),count=len(core),priority=min((j['priority'] for j in pending),default='—'),
                      verified=max((x['last_verified_at'] for x in theses if x['last_verified_at']!=UNKNOWN),default=UNKNOWN),
                      theses=theses,events=events,schedule=schedule,
+                     timeline=[e for e in timeline if any(k in registry and registry[k]['ticker']==t for k in e['related_theses'])],
                      focus=next((x['original_statement'] for x in core),c['checkpoint']))
     return dict(at=at,companies=view,jobs=jobs,ownership=Counter(x['ownership'] for x in registry.values()))
 
@@ -84,12 +94,12 @@ def attach(payload,view):
         m=view.get(c['ticker'])
         if m:
             # Only local screening dashboards receive this projection.
-            c['monitor']=dict(m,theses=[{k:x[k] for k in ('original_statement','ownership','source_research_id',
+            c['monitor']=dict({k:v for k,v in m.items() if k!='timeline'},theses=[{k:x[k] for k in ('original_statement','ownership','source_research_id',
                 'key_metrics','invalidation_conditions','valuation_dependencies','current_status','thesis_id','review_history',
                 'contradicting_evidence')} for x in m['theses'] if x['materiality']=='high' or x['ownership']=='USER' or x['review_history']],
-                events=[{k:e[k] for k in ('publication_date','original_url','observed_at','factual_summary','reason',
+                events=[{k:e[k] for k in ('ended','publication_date','original_url','observed_at','factual_summary','reason',
                         'related_theses','historical','evidence_direction','verification_status','impact','alternative') if k in e}
-                        for e in m['events']])
+                        for e in m.get('timeline',m['events'])])
 
 
 def publish(db,out,result):

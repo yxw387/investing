@@ -34,7 +34,7 @@ class Thesis(unittest.TestCase):
         self.assertEqual(b['missed'],0)
 
     def test_cross_company(self):
-        e=dict(self.event,issuer='MRK',original_url='https://www.merck.com/news')
+        e=dict(self.event,issuer='MRK',original_url='https://www.merck.com/news',related_theses=[self.t])
         self.assertEqual(ingest(self.db,e),[self.t])
         self.assertEqual(current(self.db)[self.t]['current_status'],'REVIEW_PENDING')
         self.assertEqual(self.rows('jobs')[0]['priority'],'P1')
@@ -106,3 +106,70 @@ class Thesis(unittest.TestCase):
         self.assertEqual(len(self.rows('jobs')),1)
         self.assertEqual(len(calls),4)
         self.assertEqual(len(self.rows('evidence')),1)
+
+    def test_unrelated_partner_is_investigation_only(self):
+        e=dict(self.event,issuer='MRK',original_url='https://www.merck.com/news')
+        ingest(self.db,e)
+        j,=self.rows('jobs')
+        self.assertEqual((j['priority'],j['causes'][0]['candidate']),('P2','REVIEW_PENDING'))
+
+    def test_tracking_query_and_historical_isolation(self):
+        e=dict(self.event)
+        del e['event_id']
+        ingest(self.db,e,historical=True)
+        self.assertFalse(self.rows('jobs'))
+        ingest(self.db,e)
+        ingest(self.db,dict(e,original_url=e['original_url']+'?utm_source=feed'))
+        self.assertEqual(len(self.rows('jobs')),1)
+        self.assertEqual(len(self.rows('evidence')),2)
+        self.assertEqual(self.db.execute('select count(*) from alerts').fetchone()[0],1)
+        self.assertRaises(ValueError,ingest,self.db,dict(e,document_version='3',withdrawn=True,
+            supersedes=self.rows('evidence')[0]['evidence_id']))
+
+    def test_price_stays_visible(self):
+        from research.thesis.__main__ import snapshot
+        price=dict(id='xyz',ticker='MRNA',priority='P2',status='OPEN')
+        self.db.execute('insert into jobs values(?,?)',('xyz',json.dumps(dict(price,status='PASS'))))
+        self.assertEqual(snapshot(self.db,{},[price],now())['jobs']['xyz']['status'],'OPEN')
+
+    @patch('research.thesis.sources.time.sleep')
+    def test_initial_outage(self,_):
+        def fail(cik):
+            raise OSError()
+        args=(self.db,{'MRNA':{'cik':'1682852'}},['MRNA'])
+        scan(*args,'2019-01-01',fail,root=self.root)
+        scan(*args,fetch=fail,root=self.root)
+        self.assertEqual(self.db.execute('select start from recovery').fetchone()[0],'2019-01-01')
+
+    def resolve_fixture(self,j,status,eid):
+        # Exercise downstream gates only, without claiming real independent approval.
+        jobs=self.rows('jobs')
+        evidence=self.rows('evidence')
+        choice=dict(status=status,evidence_id=eid,thesis_version=1,
+                    evidence_ids=list({a['evidence'] for job in jobs for a in job['causes']}))
+        choice.update({k:'fixture' for k in ('reason','counterargument','alternative','failure_mode','sufficiency','early_signal')})
+        key='thesis-'+j['id']
+        archive=dict(research_id=key,security_identity=dict(ticker='MRNA',cik='1682852'),
+                     research_type='deep-research',information_cutoff=now()[:10],changes='fixture',
+                     sources=[dict(locator=e['original_url']) for e in evidence],thesis_assessments={self.t:choice})
+        index=dict(packages={key:dict(decision='PASS',stamp='test',digest='test',archive=str(self.root))})
+        with patch('research.thesis.ledger.inbox'), patch('research.validation.inbox.digest',return_value='test'), \
+             patch('research.thesis.ledger.read',side_effect=lambda path:index if path.name=='inbox.json' else archive):
+            resolve(self.db,j['id'],self.root)
+
+    def test_withdrawn_unknown(self):
+        ingest(self.db,self.event)
+        old=self.rows('evidence')[0]
+        ingest(self.db,dict(self.event,withdrawn=True,document_version='2',supersedes=old['evidence_id']))
+        self.resolve_fixture(self.rows('jobs')[0],'UNKNOWN',self.rows('evidence')[-1]['evidence_id'])
+        self.assertEqual(self.rows('jobs')[0]['status'],'PASS')
+        self.assertEqual(current(self.db)[self.t]['current_status'],'UNKNOWN')
+
+    def test_no_partner_approval_or_joint_bypass(self):
+        e=dict(self.event,issuer='MRK',original_url='https://www.merck.com/news')
+        ingest(self.db,e)
+        self.assertRaises(ValueError,self.resolve_fixture,self.rows('jobs')[0],'SUPPORTED',self.rows('evidence')[0]['evidence_id'])
+        ingest(self.db,dict(e,event_id='failure',kind='clinical_failure'))
+        ingest(self.db,dict(self.event,event_id='later',direction='support'))
+        self.assertRaises(ValueError,self.resolve_fixture,self.rows('jobs')[-1],'SUPPORTED',self.rows('evidence')[-1]['evidence_id'])
+        self.assertTrue(all(j['status']=='REVIEW_PENDING' for j in self.rows('jobs')))

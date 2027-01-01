@@ -126,7 +126,7 @@ function valuationWatchlist(data) {
         <hr>`)
       const timeline=()=>{
         const day=$('#asof').value||'9999-12-31'
-        $('#timeline').innerHTML=m.events.filter(e=>e.observed_at.slice(0,10)<=day && e.publication_date<=day).map(e=>
+        $('#timeline').innerHTML=m.events.filter(e=>e.observed_at.slice(0,10)<=day && e.publication_date<=day && (!e.ended||day<e.ended.slice(0,10))).map(e=>
           '<p><a target="_blank" rel="noopener" href="'+esc(e.original_url)+'">'+esc(e.publication_date)+'</a> · '+
           esc((e.historical?'历史回放':'监测')+' · '+e.verification_status+' · '+e.evidence_direction+' · '+e.related_theses.join(' / '))+'</p>'+
           field('原件',e.factual_summary)+field('依据',e.reason)+field('其他解释',e.alternative)+field('估值影响',e.impact)).join('')||'当时没有可见证据'

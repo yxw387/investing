@@ -39,6 +39,8 @@ def connect(path):
     db=sqlite3.connect(path,timeout=30)
     db.row_factory=sqlite3.Row
     db.executescript("""
+    CREATE TABLE IF NOT EXISTS eligibility(tid TEXT,version INTEGER,at TEXT,ok INTEGER);
+    CREATE TABLE IF NOT EXISTS recovery(issuer TEXT PRIMARY KEY,start TEXT);
     CREATE TABLE IF NOT EXISTS identities(ticker TEXT PRIMARY KEY,cik TEXT,name TEXT);
     CREATE TABLE IF NOT EXISTS registry(id TEXT,version INTEGER,stamp TEXT,available TEXT,data TEXT,
       PRIMARY KEY(id,version),UNIQUE(id,stamp));
@@ -57,13 +59,15 @@ def dump(x):
     return json.dumps(x,ensure_ascii=False,allow_nan=False)
 
 
-def register(db,ticker,key,statement,source,kind='AI',when=None,**fields):
+def register(db,ticker,key,statement,source,kind='AI',when=None,valid=None,**fields):
     tid=ticker+'.'+key
     if when:
         from datetime import date
         if date.fromisoformat(when).isoformat()!=when:
             raise ValueError('Invalid thesis date')
     stamp=fingerprint(statement,source,fields,kind)
+    if valid is not None:
+        valid.add((tid,stamp))
     if db.execute('SELECT 1 FROM registry WHERE id=? AND stamp=?',(tid,stamp)).fetchone():
         return tid
     version=db.execute('SELECT coalesce(max(version),0)+1 FROM registry WHERE id=?',(tid,)).fetchone()[0]
@@ -125,24 +129,38 @@ def seed(db,validation=ROOT/'work/validation'):
                         register(db,t,field,r[field],str(path.relative_to(ROOT))+'#'+t+'/'+field,owner,
                                  r['last_updated'][:10],contradicting_evidence=[r['counterargument']])
     index=validation/'inbox.json'
+    valid=set()
     if index.exists():
         inbox(validation)
-        for pkg in sorted(read(index)['packages'].values(),key=lambda x:x.get('research_id','')):
+        from research.validation.inbox import digest
+        for name,pkg in sorted(read(index)['packages'].items()):
             if pkg['decision']!='PASS':
+                continue
+            submission=validation.parent/'inbox'/name
+            if submission.is_symlink() or not submission.is_dir() or digest(submission)!=pkg['stamp']:
                 continue
             d=Path(pkg['archive'])
             r=read(d/'research.json')
             t=r['security_identity']['ticker']
             for a in read(d/'theses.json')['theses']:
                 register(db,t,'archive.'+a['thesis_id'],a['statement'],r['research_id']+'/theses.json#'+a['thesis_id'],
-                         'AI',r['research_date'],author=r['author'],baseline_values=a['values'],deadlines=r['monitoring_requirements'],
+                         'AI',r['research_date'],valid=valid,author=r['author'],baseline_values=a['values'],deadlines=r['monitoring_requirements'],
                          monitoring_sources=[x['locator'] for x in r['sources']],materiality='high',
                          **{k:a[k] for k in ('supporting_evidence','contradicting_evidence','key_metrics',
                             'invalidation_conditions','next_review_trigger','confidence_basis','last_verified_at')})
             for a in r['claims']:
                 if a['kind'] in ('management_guidance','investor_assumption'):
                     register(db,t,a['id'],a['statement'],r['research_id']+'/research.json#'+a['id'],
-                             a['kind'].upper(),r['research_date'])
+                             a['kind'].upper(),r['research_date'],valid=valid)
+    for row in db.execute('SELECT * FROM registry'):
+        loc=json.loads(row['data'])['source_research_id']
+        if '/theses.json#' not in loc and '/research.json#' not in loc:
+            continue
+        args=(row['id'],row['version'])
+        ok=(row['id'],row['stamp']) in valid
+        prev=db.execute('SELECT ok FROM eligibility WHERE tid=? AND version=? ORDER BY at DESC LIMIT 1',args).fetchone()
+        if not prev or prev[0]!=ok:
+            db.execute('INSERT INTO eligibility VALUES(?,?,?,?)',(*args,now(),ok))
     for t,c in companies.items():
         if not db.execute("SELECT 1 FROM registry WHERE json_extract(data,'$.ticker')=?",(t,)).fetchone():
             register(db,t,'question',UNKNOWN,'research/universe/universe.csv#'+t,'RESEARCH_QUESTION',current_status=UNKNOWN)
