@@ -195,24 +195,23 @@ def main():
                 scopes['workspace']=ROOT.parent
             try:
                 results=native(scopes.values())
-            except (OSError,ValueError,KeyError) as exc:
+                report['discovery']={}
+                for label,cwd in scopes.items():
+                    if cwd not in results:
+                        problems.append('missing Codex result '+label)
+                        continue
+                    row=results[cwd]
+                    items=row['skills']
+                    report['discovery'][label]=sorted(s['name'] for s in items if s['enabled'])
+                    for src in folders:
+                        matches=[s for s in items if s['name']==src.name]
+                        expected=src.name in GLOBAL or label!='outside'
+                        if len(matches)!=int(expected) or any(not s['enabled'] or Path(s['path']).resolve()!=src/'SKILL.md' for s in matches):
+                            problems.append(label+' registration '+src.name)
+                    if row.get('errors'):
+                        problems.append(label+' Codex scan errors '+str(len(row['errors'])))
+            except (OSError,ValueError,KeyError,TypeError,RuntimeError) as exc:
                 problems.append('native check unavailable: '+str(exc))
-                return finish()
-            report['discovery']={}
-            for label,cwd in scopes.items():
-                if cwd not in results:
-                    problems.append('missing Codex result '+label)
-                    continue
-                row=results[cwd]
-                items=row['skills']
-                report['discovery'][label]=sorted(s['name'] for s in items if s['enabled'])
-                for src in folders:
-                    matches=[s for s in items if s['name']==src.name]
-                    expected=src.name in GLOBAL or label!='outside'
-                    if len(matches)!=int(expected) or any(not s['enabled'] or Path(s['path']).resolve()!=src/'SKILL.md' for s in matches):
-                        problems.append(label+' registration '+src.name)
-                if row.get('errors'):
-                    problems.append(label+' Codex scan errors '+str(len(row['errors'])))
     return finish()
 
 

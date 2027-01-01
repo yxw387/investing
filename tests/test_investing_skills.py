@@ -82,6 +82,11 @@ class InvestingSkills(unittest.TestCase):
             self.assertFalse((project/'demo').is_symlink())
             self.assertTrue(conflict.is_dir())
             conflict.rmdir()
+            def incomplete(paths):
+                self.assertTrue((project/'demo').is_symlink())
+                self.assertTrue((project/'second').is_symlink())
+                return {path:{} for path in paths}
+            rpc.side_effect=incomplete
             self.assertEqual(skills.main(),1)
             self.assertFalse(list(project.iterdir()))
             self.assertEqual(rpc.call_count,2)
