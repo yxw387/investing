@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from research.validation.record import fingerprint
 from research.validation.inbox import digest as submission_digest
-from .catalog import catalog, listing, read, ROOT, UNKNOWN, POLICY, inbox
+from .catalog import catalog, listing, read, ROOT, UNKNOWN, POLICY, inbox, share_class
 from .engine import update, notification, days
 from .filings import start, reprice
 from .quotes import session, fetch
@@ -61,9 +61,6 @@ def bind_trigger(task,record,report,submission):
     issuer=task.get('issuer',{})
     if issuer.get('cik') not in (None,UNKNOWN) and str(identity['cik']).zfill(10)!=str(issuer['cik']).zfill(10):
         raise ValueError('Trigger issuer mismatch')
-    def share_class(value):
-        label=value.lower().strip()
-        return 'ads' if label in ('ads','adr','american depositary shares','american depositary receipts') else label
     if issuer.get('security') not in (None,UNKNOWN) and share_class(identity['security'])!=share_class(issuer['security']):
         raise ValueError('Trigger security mismatch')
     q=task['quote']

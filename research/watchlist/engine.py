@@ -1,7 +1,7 @@
 """Deterministic close-of-session transitions. No orders and no valuation writes."""
 from datetime import date
 from research.validation.record import fingerprint
-from .catalog import POLICY, UNKNOWN, listing
+from .catalog import POLICY, UNKNOWN, listing, share_class
 from .quotes import positive
 
 DEFAULT=[(1,'P3','初步复核'),(.9,'P2','提高研究优先级'),(.8,'P1','深度复核'),(.7,'P0','检查错误定价及价值陷阱')]
@@ -113,7 +113,12 @@ def update(c,q,day,state,policy=POLICY,as_of=None):
     c['metrics']['age']=age
     previous=None
     for item in c['versions']:
-        same=previous and all(item[k]==previous[k] for k in ('currency','symbol','security'))
+        same=(previous and item['security']!=UNKNOWN and item['cik'] not in (None,UNKNOWN,'') and
+              share_class(item['security'])==share_class(previous['security']) and
+              all(item[k]==previous[k] for k in ('currency','symbol','exchange','cik')) and
+              not opt.get('corporate_action_pending') and not opt.get('conversion') and
+              not any((previous['price_date'] or previous['date'])<d<=day for d in q.get('splits',[])))
+        item.pop('value_change',None)
         if same and usable(previous) and usable(item):
             item['value_change']=item['values'][1]/previous['values'][1]-1
         previous=item
