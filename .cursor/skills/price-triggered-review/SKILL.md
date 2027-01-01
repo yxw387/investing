@@ -13,4 +13,4 @@ description: 当价格进入估值复核区间或基本面重大变化时，继�
 
 各级逐项回应任务 unresolved，包括周期顶点、永久盈利受损、资产负债、现金流持续性、资本开支、稀释、资本配置、替代、模型失效、监管临床法律风险。标注支持与反对证据、未知、下次验证指标和日期。仅真正经济取舍交 00，按 v0.4.2 决策契约填写。
 
-使用 [structured-research](../structured-research/SKILL.md)，目录名和 research_id 均为 watch- 加完整任务 id。引用命中记录和本次原件。运行 `python3 -m research.validation.inbox`，委派独立 research-review，复验最多三轮。每次索引更新后执行 `python3 -m research.watchlist --resolve 任务id` 并重新刷新页面。缺研究执行环境保留 RESEARCH_PENDING，缺独立 Reviewer 保留 REVIEW_PENDING。不得自批。只交付已验收归档，不下单。
+使用 [structured-research](../structured-research/SKILL.md)，目录名和 research_id 均为 watch- 加完整任务 id。引用命中记录和本次原件。生产任务在 work/inbox/watch-任务id/ 放入命中模型的完整副本 prior.json，来源 id 用 old、定位用 attachment:prior.json、台账附 sha256，内容指纹必须等于 task.model。以 close_price、per_share 和任务原币种、交易日、收盘价记录原触发事实。新报价另列，不能替换触发事实。运行 `python3 -m research.validation.inbox`，委派独立 research-review，复验最多三轮。每次索引更新后执行 `python3 -m research.watchlist --resolve 任务id` 并重新刷新页面。缺研究执行环境保留 RESEARCH_PENDING，缺独立 Reviewer 保留 REVIEW_PENDING。不得自批。只交付已验收归档，不下单。

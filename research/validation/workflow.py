@@ -100,11 +100,16 @@ def task(folder,args,record,final,base):
            '--review',str(folder.resolve()/'independent.json'),'--repair']
     if args.test_mode:
         cmd.append('--test-mode')
+    model=load(args.evidence).get('valuation') if args.evidence else None
+    source_ids=[s['id'] for s in record['sources']]
+    if isinstance(model,dict):
+        source_ids.extend('valuation.'+s.get('id',f's{i}') for i,s in
+                          enumerate(model.get('sources',[]),1) if isinstance(s,dict))
     return dict(status='REVIEW_PENDING',skill='.cursor/skills/research-review/SKILL.md',
                 digest=final['digest'],profile=args.profile,simulation=args.test_mode,
                 input='record.json',ledger='evidence.json',source_directory=str(base),
                 originals=final['originals'],author=record['author'],topics=list(review.TOPICS),
-                source_ids=[s['id'] for s in record['sources']],claim_ids=[c['id'] for c in record['claims']],
+                source_ids=source_ids,claim_ids=[c['id'] for c in record['claims']],
                 output='independent.json',resume_argv=cmd)
 
 
