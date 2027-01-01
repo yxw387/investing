@@ -16,6 +16,12 @@ VENUES={'NASDAQ':('US','','USD',['NMS','NGM','NCM']), 'NYSE':('US','','USD',['NY
         'HKEX':('HK','.HK','HKD',['HKG']), 'TSE':('JP','.T','JPY',['JPX'])}
 
 
+def share_class(value):
+    label=value.lower().strip()
+    aliases={'ads','adr','american depositary shares','american depositary receipts'}
+    return 'ads' if label in aliases else label
+
+
 def read(path):
     return json.loads(path.read_text())
 

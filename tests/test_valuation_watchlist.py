@@ -168,6 +168,20 @@ class Watchlist(unittest.TestCase):
         self.assertEqual(result['follow_up'],task['follow_up'])
         self.assertNotIn('private',json.dumps(result))
 
+    def test_comparable_adr_history(self):
+        previous=self.company['versions'][-2]
+        self.model['security']='American depositary shares'
+        for alias in ['ADS','ADR','American depositary receipts']:
+            previous['security']=alias
+            self.tick(49)
+            self.assertEqual(self.company['metrics']['value_change'],0)
+        self.tick(49,splits=['2026-12-29'])
+        self.assertIsNone(self.company['metrics']['value_change'])
+        for key,value in [('security','common'),('cik','123'),('exchange','HKEX'),('currency','HKD')]:
+            with patch.dict(previous,{key:value}):
+                self.tick(49)
+                self.assertIsNone(self.company['metrics']['value_change'])
+
     def test_after_close_valuation(self):
         q=dict(symbol='UBER',price=29,date='2026-12-31',currency='USD',exchange='NYQ',market='US',source='test')
         self.model['date']='2027-01-01'
