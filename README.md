@@ -81,3 +81,5 @@ python3 outputs/validate.py
 在既有选股页点击“估值跟踪池”。运行 `python3 -m research.watchlist --status` 查看覆盖和队列，`python3 -m research.watchlist --history UBER` 查看版本。见[导入、收盘刷新、价格线和到价复核](research/watchlist/README.md)。
 
 [投资假设监控 v0.5](research/thesis/README.md) · 在仓库根运行 `python3 -m research.thesis`，本地复核清单位于 work/thesis/report.md。
+
+[Codex 原生 Skills 安装、更新和验收](SKILLS.md)

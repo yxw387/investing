@@ -5,6 +5,8 @@ description: Run the user's nine-step valuation process, mandatory checks, and c
 
 # Personal valuation
 
+Resolve this SKILL.md through symlinks first. From its real containing directory go up 3 level(s) to the investing repository. Run the documented commands relative to that root, even when invoked elsewhere. Resolve caller inputs against the original working directory first. Check Python 3.10+, the named scripts and requested inputs before running. If missing, report the dependency and restore the checkout or rerun its skills installer. Never substitute a different project or write outside the requested scope.
+
 This is the default valuation method for this repository. Follow the nine steps in order. Do not skip a step because a number already looks plausible.
 
 The remaining human job is judging whether key assumptions are credible. Compute the effect of a growth change. Do not decide that the growth can last.
