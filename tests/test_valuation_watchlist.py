@@ -9,7 +9,7 @@ from unittest.mock import patch
 from research.watchlist.catalog import POLICY, ROOT, catalog, inbox
 from research.watchlist.engine import update, equivalent
 from research.watchlist.quotes import chart, session, fetch
-from research.watchlist.__main__ import embed, refresh, review_result
+from research.watchlist.__main__ import bind_trigger, embed, public, refresh, review_result
 
 
 class Watchlist(unittest.TestCase):
@@ -130,6 +130,39 @@ class Watchlist(unittest.TestCase):
         self.company['open_reviews']=[['2026-12-31','REVIEW_PENDING','x']]
         self.assertFalse(self.tick(20))
         self.assertEqual(self.company['status'],'REVALUATION REQUIRED')
+
+    def test_trigger_binding(self):
+        from hashlib import sha256
+        task,=self.tick(29)
+        original=ROOT/self.model['path']
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/'prior.json'
+            p.write_bytes(original.read_bytes())
+            report=dict(attempts=[dict(originals=dict(old=sha256(p.read_bytes()).hexdigest()))])
+            fact=dict(metric='close_price',period=task['day'],currency='USD',unit='per_share',raw_value=29)
+            record=dict(sources=[dict(id='old',locator='attachment:prior.json')],financial_facts=[fact])
+            bind_trigger(task,record,report,p.parent)
+            for key,value in [('period','2026-12-30'),('currency','HKD'),('raw_value',30),('unit','million')]:
+                with self.assertRaises(ValueError):
+                    bind_trigger(task,dict(record,financial_facts=[dict(fact,**{key:value})]),report,p.parent)
+            p.write_bytes((ROOT/self.company['versions'][0]['path']).read_bytes())
+            with self.assertRaises(ValueError):
+                bind_trigger(task,record,report,p.parent)
+            report['attempts'][0]['originals']['old']=sha256(p.read_bytes()).hexdigest()
+            with self.assertRaises(ValueError):
+                bind_trigger(task,record,report,p.parent)
+
+    def test_thesis_monitor_projection(self):
+        task,=self.tick(49)
+        self.state['companies']={'UBER':self.company}
+        task.update(review='sample',reviewed_at=task['day'],monitor=[dict(next_review_trigger='filing')],
+                    follow_up=[dict(metric='sales',next_review='2027-03-01')],decisions=['private'])
+        self.assertNotIn('last_review',public(self.state)['companies'][0])
+        task['status']='PASS'
+        result=public(self.state)['companies'][0]
+        self.assertEqual(result['review_trigger'],'filing')
+        self.assertEqual(result['follow_up'],task['follow_up'])
+        self.assertNotIn('private',json.dumps(result))
 
     def test_no_reviewer(self):
         task,=self.tick(29)

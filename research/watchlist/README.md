@@ -34,7 +34,7 @@ python3 -m research.watchlist --resolve "$TASK_ID"
 python3 -m research.watchlist --refresh --site work/daily-screen/outputs/index.html
 ```
 
---resolve 只消费匹配证券、时间、深度的真实 Validator 包。L3 必须有新旧两个模型及已验收新归档。00 从 work/validation/inbox.json 的 decisions 查阅待决策条目。work/watchlist/state.json 保留任务及通知记录，异常中断时复查 log。页面仅显示数量与状态。CLI 本身不发消息，不提供常驻调度。日常由 Codex 已有两条选股自动化串行消费同一把锁。未启动客户端、网络失败、无可用 Reviewer 或调度未触发均不能声称完成复核。
+--resolve 只消费匹配证券、时间、深度、原模型摘要及触发日收盘事实的真实 Validator 包。审查输入位于验证目录同级的 inbox/watch-任务id/，保留 prior.json。通过的逻辑复核在详情页独立显示复核日、下一触发条件和指标，不改变模型验收标签。L3 必须有新旧两个模型及已验收新归档。00 从 work/validation/inbox.json 的 decisions 查阅待决策条目。work/watchlist/state.json 保留任务及通知记录，异常中断时复查 log。页面仅显示数量与状态。CLI 本身不发消息，不提供常驻调度。日常由 Codex 已有两条选股自动化串行消费同一把锁。未启动客户端、网络失败、无可用 Reviewer 或调度未触发均不能声称完成复核。
 
 ## 验收
 

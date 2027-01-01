@@ -41,6 +41,27 @@ def embed(path,payload):
     save(path,html[:pos]+block+html[pos:])
 
 
+def bind_trigger(task,record,report,submission):
+    """A matching ticker alone is insufficient to close a specific price event."""
+    prior=[s for s in record['sources'] if s.get('locator')=='attachment:prior.json']
+    if len(prior)!=1 or 'old'!=prior[0]['id']:
+        raise ValueError('Missing prior model evidence')
+    expected=report['attempts'][-1]['originals'].get('old')
+    from hashlib import sha256
+    # The archived source directory may be outside the checkout. Read only
+    # the fixed local submission name, never a path supplied by a report.
+    path=submission/'prior.json'
+    if path.is_symlink() or submission.is_symlink() or not path.is_file():
+        raise ValueError('Original model attachment unavailable')
+    raw=path.read_bytes()
+    if not expected or sha256(raw).hexdigest()!=expected or fingerprint(json.loads(raw))!=task['model']:
+        raise ValueError('Trigger model digest mismatch')
+    q=task['quote']
+    if not any(f['metric']=='close_price' and f['period']==q['date'] and f['currency']==q['currency']
+               and f['unit']=='per_share' and f['raw_value']==q['price'] for f in record['financial_facts']):
+        raise ValueError('Missing original trigger close')
+
+
 def review_result(task,folder,extra=()):
     """Consume only validator-indexed production packages linked to this trigger."""
     index=read(folder/'inbox.json')
@@ -62,15 +83,20 @@ def review_result(task,folder,extra=()):
                 or (task['level']==3 and (not archive['valuation_reference'] or
                     archive['valuation_reference']==task['model'] or archive['valuation_reference'] not in accepted))):
             raise ValueError('Review depth or revised model missing')
+        bind_trigger(task,archive,result,folder.parent/'inbox'/key)
         if task['level']==3:
             current=catalog(extra,validation=folder)[0][task['ticker']]['versions']
             if (current[-1]['id']!=archive['valuation_reference'] or current[-1]['failures']
                     or current[-1]['date']<task['day'] or task['model'] not in {v['id'] for v in current}):
                 raise ValueError('Missing model history')
-        task.update(status='PASS',review=key,unresolved=archive['unresolved_questions'],
+        task.pop('validation_issues',None)
+        task.update(status='PASS',review=key,review_digest=entry['digest'],decisions=[],
+                    reviewed_at=archive['research_date'],monitor=read(Path(entry['archive'])/'theses.json')['theses'],
+                    follow_up=archive['monitoring_requirements'],unresolved=archive['unresolved_questions'],
                     checks=task['checks']+['独立复核与验收通过'],evidence=task['evidence']+[entry['digest']])
     else:
-        task.update(status=entry['decision'],review=key,decisions=read(out/'decisions.json'))
+        task.update(status=entry['decision'],review=key,decisions=read(out/'decisions.json'),
+                    validation_issues=[x['id'] for x in result['unresolved']])
 
 
 def requested(c,policy):
@@ -127,7 +153,15 @@ def public(state):
     for t,c in state.get('companies',{}).items():
         recent=[{k:task[k] for k in ('day','priority','level','status','action','hits','id','model')}
                 for task in state.get('tasks',{}).values() if task['ticker']==t]
-        companies.append(dict(c,tasks=recent))
+        row=dict(c,tasks=recent)
+        completed=[task for task in state.get('tasks',{}).values() if task['ticker']==t
+                   and task['status']=='PASS' and task.get('monitor')]
+        if completed:
+            review=max(completed,key=lambda x:(x['reviewed_at'],x['day']))
+            row.update(last_review=review['review'],reviewed_at=review['reviewed_at'],
+                       review_trigger=review['monitor'][0]['next_review_trigger'],
+                       follow_up=review['follow_up'])
+        companies.append(row)
     return dict(companies=companies,updated=state.get('updated'),decisions=len(state.get('decisions',[])))
 
 

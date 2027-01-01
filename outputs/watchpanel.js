@@ -105,7 +105,8 @@ function valuationWatchlist(data) {
       ${c.versions.map(a=>'<p>'+esc(a.date)+'　'+a.values.map(fmt).join(' / ')+'　'+esc(a.validation)+' · '+pct(a.value_change)+'　'+repo(a.path)+'</p>').join('')}
       ${field('历史研究',c.history_note)}${field('模型假设',v.assumptions)}${field('投资逻辑',c.thesis)}
       ${field('反证',c.counter)}${field('失效',c.invalidation)}${field('风险',c.risks)}
-      ${field('下次复核',c.checkpoint)}${field('最近验收编号',v.review)}
+      ${field('下次复核',c.checkpoint)}${field('估值验收编号',v.review)}
+      ${c.last_review?field('最近研究复核',c.reviewed_at+' · '+c.last_review)+field('验证节点',c.review_trigger)+field('复核指标',c.follow_up):''}
       <h3>复核记录</h3>${c.tasks.map(t=>field(t.day,t.priority+' · '+t.action+' · '+t.status)).join('')||'—'}
       <p>${c.references.map(repo).join('<br>')}<br>${repo('research/universe/universe.csv')} ${c.idea!=='UNKNOWN'?repo(c.idea):''}</p>${field('研究来源',c.ledger)}`
     $('dialog').showModal()
