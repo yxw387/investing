@@ -16,7 +16,7 @@ python3 scripts/investing_skills.py check --offline
 install 与 update 均幂等。更新源仓库后已有链接自动生效，update 补齐新增入口。遇到冲突、断链或同名实体目录会保留并报错。移动仓库后请核实原链接指向，手工移走失效入口再 install。不要在临时 worktree 重装全局入口。全局技能执行工具前从实际 SKILL.md 解析仓库，仓库不可用时停止。
 
 - 用户目录 ~/.agents/skills/ 下为 personal-valuation、value-cashflow-assets。不要向 ~/.codex/skills/ 重复复制。
-- 仓库 .agents/skills/ 下为 portfolio-review、price-triggered-review、research-review、structured-research、thesis-extraction、thesis-review、valuation-watchlist、verify-investing。
+- 仓库 .agents/skills/ 下为 chief-of-staff、portfolio-review、price-triggered-review、research-review、structured-research、thesis-extraction、thesis-review、valuation-watchlist、verify-investing。
 - 默认直接打开 Git 仓库。仅在它的上一级是专用、非 Git 的投资工作区时，可同时给 install、update 和 check 添加 `--workspace ..`。这会在父目录提供相同的项目入口，可能影响该目录下未隔离的其他工作，勿用于共享父目录。
 - 新项目技能放在 .cursor/skills/名称/SKILL.md，或仓库一级目录的 SKILL.md。运行 update 并提交项目相对链接。用户级安装须显式加入 GLOBAL。勿提交用户链接、私人路径、原始会话日志或凭据。
 

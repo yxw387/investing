@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from research.chief import brief, digest, summary
+from research.chief import brief, digest, summary, fingerprint
 
 
 class ChiefTest(unittest.TestCase):
@@ -33,11 +33,13 @@ class ChiefTest(unittest.TestCase):
         db = self.work/'research/daily/daily.sqlite'
         db.parent.mkdir(parents=True)
         with closing(sqlite3.connect(db)) as conn:
-            conn.executescript("""CREATE TABLE runs(id, status);
-                INSERT INTO runs VALUES (1,'ok');
-                CREATE TABLE snapshots(id, created, delta);""")
-            conn.execute('INSERT INTO snapshots VALUES(1,?,?)',
-                         (self.at,json.dumps(dict(entered=['BBB'],review=[]))))
+            conn.executescript("""CREATE TABLE runs(id, status, ended, details);
+                CREATE TABLE snapshots(id, created, delta, payload);""")
+            delta=dict(baseline=False,current=['BBB'],entered=['BBB'],review=[],exited=[])
+            conn.execute("INSERT INTO runs VALUES(1,'ok',?,?)",
+                         (self.at,json.dumps(dict(date=self.at[:10],changes=delta))))
+            conn.execute('INSERT INTO snapshots VALUES(1,?,?,?)',
+                         (self.at,json.dumps(delta),json.dumps(dict(date=self.at[:10]))))
             conn.commit()
 
     def write(self, name, **kw):
@@ -85,22 +87,76 @@ class ChiefTest(unittest.TestCase):
         self.assertFalse(result['decisions'])
 
     def test_recheck_and_expire_decision(self):
-        self.write('inbox/abc/record.json',test=True)
         run = self.work/'validation/run-1'
         meta = dict(decision='HUMAN REVIEW',research_id='abc',digest='v1')
-        self.write('validation/inbox.json', packages={'abc':dict(meta,output=str(run),
-                   stamp=digest(self.work/'inbox/abc'))})
         self.write('validation/run-1/report.json',**meta,environment='research',
                    profile='initial-research',review_status='RECEIVED')
         item = dict(category='growth',question='Which growth?',why='range',options=['a','b'],
                     valuation_impact='large',urgency='today',supporting_evidence=['A'],
                     contradicting_evidence=[])
-        self.write('validation/run-1/record.json',research_id='abc',company='AAA',human_decisions=[item])
+        record=dict(research_id='abc',company='AAA',research_type='initial-research',human_decisions=[item])
+        for dest in ['inbox/abc/record','validation/run-1/record','validation/run-1/original']:
+            self.write(dest+'.json',**record)
         self.write('validation/run-1/review.json',issues=[])
         self.write('validation/run-1/evidence.json')
+        self.write('inbox/abc/evidence.json')
+        self.write('validation/inbox.json', packages={'abc':dict(meta,output=str(run),
+                   review_hash=fingerprint(dict(issues=[])),stamp=digest(self.work/'inbox/abc'))})
         row = dict(item,company='AAA',research_id='abc',digest='v1')
         (run/'decisions.json').write_text(json.dumps([row]))
         with patch('research.chief.inspect_record',return_value=(dict(meta,review_status='RECEIVED'),)):
             self.assertEqual(brief(self.root,self.now)['decisions'],[row])
+            self.write('validation/run-1/review.json',issues=[],altered=True)
+            self.assertFalse(brief(self.root,self.now)['decisions'])
+            self.write('validation/run-1/review.json',issues=[])
             self.write('inbox/abc/record.json',changed=True)
             self.assertFalse(brief(self.root,self.now)['decisions'])
+
+    def test_invalid_time_keeps_urgent(self):
+        self.write('watchlist/state.json',updated='bad',companies={'AAA':None},
+                   tasks={'one':dict(self.price,priority='P0')})
+        self.write('thesis/snapshot.json',at=self.at,jobs={'one':dict(self.price,causes=['price'])})
+        result=brief(self.root,self.now)
+        self.assertEqual(result['coverage'],'PARTIAL')
+        self.assertEqual(result['tasks'][0]['priority'],'P0')
+
+    def test_duplicate_success(self):
+        changes=dict(duplicate=True,current=['BBB'])
+        with closing(sqlite3.connect(self.work/'research/daily/daily.sqlite')) as db:
+            db.execute('UPDATE runs SET details=?',(json.dumps(dict(date=self.at[:10],changes=changes)),))
+            db.commit()
+        result=brief(self.root,self.now)
+        self.assertTrue(result['screen']['duplicate'])
+        self.assertEqual([t['ticker'] for t in result['tasks']],['AAA'])
+
+    def test_model_and_linked_review(self):
+        info=dict(status='REVALUATION REQUIRED',versions=[dict(id='m')],quote=dict(price=1))
+        self.write('watchlist/state.json',updated=self.at,companies={'AAA':info},tasks={'one':self.price})
+        self.write('validation/inbox.json',packages={'watch-one':dict(decision='BLOCKED')})
+        result=brief(self.root,self.now)
+        self.assertEqual([m['ticker'] for m in result['models']],['AAA'])
+        self.assertEqual(len(result['tasks']),2)
+        self.assertEqual([s['team'] for s in result['tasks'][0]['steps']],['02','03','04'])
+        self.assertIn('BBB',summary(result,1))
+
+    def test_dispatch_dedup(self):
+        from research.chief import save_brief
+        out=self.work/'chief'
+        data=brief(self.root,self.now)
+        self.assertTrue(save_brief(out,data,3))
+        self.assertFalse(save_brief(out,brief(self.root,self.now+timedelta(minutes=1)),3))
+        data=brief(self.root,self.now+timedelta(minutes=2))
+        data['tasks'][0]['priority']='P1'
+        self.assertTrue(save_brief(out,data,3))
+
+    def test_pending_ledger_survives_missing_projection(self):
+        with closing(sqlite3.connect(self.work/'thesis/monitor.sqlite')) as db:
+            db.execute('create table jobs(id,data)')
+            row=dict(self.price,priority='P0',causes=[dict(thesis='AAA.core')])
+            db.execute('insert into jobs values(?,?)',('one',json.dumps(row)))
+            db.commit()
+        (self.work/'thesis/snapshot.json').unlink()
+        result=brief(self.root,self.now)
+        self.assertEqual(result['coverage'],'PARTIAL')
+        self.assertEqual(result['tasks'][0]['priority'],'P0')
+        self.assertEqual(len(result['tasks'][0]['steps']),2)
