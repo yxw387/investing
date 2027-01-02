@@ -40,6 +40,7 @@ def scan(root,out,test=False):
             resume = bool(response and entry.get('task') and not response.is_symlink() and response.is_file())
             if same and not resume and (Path(entry['output'])/'report.json').is_file():
                 run = Path(entry['output'])
+                review_hash = entry.get('review_hash')
             else:
                 record = load(folder/'record.json')
                 if not record.get('schema_version'):
@@ -53,6 +54,7 @@ def scan(root,out,test=False):
                     cmd.extend(['--review',str(response)])
                 elif (folder/'review.json').exists():
                     cmd.extend(['--review',str(folder/'review.json')])
+                review_hash = fingerprint(load(Path(cmd[-1]))) if '--review' in cmd else None
                 p = subprocess.run(cmd,text=True,capture_output=True,timeout=180)
                 run = Path(json.loads(p.stdout)['output'])
                 if digest(folder)!=stamp:
@@ -65,6 +67,9 @@ def scan(root,out,test=False):
                                          task=str(run/'review-task.json') if (run/'review-task.json').exists() else None,
                                          archive=str(run/'archive') if result['decision']=='PASS' else None)
             if result['decision']=='HUMAN REVIEW':
+                if not review_hash or fingerprint(load(run/'review.json'))!=review_hash:
+                    raise ValueError('Review changed or unbound')
+                packages[folder.name]['review_hash']=review_hash
                 questions.extend(json.loads((run/'decisions.json').read_text()))
         except (OSError,ValueError,TypeError,KeyError,subprocess.SubprocessError) as exc:
             packages[folder.name] = dict(decision='BLOCKED',error=type(exc).__name__)

@@ -75,6 +75,13 @@ class Workflow(unittest.TestCase):
         data=scan(self.root,self.out,True)
         self.assertEqual('HUMAN REVIEW',data['packages']['one']['decision'])
         self.assertEqual(['normalization'],[x['category'] for x in data['decisions']])
+        run=Path(data['packages']['one']['output'])
+        altered=load(run/'review.json')
+        altered['reviewer']='Changed after review'
+        write(run/'review.json',altered)
+        rejected=scan(self.root,self.out,True)
+        self.assertEqual('BLOCKED',rejected['packages']['one']['decision'])
+        self.assertFalse(rejected['decisions'])
         self.r['human_decisions']=[dict(category='technical',question='Missing row')]
         write(self.package/'record.json',self.r)
         self.assertEqual([],scan(self.root,self.out,True)['decisions'])
